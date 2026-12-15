@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 
@@ -48,14 +49,32 @@ public class ChatWebSocketController {
     }
 
     private User getCurrentUser(Principal principal) {
-        Object authPrincipal = SecurityContextHolder.getContext()
-                .getAuthentication()
-                .getPrincipal();
-
-        if (authPrincipal instanceof CustomUserDetails customUserDetails) {
-            return customUserDetails.getUser();
+        if (principal instanceof Authentication authentication) {
+            Object authPrincipal = authentication.getPrincipal();
+            if (authPrincipal instanceof CustomUserDetails customUserDetails) {
+                return customUserDetails.getUser();
+            }
+            if (authPrincipal instanceof User user) {
+                return user;
+            }
         }
 
-        return (User) authPrincipal;
+        if (principal != null && principal.getName() != null) {
+            return userRepository.findByEmail(principal.getName())
+                    .orElseThrow(() -> new IllegalStateException("Không tìm thấy người dùng từ WebSocket session"));
+        }
+
+        Authentication contextAuth = SecurityContextHolder.getContext().getAuthentication();
+        if (contextAuth != null) {
+            Object authPrincipal = contextAuth.getPrincipal();
+            if (authPrincipal instanceof CustomUserDetails customUserDetails) {
+                return customUserDetails.getUser();
+            }
+            if (authPrincipal instanceof User user) {
+                return user;
+            }
+        }
+
+        throw new IllegalStateException("Phiên WebSocket chưa được xác thực");
     }
 }

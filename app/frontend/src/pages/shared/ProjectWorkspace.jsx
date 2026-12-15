@@ -447,11 +447,16 @@ function ChatTab({ projectId, project, user }) {
   const [input, setInput] = useState('');
   const receiverId = user?.role === 'CLIENT' ? project.expertId : project.clientId;
 
-  const { data: history = [] } = useQuery({ queryKey: ['messages', projectId], queryFn: () => messagesApi.getByProject(projectId) });
-  useEffect(() => { setMessages(history); }, [history]);
+  const { data: history } = useQuery({ queryKey: ['messages', projectId], queryFn: () => messagesApi.getByProject(projectId) });
+  useEffect(() => {
+    if (history) setMessages(history);
+  }, [history]);
 
   const { connected, sendMessage } = useChatSocket(projectId, (msg) => {
-    setMessages((prev) => [...prev, msg]);
+    setMessages((prev) => {
+      if (msg?.id && prev.some((m) => m.id === msg.id)) return prev;
+      return [...prev, msg];
+    });
   });
 
   const submit = (e) => {
