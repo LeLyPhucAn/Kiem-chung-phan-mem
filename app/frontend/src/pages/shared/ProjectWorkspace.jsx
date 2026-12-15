@@ -192,7 +192,10 @@ function MilestonesTab({ projectId, isClient }) {
     queryFn: () => milestonesApi.getByProject(projectId)
   });
 
-  const invalidate = () => queryClient.invalidateQueries({ queryKey: ['milestones', projectId] });
+  const invalidate = () => {
+    queryClient.invalidateQueries({ queryKey: ['milestones', projectId] });
+    queryClient.invalidateQueries({ queryKey: ['project', projectId] });
+  };
 
   const createMutation = useMutation({
     mutationFn: () => milestonesApi.create({ projectId, ...form, amount: Number(form.amount) }),
@@ -358,16 +361,35 @@ function DeliveryDrawer({ milestone, isClient, onClose, onSubmitted }) {
 
 function EscrowTab({ projectId, isClient }) {
   const queryClient = useQueryClient();
-  const [form, setForm] = useState({ amount: '' });
+  const [form, setForm] = useState({ milestoneId: '', amount: '' });
 
   const { data: milestones = [] } = useQuery({
     queryKey: ['milestones', projectId],
     queryFn: () => milestonesApi.getByProject(projectId)
   });
 
+  const unpaidMilestones = milestones.filter((m) => m.status !== 'PAID');
+
+  const handleMilestoneChange = (milestoneId) => {
+    const selected = milestones.find((m) => String(m.id) === String(milestoneId));
+    setForm({
+      milestoneId,
+      amount: selected ? String(selected.amount ?? '') : form.amount
+    });
+  };
+
   const depositMutation = useMutation({
-    mutationFn: () => paymentsApi.deposit({ projectId, amount: Number(form.amount) }),
-    onSuccess: () => { toast.success('Đã nạp tiền vào Escrow'); setForm({ amount: '' }); queryClient.invalidateQueries({ queryKey: ['milestones', projectId] }); },
+    mutationFn: () => paymentsApi.deposit({
+      projectId,
+      milestoneId: form.milestoneId ? Number(form.milestoneId) : null,
+      amount: Number(form.amount)
+    }),
+    onSuccess: () => {
+      toast.success('Đã nạp tiền vào Escrow');
+      setForm({ milestoneId: '', amount: '' });
+      queryClient.invalidateQueries({ queryKey: ['milestones', projectId] });
+      queryClient.invalidateQueries({ queryKey: ['project', projectId] });
+    },
     onError: (e) => toast.error(errorMessage(e))
   });
 
@@ -376,10 +398,23 @@ function EscrowTab({ projectId, isClient }) {
       {isClient && (
         <div className="card p-5">
           <h3 className="mb-3 font-semibold text-slate-900">Nạp tiền vào Escrow</h3>
-          <form className="flex gap-3" onSubmit={(e) => { e.preventDefault(); depositMutation.mutate(); }}>
-            <input className="input" type="number" placeholder="Số tiền (USD)" required
-              value={form.amount} onChange={(e) => setForm({ amount: e.target.value })} />
-            <button className="btn-primary shrink-0" disabled={depositMutation.isPending}>Nạp tiền</button>
+          <form className="flex flex-col gap-3 sm:flex-row" onSubmit={(e) => { e.preventDefault(); depositMutation.mutate(); }}>
+            <select
+              className="input sm:w-64"
+              required
+              value={form.milestoneId}
+              onChange={(e) => handleMilestoneChange(e.target.value)}
+            >
+              <option value="">-- Chọn Milestone cần nạp --</option>
+              {unpaidMilestones.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.title} ({formatCurrency(m.amount)})
+                </option>
+              ))}
+            </select>
+            <input className="input" type="number" step="0.01" placeholder="Số tiền (USD)" required
+              value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
+            <button className="btn-primary shrink-0" disabled={depositMutation.isPending || unpaidMilestones.length === 0}>Nạp tiền</button>
           </form>
         </div>
       )}
