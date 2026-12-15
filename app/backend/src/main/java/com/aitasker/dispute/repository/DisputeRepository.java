@@ -16,6 +16,7 @@ public interface DisputeRepository extends JpaRepository<Dispute, Long> {
     Page<Dispute> findByStatus(DisputeStatus status, Pageable pageable);
     Page<Dispute> findByProjectId(Long projectId, Pageable pageable);
     boolean existsByProjectIdAndStatusIn(Long projectId, List<DisputeStatus> statuses);
+    long countByStatusIn(List<DisputeStatus> statuses);
     Optional<Dispute> findByIdAndStatus(Long id, DisputeStatus status);
 
     // Lọc quyền truy cập NGAY trong query để phân trang chính xác

@@ -9,7 +9,8 @@ import { formatDateTime } from '../../utils/format';
 
 export default function AuditLogs() {
   const [keyword, setKeyword] = useState('');
-  const { data: logs = [], isLoading } = useQuery({ queryKey: ['admin', 'auditLogs'], queryFn: adminApi.getAuditLogs });
+  const { data: logsData, isLoading } = useQuery({ queryKey: ['admin', 'auditLogs'], queryFn: () => adminApi.getAuditLogs() });
+  const logs = Array.isArray(logsData) ? logsData : (logsData?.content ?? []);
 
   const filtered = logs.filter((l) => l.action?.toLowerCase().includes(keyword.toLowerCase()));
 
@@ -33,9 +34,9 @@ export default function AuditLogs() {
             <tbody className="divide-y divide-slate-100">
               {filtered.map((l) => (
                 <tr key={l.id}>
-                  <td className="px-5 py-3">{l.actor?.name || l.actor?.email || 'Hệ thống'}</td>
+                  <td className="px-5 py-3">{l.actorEmail || l.actor?.name || l.actor?.email || 'Hệ thống'}</td>
                   <td className="px-5 py-3"><Badge color="blue">{l.action}</Badge></td>
-                  <td className="px-5 py-3 text-slate-500">{l.description}</td>
+                  <td className="px-5 py-3 text-slate-500">{l.details || l.description || '—'}</td>
                   <td className="px-5 py-3">{formatDateTime(l.createdAt)}</td>
                 </tr>
               ))}

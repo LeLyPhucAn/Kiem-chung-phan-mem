@@ -23,10 +23,10 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard icon={TrendingUp} label="Tỷ lệ hoàn thành Project" value={`${data.projectCompletionRate}%`} color="emerald" />
-        <StatCard icon={TrendingUp} label="Tỷ lệ chấp nhận Proposal" value={`${data.proposalAcceptanceRate}%`} />
+        <StatCard icon={TrendingUp} label="Tỷ lệ hoàn thành Project" value={`${data.projectSuccessRate ?? 0}%`} color="emerald" />
+        <StatCard icon={TrendingUp} label="Tỷ lệ chấp nhận Proposal" value={`${data.proposalAcceptanceRate ?? 0}%`} />
         <StatCard icon={DollarSign} label="Tổng doanh thu đã giải ngân" value={formatCurrency(data.totalRevenue)} color="emerald" />
-        <StatCard icon={ShieldAlert} label="Tranh chấp đang mở" value={`${data.openDisputes} / ${data.totalDisputes}`} color="orange" />
+        <StatCard icon={ShieldAlert} label="Tranh chấp đang mở" value={`${data.openDisputes ?? 0} / ${data.totalDisputes ?? 0}`} color="orange" />
       </div>
     </div>
   );

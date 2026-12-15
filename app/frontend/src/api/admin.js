@@ -15,5 +15,6 @@ export const adminApi = {
   getWithdrawals: (status = 'PENDING') =>
     apiClient.get('/admin/payments/withdrawals', { params: { status } }).then(unwrap),
   approveWithdrawal: (id) => apiClient.put(`/admin/payments/withdrawals/${id}/approve`).then(unwrap),
-  getAuditLogs: () => apiClient.get('/admin/audit-logs').then(unwrap)
+  getAuditLogs: (params = { page: 0, size: 100 }) =>
+    apiClient.get('/admin/audit-logs', { params }).then(unwrap)
 };
