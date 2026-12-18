@@ -1,0 +1,1323 @@
+{
+  "info": {
+    "_postman_id": "eb8edeb5-6607-45b0-8fdd-9b711b10504f",
+    "name": "AITasker - Flow 4 (Project, Milestone, Delivery, File)",
+    "description": "SCRUM-21: 18 REST APIs covering Project, Milestone, Delivery, and File Storage lifecycle.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. ProjectController (6 APIs)",
+      "item": [
+        {
+          "name": "1. Create Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"proposalId\": 4,\n  \"startDate\": \"2026-12-17\",\n  \"endDate\": \"2026-12-31\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "1. Create Project - Example (422)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{clientToken}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/projects",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "projects"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"proposalId\": 4,\n  \"startDate\": \"2026-12-17\",\n  \"endDate\": \"2026-12-31\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "422",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Project already exists.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "2. Get Project Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "{{projectId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "2. Get Project Details - Example (200)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{clientToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/projects/{{projectId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "projects",
+                    "{{projectId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Project retrieved successfully\",\n  \"data\": {\n    \"id\": 4,\n    \"clientId\": 2,\n    \"clientName\": \"Minh Tuan Client\",\n    \"clientEmail\": \"client_flow4@aitasker.com\",\n    \"expertId\": 3,\n    \"expertName\": \"Minh Tuan Expert\",\n    \"expertEmail\": \"expert_flow4@aitasker.com\",\n    \"jobId\": 4,\n    \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n    \"proposalId\": 4,\n    \"status\": \"ACTIVE\",\n    \"startDate\": \"2026-12-16\",\n    \"endDate\": \"2026-12-30\",\n    \"totalMilestones\": 0,\n    \"completedMilestones\": 0,\n    \"totalBudget\": 0,\n    \"paidAmount\": 0,\n    \"remainingAmount\": 0,\n    \"milestones\": null,\n    \"createdAt\": \"2026-12-16T19:01:49.347737\",\n    \"updatedAt\": \"2026-12-16T19:01:49.347737\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:49.553047875\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "3. Get My Projects",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "me"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "3. Get My Projects - Example (200)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{clientToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/projects/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "projects",
+                    "me"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Projects retrieved successfully\",\n  \"data\": [\n    {\n      \"id\": 4,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 4,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 4,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-16\",\n      \"endDate\": \"2026-12-30\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:01:49.347737\",\n      \"updatedAt\": \"2026-12-16T19:01:49.347737\"\n    },\n    {\n      \"id\": 3,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 3,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 3,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-17\",\n      \"endDate\": \"2027-01-05\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:01:41.12512\",\n      \"updatedAt\": \"2026-12-16T19:01:41.656228\"\n    },\n    {\n      \"id\": 2,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 2,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 2,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-17\",\n      \"endDate\": \"2027-01-05\",\n      \"totalMilestones\": 1,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:00:52.069087\",\n      \"updatedAt\": \"2026-12-16T19:00:52.667318\"\n    },\n    {\n      \"id\": 1,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 1,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 1,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-16\",\n      \"endDate\": \"2026-12-30\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:00:36.423761\",\n      \"updatedAt\": \"2026-12-16T19:00:36.423761\"\n    }\n  ],\n  \"timestamp\": \"2026-12-16T19:01:49.63272365\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "4. Get Client Projects",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/client",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "client"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "4. Get Client Projects - Example (200)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{clientToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/projects/client",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "projects",
+                    "client"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Client projects retrieved successfully\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 1,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 1,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-16\",\n      \"endDate\": \"2026-12-30\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:00:36.423761\",\n      \"updatedAt\": \"2026-12-16T19:00:36.423761\"\n    },\n    {\n      \"id\": 2,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 2,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 2,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-17\",\n      \"endDate\": \"2027-01-05\",\n      \"totalMilestones\": 1,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:00:52.069087\",\n      \"updatedAt\": \"2026-12-16T19:00:52.667318\"\n    },\n    {\n      \"id\": 3,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 3,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 3,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-17\",\n      \"endDate\": \"2027-01-05\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:01:41.12512\",\n      \"updatedAt\": \"2026-12-16T19:01:41.656228\"\n    },\n    {\n      \"id\": 4,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 4,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 4,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-16\",\n      \"endDate\": \"2026-12-30\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:01:49.347737\",\n      \"updatedAt\": \"2026-12-16T19:01:49.347737\"\n    }\n  ],\n  \"timestamp\": \"2026-12-16T19:01:49.696111574\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "5. Get Expert Projects",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{expertToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/expert",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "expert"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "5. Get Expert Projects - Example (200)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{expertToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/projects/expert",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "projects",
+                    "expert"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Expert projects retrieved successfully\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 1,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 1,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-16\",\n      \"endDate\": \"2026-12-30\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:00:36.423761\",\n      \"updatedAt\": \"2026-12-16T19:00:36.423761\"\n    },\n    {\n      \"id\": 2,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 2,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 2,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-17\",\n      \"endDate\": \"2027-01-05\",\n      \"totalMilestones\": 1,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:00:52.069087\",\n      \"updatedAt\": \"2026-12-16T19:00:52.667318\"\n    },\n    {\n      \"id\": 3,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 3,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 3,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-17\",\n      \"endDate\": \"2027-01-05\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:01:41.12512\",\n      \"updatedAt\": \"2026-12-16T19:01:41.656228\"\n    },\n    {\n      \"id\": 4,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 4,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 4,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-16\",\n      \"endDate\": \"2026-12-30\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:01:49.347737\",\n      \"updatedAt\": \"2026-12-16T19:01:49.347737\"\n    }\n  ],\n  \"timestamp\": \"2026-12-16T19:01:49.747129074\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "6. Update Project (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "{{projectId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"2026-12-17\",\n  \"endDate\": \"2027-01-05\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "6. Update Project (Admin) - Example (200)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/projects/{{projectId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "projects",
+                    "{{projectId}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"startDate\": \"2026-12-17\",\n  \"endDate\": \"2027-01-05\",\n  \"status\": \"ACTIVE\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Project updated successfully\",\n  \"data\": {\n    \"id\": 4,\n    \"clientId\": 2,\n    \"clientName\": \"Minh Tuan Client\",\n    \"expertId\": 3,\n    \"expertName\": \"Minh Tuan Expert\",\n    \"jobId\": 4,\n    \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n    \"proposalId\": 4,\n    \"status\": \"ACTIVE\",\n    \"startDate\": \"2026-12-17\",\n    \"endDate\": \"2027-01-05\",\n    \"totalMilestones\": 0,\n    \"completedMilestones\": 0,\n    \"createdAt\": \"2026-12-16T19:01:49.347737\",\n    \"updatedAt\": \"2026-12-16T19:01:49.347737\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:49.812055381\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. FileStorageController (3 APIs)",
+      "item": [
+        {
+          "name": "7. Upload File",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{expertToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/files/upload?projectId={{projectId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "files",
+                "upload"
+              ],
+              "query": [
+                {
+                  "key": "projectId",
+                  "value": "{{projectId}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "7. Upload File - Example (200)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{expertToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/files/upload?projectId={{projectId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "files",
+                    "upload"
+                  ],
+                  "query": [
+                    {
+                      "key": "projectId",
+                      "value": "{{projectId}}"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": ""
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Tải tập tin lên hệ thống thành công!\",\n  \"data\": {\n    \"id\": 3,\n    \"fileName\": \"delivery_v1.pdf\",\n    \"fileType\": \"application/pdf\",\n    \"filePath\": \"/app/uploads/5c45f30b-1723-47ee-9893-fb8529995a10_delivery_v1.pdf\",\n    \"fileSize\": 51,\n    \"uploadedBy\": 3,\n    \"relatedProjectId\": 4,\n    \"createdAt\": \"2026-12-16T19:01:49.838120716\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:49.848402234\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "8. Download File",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/files/{{fileId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "files",
+                "{{fileId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "8. Download File - Example (200)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{clientToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/files/{{fileId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "files",
+                    "{{fileId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\n%%EOF\n"
+            }
+          ]
+        },
+        {
+          "name": "18. Delete File",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{expertToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/files/{{tempFileId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "files",
+                "{{tempFileId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "18. Delete File - Example (200)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{expertToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/files/{{tempFileId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "files",
+                    "{{tempFileId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Xóa tập tin khỏi hệ thống thành công!\",\n  \"data\": null,\n  \"timestamp\": \"2026-12-16T19:01:50.462123714\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. MilestoneController & DeliveryController (9 APIs)",
+      "item": [
+        {
+          "name": "9. Create Milestone",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/milestones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "milestones"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": 4,\n  \"title\": \"Milestone 1 - Backend API\",\n  \"description\": \"Deliver REST APIs and Swagger docs\",\n  \"amount\": 500,\n  \"dueDate\": \"2026-12-25\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "9. Create Milestone - Example (201)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{clientToken}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/milestones",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "milestones"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"projectId\": 4,\n  \"title\": \"Milestone 1 - Backend API\",\n  \"description\": \"Deliver REST APIs and Swagger docs\",\n  \"amount\": 500,\n  \"dueDate\": \"2026-12-25\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Milestone created successfully\",\n  \"data\": {\n    \"id\": 2,\n    \"projectId\": 4,\n    \"title\": \"Milestone 1 - Backend API\",\n    \"description\": \"Deliver REST APIs and Swagger docs\",\n    \"amount\": 500,\n    \"dueDate\": \"2026-12-25\",\n    \"status\": \"PENDING\",\n    \"totalDeliveries\": 0,\n    \"latestVersion\": 0,\n    \"submittedAt\": null,\n    \"approvedAt\": null,\n    \"paid\": false,\n    \"createdAt\": \"2026-12-16T19:01:49.975395805\",\n    \"updatedAt\": \"2026-12-16T19:01:49.975395805\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:49.988339212\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "10. Get Milestones by Project",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/milestones/project/{{projectId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "milestones",
+                "project",
+                "{{projectId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "10. Get Milestones by Project - Example (200)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{clientToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/milestones/project/{{projectId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "milestones",
+                    "project",
+                    "{{projectId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Lấy danh sách milestone thành công\",\n  \"data\": [\n    {\n      \"id\": 2,\n      \"projectId\": 4,\n      \"title\": \"Milestone 1 - Backend API\",\n      \"description\": \"Deliver REST APIs and Swagger docs\",\n      \"amount\": 500.0,\n      \"dueDate\": \"2026-12-25\",\n      \"status\": \"PENDING\",\n      \"totalDeliveries\": 0,\n      \"latestVersion\": 0,\n      \"submittedAt\": null,\n      \"approvedAt\": null,\n      \"paid\": false,\n      \"createdAt\": \"2026-12-16T19:01:49.975396\",\n      \"updatedAt\": \"2026-12-16T19:01:49.975396\"\n    }\n  ],\n  \"timestamp\": \"2026-12-16T19:01:50.061140337\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "11. Update Milestone",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/milestones/{{milestoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "milestones",
+                "{{milestoneId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Milestone 1 - Backend API & Postman\",\n  \"description\": \"Deliver REST APIs, Swagger docs, and unit tests\",\n  \"amount\": 500,\n  \"dueDate\": \"2026-12-26\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "11. Update Milestone - Example (200)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{clientToken}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/milestones/{{milestoneId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "milestones",
+                    "{{milestoneId}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Milestone 1 - Backend API & Postman\",\n  \"description\": \"Deliver REST APIs, Swagger docs, and unit tests\",\n  \"amount\": 500,\n  \"dueDate\": \"2026-12-26\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Milestone updated successfully\",\n  \"data\": {\n    \"id\": 2,\n    \"projectId\": 4,\n    \"title\": \"Milestone 1 - Backend API & Postman\",\n    \"description\": \"Deliver REST APIs, Swagger docs, and unit tests\",\n    \"amount\": 500,\n    \"dueDate\": \"2026-12-26\",\n    \"status\": \"PENDING\",\n    \"totalDeliveries\": 0,\n    \"latestVersion\": 0,\n    \"submittedAt\": null,\n    \"approvedAt\": null,\n    \"paid\": false,\n    \"createdAt\": \"2026-12-16T19:01:49.975396\",\n    \"updatedAt\": \"2026-12-16T19:01:49.975396\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:50.097749118\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "12. Submit Milestone (v1)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{expertToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/milestones/{{milestoneId}}/submit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "milestones",
+                "{{milestoneId}}",
+                "submit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileUrl\": \"/api/files/3\",\n  \"note\": \"Submitted delivery v1 for review\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "12. Submit Milestone (v1) - Example (200)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{expertToken}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/milestones/{{milestoneId}}/submit",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "milestones",
+                    "{{milestoneId}}",
+                    "submit"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileUrl\": \"/api/files/3\",\n  \"note\": \"Submitted delivery v1 for review\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Milestone submitted successfully\",\n  \"data\": {\n    \"id\": 2,\n    \"projectId\": 4,\n    \"title\": \"Milestone 1 - Backend API & Postman\",\n    \"description\": \"Deliver REST APIs, Swagger docs, and unit tests\",\n    \"amount\": 500.0,\n    \"dueDate\": \"2026-12-26\",\n    \"status\": \"SUBMITTED\",\n    \"totalDeliveries\": 1,\n    \"latestVersion\": 1,\n    \"submittedAt\": \"2026-12-16T19:01:50.146630942\",\n    \"approvedAt\": null,\n    \"paid\": false,\n    \"createdAt\": \"2026-12-16T19:01:49.975396\",\n    \"updatedAt\": \"2026-12-16T19:01:50.088099\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:50.164904392\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "13. Reject Milestone (v1)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/milestones/{{milestoneId}}/reject?reason=Please%20add%20Postman%20examples",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "milestones",
+                "{{milestoneId}}",
+                "reject"
+              ],
+              "query": [
+                {
+                  "key": "reason",
+                  "value": "Please add Postman examples"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "13. Reject Milestone (v1) - Example (200)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{clientToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/milestones/{{milestoneId}}/reject?reason=Please%20add%20Postman%20examples",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "milestones",
+                    "{{milestoneId}}",
+                    "reject"
+                  ],
+                  "query": [
+                    {
+                      "key": "reason",
+                      "value": "Please add Postman examples"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Milestone rejected successfully\",\n  \"data\": {\n    \"id\": 2,\n    \"projectId\": 4,\n    \"title\": \"Milestone 1 - Backend API & Postman\",\n    \"description\": \"Deliver REST APIs, Swagger docs, and unit tests\",\n    \"amount\": 500.0,\n    \"dueDate\": \"2026-12-26\",\n    \"status\": \"REJECTED\",\n    \"totalDeliveries\": 1,\n    \"latestVersion\": 1,\n    \"submittedAt\": \"2026-12-16T19:01:50.146631\",\n    \"approvedAt\": null,\n    \"paid\": false,\n    \"createdAt\": \"2026-12-16T19:01:49.975396\",\n    \"updatedAt\": \"2026-12-16T19:01:50.15439\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:50.210249304\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "14. Submit Delivery (v2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{expertToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/deliveries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "deliveries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"milestoneId\": 2,\n  \"fileUrl\": \"/api/files/3\",\n  \"note\": \"Submitted delivery v2 with Postman examples\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "14. Submit Delivery (v2) - Example (201)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{expertToken}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/deliveries",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "deliveries"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"milestoneId\": 2,\n  \"fileUrl\": \"/api/files/3\",\n  \"note\": \"Submitted delivery v2 with Postman examples\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Delivery submitted successfully\",\n  \"data\": {\n    \"id\": 4,\n    \"milestoneId\": 2,\n    \"milestoneTitle\": \"Milestone 1 - Backend API & Postman\",\n    \"fileUrl\": \"/api/files/3\",\n    \"note\": \"Submitted delivery v2 with Postman examples\",\n    \"version\": 2,\n    \"status\": \"SUBMITTED\",\n    \"submittedById\": 3,\n    \"submittedByName\": \"Minh Tuan Expert\",\n    \"submittedAt\": \"2026-12-16T19:01:50.241431811\",\n    \"approvedAt\": null,\n    \"rejectReason\": null,\n    \"createdAt\": \"2026-12-16T19:01:50.241883518\",\n    \"updatedAt\": \"2026-12-16T19:01:50.241883518\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:50.255591552\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "15. Get Delivery History by Milestone",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/deliveries/milestone/{{milestoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "deliveries",
+                "milestone",
+                "{{milestoneId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "15. Get Delivery History by Milestone - Example (200)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{clientToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/deliveries/milestone/{{milestoneId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "deliveries",
+                    "milestone",
+                    "{{milestoneId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Deliveries retrieved successfully\",\n  \"data\": [\n    {\n      \"id\": 3,\n      \"milestoneId\": 2,\n      \"milestoneTitle\": \"Milestone 1 - Backend API & Postman\",\n      \"fileUrl\": \"/api/files/3\",\n      \"note\": \"Submitted delivery v1 for review\",\n      \"version\": 1,\n      \"status\": \"REJECTED\",\n      \"submittedById\": 3,\n      \"submittedByName\": \"Minh Tuan Expert\",\n      \"submittedAt\": \"2026-12-16T19:01:50.146631\",\n      \"approvedAt\": null,\n      \"rejectReason\": \"Please add Postman example responses (testing versioning)\",\n      \"createdAt\": \"2026-12-16T19:01:50.146974\",\n      \"updatedAt\": \"2026-12-16T19:01:50.19972\"\n    },\n    {\n      \"id\": 4,\n      \"milestoneId\": 2,\n      \"milestoneTitle\": \"Milestone 1 - Backend API & Postman\",\n      \"fileUrl\": \"/api/files/3\",\n      \"note\": \"Submitted delivery v2 with Postman examples\",\n      \"version\": 2,\n      \"status\": \"SUBMITTED\",\n      \"submittedById\": 3,\n      \"submittedByName\": \"Minh Tuan Expert\",\n      \"submittedAt\": \"2026-12-16T19:01:50.241432\",\n      \"approvedAt\": null,\n      \"rejectReason\": null,\n      \"createdAt\": \"2026-12-16T19:01:50.241884\",\n      \"updatedAt\": \"2026-12-16T19:01:50.241884\"\n    }\n  ],\n  \"timestamp\": \"2026-12-16T19:01:50.291938295\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "16. Approve Milestone (v2)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/milestones/{{milestoneId}}/approve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "milestones",
+                "{{milestoneId}}",
+                "approve"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "16. Approve Milestone (v2) - Example (200)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{clientToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/milestones/{{milestoneId}}/approve",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "milestones",
+                    "{{milestoneId}}",
+                    "approve"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Milestone approved successfully\",\n  \"data\": {\n    \"id\": 2,\n    \"projectId\": 4,\n    \"title\": \"Milestone 1 - Backend API & Postman\",\n    \"description\": \"Deliver REST APIs, Swagger docs, and unit tests\",\n    \"amount\": 500.0,\n    \"dueDate\": \"2026-12-26\",\n    \"status\": \"APPROVED\",\n    \"totalDeliveries\": 2,\n    \"latestVersion\": 2,\n    \"submittedAt\": \"2026-12-16T19:01:50.241432\",\n    \"approvedAt\": \"2026-12-16T19:01:50.363723054\",\n    \"paid\": false,\n    \"createdAt\": \"2026-12-16T19:01:49.975396\",\n    \"updatedAt\": \"2026-12-16T19:01:50.24619\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:50.383632792\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "17. Release Milestone Payment",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/milestones/{{milestoneId}}/release-payment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "milestones",
+                "{{milestoneId}}",
+                "release-payment"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "17. Release Milestone Payment - Example (422)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{clientToken}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/milestones/{{milestoneId}}/release-payment",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "milestones",
+                    "{{milestoneId}}",
+                    "release-payment"
+                  ]
+                }
+              },
+              "status": "422",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"No escrow payment held for this milestone. Deposit funds before releasing.\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
