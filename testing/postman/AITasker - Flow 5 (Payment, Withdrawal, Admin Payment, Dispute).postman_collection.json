@@ -1,0 +1,978 @@
+{
+  "info": {
+    "_postman_id": "d5c37904-03b8-4d52-b688-f95bc53372ff",
+    "name": "AITasker - Flow 5 (Payment, Withdrawal, Admin Payment, Dispute)",
+    "description": "SCRUM-22 - Ring 1 - 18 API. Environment: AITasker-Local.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60896060",
+    "_collection_link": "https://go.postman.co/collection/60896060-d5c37904-03b8-4d52-b688-f95bc53372ff?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. PaymentController (/api/payments) - 5 API",
+      "item": [
+        {
+          "name": "F5-01 POST /api/payments/deposit - Client nạp Escrow (HELD)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});",
+                  "var j={};try{j=pm.response.json();}catch(e){}var d=(j&&j.data!==undefined&&j.data!==null)?j.data:j;",
+                  "pm.test('status = HELD',function(){pm.expect(d.status).to.eql('HELD');});",
+                  "var j={};try{j=pm.response.json();}catch(e){}var d=(j&&j.data!==undefined&&j.data!==null)?j.data:j;",
+                  "if(d&&d.id!==undefined){pm.environment.set('paymentId',d.id);}",
+                  "pm.test('Đã lưu paymentId',function(){pm.expect(String(pm.environment.get('paymentId'))).to.match(/^[0-9]+$/);});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/projects/client',method:'GET',header:{'Authorization':'Bearer '+pm.environment.get('clientToken')}},function(e,r){if(!e){var j=r.json();var d=(j&&j.data)?j.data:j;var a=Array.isArray(d)?d:[];var m=0;a.forEach(function(x){if(x.id>m){m=x.id;}});if(m>0){pm.variables.set('projectId',m);}}});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"amount\": 1000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/deposit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "deposit"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F5-02 PUT /api/payments/release - Client giải ngân (RELEASED)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});",
+                  "var j={};try{j=pm.response.json();}catch(e){}var d=(j&&j.data!==undefined&&j.data!==null)?j.data:j;",
+                  "pm.test('status = RELEASED',function(){pm.expect(d.status).to.eql('RELEASED');});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"{{paymentId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/release",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "release"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F5-03 PUT /api/payments/{id}/refund - Admin hoàn tiền (REFUNDED)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});",
+                  "var j={};try{j=pm.response.json();}catch(e){}var d=(j&&j.data!==undefined&&j.data!==null)?j.data:j;",
+                  "pm.test('status = REFUNDED',function(){pm.expect(d.status).to.eql('REFUNDED');});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/projects/client',method:'GET',header:{'Authorization':'Bearer '+pm.environment.get('clientToken')}},function(e,r){var pid=0;if(!e){var j=r.json();var d=(j&&j.data)?j.data:j;var a=Array.isArray(d)?d:[];a.forEach(function(x){if(x.id>pid){pid=x.id;}});}pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/payments/deposit',method:'POST',header:{'Content-Type':'application/json','Authorization':'Bearer '+pm.environment.get('clientToken')},body:{mode:'raw',raw:JSON.stringify({projectId:pid,amount:1000})}},function(e2,r2){if(!e2){var j2=r2.json();var d2=(j2&&j2.data)?j2.data:j2;if(d2&&d2.id!==undefined){pm.environment.set('paymentId',d2.id);}}});});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 1000,\n  \"reason\": \"Admin hoàn tiền thử nghiệm Flow 5\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/{{paymentId}}/refund",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "{{paymentId}}",
+                "refund"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F5-04 GET /api/payments/transactions/{paymentId} - Lịch sử theo Payment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/transactions/{{paymentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "transactions",
+                "{{paymentId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F5-05 GET /api/payments/transactions/me - Lịch sử của tôi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/transactions/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "transactions",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. WithdrawalController (/api/withdrawals) - 2 API",
+      "item": [
+        {
+          "name": "F5-06 POST /api/withdrawals - Expert tạo yêu cầu rút tiền (PENDING)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});",
+                  "var j={};try{j=pm.response.json();}catch(e){}var d=(j&&j.data!==undefined&&j.data!==null)?j.data:j;",
+                  "pm.test('status = PENDING',function(){pm.expect(d.status).to.eql('PENDING');});",
+                  "var j={};try{j=pm.response.json();}catch(e){}var d=(j&&j.data!==undefined&&j.data!==null)?j.data:j;"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{expertToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 300\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/withdrawals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "withdrawals"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F5-07 GET /api/withdrawals/me - Expert xem yêu cầu rút của mình",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{expertToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/withdrawals/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "withdrawals",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. AdminPaymentController (/api/admin/payments) - 4 API",
+      "item": [
+        {
+          "name": "F5-08 GET /api/admin/payments/transactions - Admin xem mọi Transaction",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/payments/transactions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "payments",
+                "transactions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F5-09 GET /api/admin/payments/withdrawals?status=PENDING - Admin xem Withdrawal chờ duyệt",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/payments/withdrawals?status=PENDING",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "payments",
+                "withdrawals"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "PENDING"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F5-10 GET /api/admin/payments - Admin xem mọi Payment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "payments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F5-11 PUT /api/admin/payments/withdrawals/{id}/approve - Admin duyệt rút tiền (APPROVED)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});",
+                  "var j={};try{j=pm.response.json();}catch(e){}var d=(j&&j.data!==undefined&&j.data!==null)?j.data:j;",
+                  "pm.test('status = APPROVED',function(){pm.expect(d.status).to.eql('APPROVED');});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/admin/payments/withdrawals?status=PENDING',method:'GET',header:{'Authorization':'Bearer '+pm.environment.get('adminToken')}},function(e,r){if(!e){var j=r.json();var d=(j&&j.data)?j.data:j;var a=Array.isArray(d)?d:[];var m=0;a.forEach(function(x){if(x.id>m){m=x.id;}});if(m>0){pm.variables.set('withdrawalId',m);}}});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/payments/withdrawals/{{withdrawalId}}/approve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "payments",
+                "withdrawals",
+                "{{withdrawalId}}",
+                "approve"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. DisputeController (/api/disputes) - 6 API",
+      "item": [
+        {
+          "name": "F5-12 POST /api/disputes - Client mở Dispute (OPEN)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 201',function(){pm.response.to.have.status(201);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});",
+                  "var j={};try{j=pm.response.json();}catch(e){}var d=(j&&j.data!==undefined&&j.data!==null)?j.data:j;",
+                  "pm.test('status = OPEN',function(){pm.expect(d.status).to.eql('OPEN');});",
+                  "var j={};try{j=pm.response.json();}catch(e){}var d=(j&&j.data!==undefined&&j.data!==null)?j.data:j;",
+                  "if(d&&d.id!==undefined){pm.environment.set('disputeId',d.id);}",
+                  "pm.test('Đã lưu disputeId',function(){pm.expect(String(pm.environment.get('disputeId'))).to.match(/^[0-9]+$/);});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/projects/client',method:'GET',header:{'Authorization':'Bearer '+pm.environment.get('clientToken')}},function(e,r){if(!e){var j=r.json();var d=(j&&j.data)?j.data:j;var a=Array.isArray(d)?d:[];var m=0;a.forEach(function(x){if(x.id>m){m=x.id;}});if(m>0){pm.variables.set('projectId',m);}}});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/disputes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "disputes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F5-13 GET /api/disputes - Danh sách Dispute",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/disputes?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "disputes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F5-14 GET /api/disputes/{id} - Chi tiết Dispute",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/disputes/{{disputeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "disputes",
+                "{{disputeId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F5-15 POST /api/disputes/{id}/evidence - Thêm bằng chứng",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n  \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/disputes/{{disputeId}}/evidence",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "disputes",
+                "{{disputeId}}",
+                "evidence"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F5-16 POST /api/disputes/{id}/messages - Thêm tin nhắn trong Dispute",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{expertToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Expert xác nhận đã nhận thông tin và sẽ chỉnh sửa theo yêu cầu\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/disputes/{{disputeId}}/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "disputes",
+                "{{disputeId}}",
+                "messages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F5-17 PUT /api/disputes/{id}/resolve - Admin xử lý Dispute (RESOLVED)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});",
+                  "var j={};try{j=pm.response.json();}catch(e){}var d=(j&&j.data!==undefined&&j.data!==null)?j.data:j;",
+                  "pm.test('status = RESOLVED',function(){pm.expect(d.status).to.eql('RESOLVED');});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"RESOLVED\",\n  \"resolution\": \"Đã xem xét bằng chứng và xử lý tranh chấp\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/disputes/{{disputeId}}/resolve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "disputes",
+                "{{disputeId}}",
+                "resolve"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. AdminDisputeController (/api/admin/disputes) - 1 API",
+      "item": [
+        {
+          "name": "F5-18 GET /api/admin/disputes - Admin xem toàn bộ Dispute",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
+                  "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/disputes?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "disputes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
