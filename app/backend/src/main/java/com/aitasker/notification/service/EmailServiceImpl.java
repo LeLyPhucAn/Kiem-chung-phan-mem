@@ -4,6 +4,7 @@ import jakarta.mail.internet.MimeMessage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
@@ -16,6 +17,12 @@ public class EmailServiceImpl implements EmailService {
     // JavaMailSender chỉ được cấu hình khi có SPRING_MAIL_HOST; dùng ObjectProvider
     // để môi trường dev/test không cấu hình SMTP vẫn khởi động được bình thường.
     private final ObjectProvider<JavaMailSender> mailSenderProvider;
+
+    @Value("${spring.mail.username:}")
+    private String mailUsername;
+
+    @Value("${spring.mail.password:}")
+    private String mailPassword;
 
     @Override
     public void sendProposalNotification(String recipientEmail, String proposalTitle, String status) {
@@ -61,7 +68,9 @@ public class EmailServiceImpl implements EmailService {
     public void sendEmail(String to, String subject, String content) {
         JavaMailSender mailSender = mailSenderProvider.getIfAvailable();
 
-        if (mailSender == null) {
+        if (mailSender == null
+                || mailUsername == null || mailUsername.isBlank()
+                || mailPassword == null || mailPassword.isBlank()) {
             logConsoleEmail(to, subject, content);
             return;
         }
@@ -69,6 +78,7 @@ public class EmailServiceImpl implements EmailService {
         try {
             MimeMessage mimeMessage = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
+            helper.setFrom(mailUsername);
             helper.setTo(to);
             helper.setSubject(subject);
             helper.setText(content, false);

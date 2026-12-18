@@ -67,7 +67,7 @@ class JobServiceTest {
 
         SecurityContext securityContext = mock(SecurityContext.class);
         Authentication authentication = new UsernamePasswordAuthenticationToken(owner.getEmail(), null);
-        when(securityContext.getAuthentication()).thenReturn(authentication);
+        lenient().when(securityContext.getAuthentication()).thenReturn(authentication);
 
         securityContextHolderMock = mockStatic(SecurityContextHolder.class);
         securityContextHolderMock.when(SecurityContextHolder::getContext).thenReturn(securityContext);

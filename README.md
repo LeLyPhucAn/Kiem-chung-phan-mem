@@ -1,4 +1,4 @@
-# Kiểm Chứng Phần Mềm — AITasker (`SU26SWP07`)
+# Kiểm Chứng Phần Mềm — AITasker
 
 Repository lưu trữ mã nguồn đối tượng kiểm thử (**SUT — AITasker**), tài liệu đặc tả/cài đặt và toàn bộ hiện vật kiểm thử cho môn **Kiểm chứng phần mềm**.
 

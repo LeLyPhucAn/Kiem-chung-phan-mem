@@ -53,6 +53,7 @@ public class PaymentServiceImpl implements PaymentService {
                 .project(project)
                 .milestone(milestone)
                 .amount(request.getAmount())
+                .remainingAmount(request.getAmount())
                 .status(PaymentStatus.HELD)
                 .transactionRef("TXN-" + System.currentTimeMillis())
                 .build();
@@ -94,6 +95,7 @@ public class PaymentServiceImpl implements PaymentService {
 
         // 4. Cập nhật trạng thái Payment
         payment.setStatus(PaymentStatus.RELEASED);
+        payment.setRemainingAmount(java.math.BigDecimal.ZERO);
         paymentRepository.save(payment);
 
         // 5. Ghi Transaction RELEASE
@@ -125,6 +127,10 @@ public class PaymentServiceImpl implements PaymentService {
     }
 
     payment.setStatus(PaymentStatus.REFUNDED);
+    java.math.BigDecimal remaining = payment.getRemainingAmount() != null
+            ? payment.getRemainingAmount().subtract(amount).max(java.math.BigDecimal.ZERO)
+            : java.math.BigDecimal.ZERO;
+    payment.setRemainingAmount(remaining);
     paymentRepository.save(payment);
     Transaction transaction = Transaction.builder()
                 .payment(payment)

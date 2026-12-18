@@ -41,13 +41,13 @@ public class PaymentController {
     @PostMapping("/deposit")
     @PreAuthorize("hasRole('CLIENT')")
     @Operation(summary = "Nạp tiền vào Escrow", description = "Client nạp tiền giữ cho project/milestone")
-    public ResponseEntity<ApiResponse<Payment>> deposit(
+    public ResponseEntity<ApiResponse<PaymentResponse>> deposit(
             @Valid @RequestBody DepositRequest request,
             @AuthenticationPrincipal CustomUserDetails userDetails
     ) {
         Long clientId = userDetails.getUser().getId();
         Payment payment = paymentService.deposit(request, clientId);
-        return ResponseEntity.ok(ApiResponse.success(payment));
+        return ResponseEntity.ok(ApiResponse.success(PaymentResponse.from(payment)));
     }
 
     /**
@@ -57,13 +57,13 @@ public class PaymentController {
     @PutMapping("/release")
     @PreAuthorize("hasRole('CLIENT')")
     @Operation(summary = "Release tiền cho Expert", description = "Client giải ngân sau khi Milestone APPROVED")
-    public ResponseEntity<ApiResponse<Payment>> release(
+    public ResponseEntity<ApiResponse<PaymentResponse>> release(
             @Valid @RequestBody ReleaseRequest request,
             @AuthenticationPrincipal CustomUserDetails userDetails
     ) {
         Long clientId = userDetails.getUser().getId();
         Payment payment = paymentService.release(request, clientId);
-        return ResponseEntity.ok(ApiResponse.success(payment));
+        return ResponseEntity.ok(ApiResponse.success(PaymentResponse.from(payment)));
     }
 
     /**
@@ -72,30 +72,36 @@ public class PaymentController {
      */
     @GetMapping("/transactions/{paymentId}")
     @Operation(summary = "Xem lịch sử giao dịch theo Payment")
-    public ResponseEntity<ApiResponse<List<Transaction>>> getTransactions(
+    public ResponseEntity<ApiResponse<List<TransactionResponse>>> getTransactions(
             @PathVariable Long paymentId
     ) {
-        List<Transaction> transactions = paymentService.getTransactionHistory(paymentId);
+        List<TransactionResponse> transactions = paymentService.getTransactionHistory(paymentId)
+                .stream()
+                .map(TransactionResponse::from)
+                .toList();
         return ResponseEntity.ok(ApiResponse.success(transactions));
     }
 
     @GetMapping("/transactions/me")
     @Operation(summary = "Xem lịch sử giao dịch của chính người dùng hiện tại")
-    public ResponseEntity<ApiResponse<List<Transaction>>> getMyTransactions(
+    public ResponseEntity<ApiResponse<List<TransactionResponse>>> getMyTransactions(
             @AuthenticationPrincipal CustomUserDetails userDetails
     ) {
-        List<Transaction> transactions = paymentService.getMyTransactionHistory(userDetails.getUser().getId());
+        List<TransactionResponse> transactions = paymentService.getMyTransactionHistory(userDetails.getUser().getId())
+                .stream()
+                .map(TransactionResponse::from)
+                .toList();
         return ResponseEntity.ok(ApiResponse.success(transactions));
     }
 
     @PutMapping("/{id}/refund")
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Hoàn tiền một Payment", description = "Admin chủ động hoàn tiền ngoài luồng Dispute")
-    public ResponseEntity<ApiResponse<Payment>> refund(
+    public ResponseEntity<ApiResponse<PaymentResponse>> refund(
             @PathVariable Long id,
             @Valid @RequestBody RefundRequest request
     ) {
         Payment payment = paymentService.refund(id, request.getAmount(), request.getReason());
-        return ResponseEntity.ok(ApiResponse.success(payment));
+        return ResponseEntity.ok(ApiResponse.success(PaymentResponse.from(payment)));
     }
 }

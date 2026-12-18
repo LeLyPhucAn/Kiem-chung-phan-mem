@@ -2,6 +2,7 @@ package com.aitasker.payment.controller;
 
 import com.aitasker.common.response.ApiResponse;
 import com.aitasker.payment.dto.WithdrawalRequest;
+import com.aitasker.payment.dto.WithdrawalResponse;
 import com.aitasker.payment.entity.Withdrawal;
 import com.aitasker.payment.service.EscrowService;
 import com.aitasker.security.userdetails.CustomUserDetails;
@@ -27,23 +28,26 @@ public class WithdrawalController {
     @PostMapping
     @PreAuthorize("hasRole('EXPERT')")
     @Operation(summary = "Tạo yêu cầu rút tiền")
-    public ResponseEntity<ApiResponse<Withdrawal>> requestWithdrawal(
+    public ResponseEntity<ApiResponse<WithdrawalResponse>> requestWithdrawal(
             @Valid @RequestBody WithdrawalRequest request,
             @AuthenticationPrincipal CustomUserDetails principal
     ) {
         Long expertId = principal.getUser().getId();
         Withdrawal withdrawal = escrowService.requestWithdrawal(request, expertId);
-        return ResponseEntity.ok(ApiResponse.success(withdrawal));
+        return ResponseEntity.ok(ApiResponse.success(WithdrawalResponse.from(withdrawal)));
     }
 
     @GetMapping("/me")
     @PreAuthorize("hasRole('EXPERT')")
     @Operation(summary = "Expert xem danh sách withdrawal của mình")
-    public ResponseEntity<ApiResponse<List<Withdrawal>>> getMyWithdrawals(
+    public ResponseEntity<ApiResponse<List<WithdrawalResponse>>> getMyWithdrawals(
             @AuthenticationPrincipal CustomUserDetails principal
     ) {
         Long expertId = principal.getUser().getId();
-        List<Withdrawal> list = escrowService.getMyWithdrawals(expertId);
+        List<WithdrawalResponse> list = escrowService.getMyWithdrawals(expertId)
+                .stream()
+                .map(WithdrawalResponse::from)
+                .toList();
         return ResponseEntity.ok(ApiResponse.success(list));
     }
 }

@@ -5,8 +5,6 @@ import com.aitasker.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDateTime;
-
 @Entity
 @Table(name = "notifications")
 @Getter
@@ -32,7 +30,4 @@ public class Notification extends BaseEntity {
     @Column(name = "is_read", nullable = false)
     @Builder.Default
     private boolean isRead = false;
-
-    @Builder.Default
-    private LocalDateTime createdAt = LocalDateTime.now();
 }

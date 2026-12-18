@@ -1,6 +1,7 @@
 package com.aitasker.notification.service;
 
 import com.aitasker.exception.ResourceNotFoundException;
+import com.aitasker.notification.dto.NotificationResponse;
 import com.aitasker.notification.entity.Notification;
 import com.aitasker.notification.repository.NotificationRepository;
 import com.aitasker.user.entity.User;
@@ -11,7 +12,6 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -42,7 +42,6 @@ public class NotificationService {
                 .content(content)
                 .type(type)
                 .isRead(false)
-                .createdAt(LocalDateTime.now())
                 .build();
 
         Notification saved = notificationRepository.save(notification);
@@ -56,7 +55,7 @@ public class NotificationService {
         messagingTemplate.convertAndSendToUser(
                 recipient.getEmail(),          // hoặc Principal Name
                 "/queue/notifications",
-                saved
+                NotificationResponse.from(saved)
         );
 
         // Gửi email thông báo song song

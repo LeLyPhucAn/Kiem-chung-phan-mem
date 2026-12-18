@@ -31,13 +31,18 @@ export function useLogin() {
     mutationFn: authApi.login,
     onSuccess: async (data) => {
       setAuth(data);
-      const me = await authApi.me();
-      useAuthStore.getState().setUser(me);
-      queryClient.setQueryData(['currentUser'], me);
-      toast.success('Đăng nhập thành công!');
-      if (me.role === 'ADMIN') navigate('/admin/dashboard');
-      else if (me.role === 'EXPERT') navigate('/expert/dashboard');
-      else navigate('/client/dashboard');
+      try {
+        const me = await authApi.me();
+        useAuthStore.getState().setUser(me);
+        queryClient.setQueryData(['currentUser'], me);
+        toast.success('Đăng nhập thành công!');
+        if (me.role === 'ADMIN') navigate('/admin/dashboard');
+        else if (me.role === 'EXPERT') navigate('/expert/dashboard');
+        else navigate('/client/dashboard');
+      } catch (err) {
+        useAuthStore.getState().clear();
+        toast.error(errorMessage(err));
+      }
     },
     onError: (err) => toast.error(errorMessage(err))
   });
@@ -61,8 +66,10 @@ export function useLogout() {
   const refreshToken = useAuthStore((s) => s.refreshToken);
   const queryClient = useQueryClient();
 
-  return () => {
-    if (refreshToken) authApi.logout(refreshToken).catch(() => {});
+  return async () => {
+    if (refreshToken) {
+      await authApi.logout(refreshToken).catch(() => {});
+    }
     clear();
     queryClient.clear();
     navigate('/login');

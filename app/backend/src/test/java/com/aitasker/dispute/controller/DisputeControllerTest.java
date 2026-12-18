@@ -4,6 +4,8 @@ import com.aitasker.common.enums.DisputeStatus;
 import com.aitasker.common.enums.Role;
 import com.aitasker.dispute.dto.response.DisputeResponse;
 import com.aitasker.dispute.service.DisputeService;
+import com.aitasker.security.filter.RateLimitFilter;
+import com.aitasker.security.jwt.JwtFilter;
 import com.aitasker.security.userdetails.CustomUserDetails;
 import com.aitasker.testsupport.WebMvcTestSecurityConfig;
 import com.aitasker.user.entity.User;
@@ -12,6 +14,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.FilterType;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -24,7 +28,13 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(DisputeController.class)
+@WebMvcTest(
+        controllers = DisputeController.class,
+        excludeFilters = @ComponentScan.Filter(
+                type = FilterType.ASSIGNABLE_TYPE,
+                classes = {JwtFilter.class, RateLimitFilter.class}
+        )
+)
 @Import(WebMvcTestSecurityConfig.class)
 class DisputeControllerTest {
 

@@ -1,6 +1,6 @@
 package com.aitasker.notification.controller;
 
-import com.aitasker.notification.entity.Notification;
+import com.aitasker.notification.dto.NotificationResponse;
 import com.aitasker.notification.service.NotificationService;
 import com.aitasker.security.userdetails.CustomUserDetails;
 import com.aitasker.user.entity.User;
@@ -23,20 +23,24 @@ public class NotificationController {
     private final NotificationService notificationService;
 
     @GetMapping
-    public ResponseEntity<List<Notification>> getNotifications(Authentication authentication) {
+    public ResponseEntity<List<NotificationResponse>> getNotifications(Authentication authentication) {
         User user = getCurrentUser(authentication);
 
-        return ResponseEntity.ok(notificationService.getMyNotifications(user));
+        List<NotificationResponse> responses = notificationService.getMyNotifications(user)
+                .stream()
+                .map(NotificationResponse::from)
+                .toList();
+        return ResponseEntity.ok(responses);
     }
 
     @PutMapping("/{id}/read")
-    public ResponseEntity<Notification> markAsRead(
+    public ResponseEntity<NotificationResponse> markAsRead(
             @PathVariable Long id,
             Authentication authentication
     ) {
         User user = getCurrentUser(authentication);
 
-        return ResponseEntity.ok(notificationService.markAsRead(id, user));
+        return ResponseEntity.ok(NotificationResponse.from(notificationService.markAsRead(id, user)));
     }
 
     private User getCurrentUser(Authentication authentication) {

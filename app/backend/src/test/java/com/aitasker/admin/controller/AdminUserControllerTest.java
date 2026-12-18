@@ -3,6 +3,8 @@ package com.aitasker.admin.controller;
 import com.aitasker.admin.service.AdminUserService;
 import com.aitasker.common.enums.Role;
 import com.aitasker.common.response.PageResponse;
+import com.aitasker.security.filter.RateLimitFilter;
+import com.aitasker.security.jwt.JwtFilter;
 import com.aitasker.security.userdetails.CustomUserDetails;
 import com.aitasker.testsupport.WebMvcTestSecurityConfig;
 import com.aitasker.user.entity.User;
@@ -10,6 +12,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.FilterType;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -20,7 +24,13 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(AdminUserController.class)
+@WebMvcTest(
+        controllers = AdminUserController.class,
+        excludeFilters = @ComponentScan.Filter(
+                type = FilterType.ASSIGNABLE_TYPE,
+                classes = {JwtFilter.class, RateLimitFilter.class}
+        )
+)
 @Import(WebMvcTestSecurityConfig.class)
 class AdminUserControllerTest {
 

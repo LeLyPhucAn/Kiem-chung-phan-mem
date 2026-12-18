@@ -10,7 +10,9 @@ import com.aitasker.analytics.repository.AnalyticsEventRepository;
 import com.aitasker.analytics.repository.SystemMetricRepository;
 import com.aitasker.ai.config.AiProperties;
 import com.aitasker.ai.gateway.AiGateway;
+import com.aitasker.common.enums.DisputeStatus;
 import com.aitasker.common.enums.Role;
+import com.aitasker.dispute.repository.DisputeRepository;
 import com.aitasker.job.repository.JobPostRepository;
 import com.aitasker.user.entity.User;
 import com.aitasker.payment.repository.PaymentRepository;
@@ -45,6 +47,7 @@ public class AnalyticsService {
     private final ProjectRepository projectRepository;
     private final ProposalRepository proposalRepository;
     private final PaymentRepository paymentRepository;
+    private final DisputeRepository disputeRepository;
     private final AiGateway aiGateway;
     private final AiProperties aiProperties;
 
@@ -86,6 +89,10 @@ public class AnalyticsService {
         LocalDateTime monthStart = LocalDateTime.now().withDayOfMonth(1).withHour(0).withMinute(0).withSecond(0);
         BigDecimal revenueThisMonth = paymentRepository.getRevenueSince(monthStart);
 
+        long totalDisputes = disputeRepository.count();
+        long openDisputes = disputeRepository.countByStatusIn(
+                List.of(DisputeStatus.OPEN, DisputeStatus.IN_REVIEW));
+
         return DashboardSummaryResponse.builder()
                 .totalUsers(totalUsers)
                 .totalClients(totalClients)
@@ -100,6 +107,8 @@ public class AnalyticsService {
                 .proposalAcceptanceRate(proposalAcceptanceRate)
                 .totalRevenue(totalRevenue)
                 .revenueThisMonth(revenueThisMonth)
+                .totalDisputes(totalDisputes)
+                .openDisputes(openDisputes)
                 .aiPromptsUsed(aiPromptsUsed)
                 .recommendationsGenerated(recommendationsGenerated)
                 .activeAiProvider(aiGateway.getActiveProviderName())

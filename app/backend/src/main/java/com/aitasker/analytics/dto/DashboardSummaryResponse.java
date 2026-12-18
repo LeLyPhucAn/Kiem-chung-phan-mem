@@ -27,6 +27,9 @@ public class DashboardSummaryResponse {
     private BigDecimal totalRevenue;
     private BigDecimal revenueThisMonth;
 
+    private long totalDisputes;
+    private long openDisputes;
+
     private long aiPromptsUsed;
     private long recommendationsGenerated;
 
