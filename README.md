@@ -155,6 +155,3 @@ Xem bộ Collection Postman tại [testing/postman/aitasker.postman_collection.j
 - Chuyển lưu trữ tệp sang Cloud Storage và tích hợp cổng thanh toán thực tế
 - Đóng gói triển khai đồng bộ bằng Docker Compose
 
-## Giấy phép (License)
-
-Dự án phục vụ mục đích học tập và thực hành học phần **Kiểm chứng phần mềm** tại Trường Đại học Giao thông Vận tải TP.HCM (UTH).
