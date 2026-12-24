@@ -93,6 +93,28 @@
               ],
               "body": "{\n  \"success\": false,\n  \"message\": \"Project already exists.\"\n}"
             }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201 or 422\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201, 422]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});",
+                  "pm.test(\"Response contains message or data\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.satisfy(d => d.hasOwnProperty(\"data\") || d.hasOwnProperty(\"message\"));",
+                  "});"
+                ]
+              }
+            }
           ]
         },
         {
@@ -152,6 +174,24 @@
                 }
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Project retrieved successfully\",\n  \"data\": {\n    \"id\": 4,\n    \"clientId\": 2,\n    \"clientName\": \"Minh Tuan Client\",\n    \"clientEmail\": \"client_flow4@aitasker.com\",\n    \"expertId\": 3,\n    \"expertName\": \"Minh Tuan Expert\",\n    \"expertEmail\": \"expert_flow4@aitasker.com\",\n    \"jobId\": 4,\n    \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n    \"proposalId\": 4,\n    \"status\": \"ACTIVE\",\n    \"startDate\": \"2026-12-16\",\n    \"endDate\": \"2026-12-30\",\n    \"totalMilestones\": 0,\n    \"completedMilestones\": 0,\n    \"totalBudget\": 0,\n    \"paidAmount\": 0,\n    \"remainingAmount\": 0,\n    \"milestones\": null,\n    \"createdAt\": \"2026-12-16T19:01:49.347737\",\n    \"updatedAt\": \"2026-12-16T19:01:49.347737\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:49.553047875\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
             }
           ]
         },
@@ -213,6 +253,24 @@
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Projects retrieved successfully\",\n  \"data\": [\n    {\n      \"id\": 4,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 4,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 4,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-16\",\n      \"endDate\": \"2026-12-30\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:01:49.347737\",\n      \"updatedAt\": \"2026-12-16T19:01:49.347737\"\n    },\n    {\n      \"id\": 3,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 3,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 3,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-17\",\n      \"endDate\": \"2027-01-05\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:01:41.12512\",\n      \"updatedAt\": \"2026-12-16T19:01:41.656228\"\n    },\n    {\n      \"id\": 2,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 2,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 2,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-17\",\n      \"endDate\": \"2027-01-05\",\n      \"totalMilestones\": 1,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:00:52.069087\",\n      \"updatedAt\": \"2026-12-16T19:00:52.667318\"\n    },\n    {\n      \"id\": 1,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 1,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 1,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-16\",\n      \"endDate\": \"2026-12-30\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:00:36.423761\",\n      \"updatedAt\": \"2026-12-16T19:00:36.423761\"\n    }\n  ],\n  \"timestamp\": \"2026-12-16T19:01:49.63272365\"\n}"
             }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
           ]
         },
         {
@@ -273,6 +331,24 @@
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Client projects retrieved successfully\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 1,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 1,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-16\",\n      \"endDate\": \"2026-12-30\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:00:36.423761\",\n      \"updatedAt\": \"2026-12-16T19:00:36.423761\"\n    },\n    {\n      \"id\": 2,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 2,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 2,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-17\",\n      \"endDate\": \"2027-01-05\",\n      \"totalMilestones\": 1,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:00:52.069087\",\n      \"updatedAt\": \"2026-12-16T19:00:52.667318\"\n    },\n    {\n      \"id\": 3,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 3,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 3,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-17\",\n      \"endDate\": \"2027-01-05\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:01:41.12512\",\n      \"updatedAt\": \"2026-12-16T19:01:41.656228\"\n    },\n    {\n      \"id\": 4,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 4,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 4,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-16\",\n      \"endDate\": \"2026-12-30\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:01:49.347737\",\n      \"updatedAt\": \"2026-12-16T19:01:49.347737\"\n    }\n  ],\n  \"timestamp\": \"2026-12-16T19:01:49.696111574\"\n}"
             }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
           ]
         },
         {
@@ -332,6 +408,24 @@
                 }
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Expert projects retrieved successfully\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 1,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 1,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-16\",\n      \"endDate\": \"2026-12-30\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:00:36.423761\",\n      \"updatedAt\": \"2026-12-16T19:00:36.423761\"\n    },\n    {\n      \"id\": 2,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 2,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 2,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-17\",\n      \"endDate\": \"2027-01-05\",\n      \"totalMilestones\": 1,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:00:52.069087\",\n      \"updatedAt\": \"2026-12-16T19:00:52.667318\"\n    },\n    {\n      \"id\": 3,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 3,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 3,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-17\",\n      \"endDate\": \"2027-01-05\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:01:41.12512\",\n      \"updatedAt\": \"2026-12-16T19:01:41.656228\"\n    },\n    {\n      \"id\": 4,\n      \"clientId\": 2,\n      \"clientName\": \"Minh Tuan Client\",\n      \"expertId\": 3,\n      \"expertName\": \"Minh Tuan Expert\",\n      \"jobId\": 4,\n      \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n      \"proposalId\": 4,\n      \"status\": \"ACTIVE\",\n      \"startDate\": \"2026-12-16\",\n      \"endDate\": \"2026-12-30\",\n      \"totalMilestones\": 0,\n      \"completedMilestones\": 0,\n      \"createdAt\": \"2026-12-16T19:01:49.347737\",\n      \"updatedAt\": \"2026-12-16T19:01:49.347737\"\n    }\n  ],\n  \"timestamp\": \"2026-12-16T19:01:49.747129074\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
             }
           ]
         },
@@ -420,6 +514,24 @@
                 }
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Project updated successfully\",\n  \"data\": {\n    \"id\": 4,\n    \"clientId\": 2,\n    \"clientName\": \"Minh Tuan Client\",\n    \"expertId\": 3,\n    \"expertName\": \"Minh Tuan Expert\",\n    \"jobId\": 4,\n    \"jobTitle\": \"Flow 4 Test Project - AI Chatbot\",\n    \"proposalId\": 4,\n    \"status\": \"ACTIVE\",\n    \"startDate\": \"2026-12-17\",\n    \"endDate\": \"2027-01-05\",\n    \"totalMilestones\": 0,\n    \"completedMilestones\": 0,\n    \"createdAt\": \"2026-12-16T19:01:49.347737\",\n    \"updatedAt\": \"2026-12-16T19:01:49.347737\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:49.812055381\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
             }
           ]
         }
@@ -518,6 +630,24 @@
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Tải tập tin lên hệ thống thành công!\",\n  \"data\": {\n    \"id\": 3,\n    \"fileName\": \"delivery_v1.pdf\",\n    \"fileType\": \"application/pdf\",\n    \"filePath\": \"/app/uploads/5c45f30b-1723-47ee-9893-fb8529995a10_delivery_v1.pdf\",\n    \"fileSize\": 51,\n    \"uploadedBy\": 3,\n    \"relatedProjectId\": 4,\n    \"createdAt\": \"2026-12-16T19:01:49.838120716\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:49.848402234\"\n}"
             }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
           ]
         },
         {
@@ -578,6 +708,22 @@
               ],
               "body": "%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\n%%EOF\n"
             }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "pm.test(\"Response body is not empty\", function () {",
+                  "    pm.expect(pm.response.responseSize).to.be.above(0);",
+                  "});"
+                ]
+              }
+            }
           ]
         },
         {
@@ -637,6 +783,24 @@
                 }
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Xóa tập tin khỏi hệ thống thành công!\",\n  \"data\": null,\n  \"timestamp\": \"2026-12-16T19:01:50.462123714\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
             }
           ]
         }
@@ -729,6 +893,24 @@
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Milestone created successfully\",\n  \"data\": {\n    \"id\": 2,\n    \"projectId\": 4,\n    \"title\": \"Milestone 1 - Backend API\",\n    \"description\": \"Deliver REST APIs and Swagger docs\",\n    \"amount\": 500,\n    \"dueDate\": \"2026-12-25\",\n    \"status\": \"PENDING\",\n    \"totalDeliveries\": 0,\n    \"latestVersion\": 0,\n    \"submittedAt\": null,\n    \"approvedAt\": null,\n    \"paid\": false,\n    \"createdAt\": \"2026-12-16T19:01:49.975395805\",\n    \"updatedAt\": \"2026-12-16T19:01:49.975395805\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:49.988339212\"\n}"
             }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
           ]
         },
         {
@@ -790,6 +972,24 @@
                 }
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Lấy danh sách milestone thành công\",\n  \"data\": [\n    {\n      \"id\": 2,\n      \"projectId\": 4,\n      \"title\": \"Milestone 1 - Backend API\",\n      \"description\": \"Deliver REST APIs and Swagger docs\",\n      \"amount\": 500.0,\n      \"dueDate\": \"2026-12-25\",\n      \"status\": \"PENDING\",\n      \"totalDeliveries\": 0,\n      \"latestVersion\": 0,\n      \"submittedAt\": null,\n      \"approvedAt\": null,\n      \"paid\": false,\n      \"createdAt\": \"2026-12-16T19:01:49.975396\",\n      \"updatedAt\": \"2026-12-16T19:01:49.975396\"\n    }\n  ],\n  \"timestamp\": \"2026-12-16T19:01:50.061140337\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
             }
           ]
         },
@@ -878,6 +1078,24 @@
                 }
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Milestone updated successfully\",\n  \"data\": {\n    \"id\": 2,\n    \"projectId\": 4,\n    \"title\": \"Milestone 1 - Backend API & Postman\",\n    \"description\": \"Deliver REST APIs, Swagger docs, and unit tests\",\n    \"amount\": 500,\n    \"dueDate\": \"2026-12-26\",\n    \"status\": \"PENDING\",\n    \"totalDeliveries\": 0,\n    \"latestVersion\": 0,\n    \"submittedAt\": null,\n    \"approvedAt\": null,\n    \"paid\": false,\n    \"createdAt\": \"2026-12-16T19:01:49.975396\",\n    \"updatedAt\": \"2026-12-16T19:01:49.975396\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:50.097749118\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
             }
           ]
         },
@@ -969,6 +1187,24 @@
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Milestone submitted successfully\",\n  \"data\": {\n    \"id\": 2,\n    \"projectId\": 4,\n    \"title\": \"Milestone 1 - Backend API & Postman\",\n    \"description\": \"Deliver REST APIs, Swagger docs, and unit tests\",\n    \"amount\": 500.0,\n    \"dueDate\": \"2026-12-26\",\n    \"status\": \"SUBMITTED\",\n    \"totalDeliveries\": 1,\n    \"latestVersion\": 1,\n    \"submittedAt\": \"2026-12-16T19:01:50.146630942\",\n    \"approvedAt\": null,\n    \"paid\": false,\n    \"createdAt\": \"2026-12-16T19:01:49.975396\",\n    \"updatedAt\": \"2026-12-16T19:01:50.088099\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:50.164904392\"\n}"
             }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
           ]
         },
         {
@@ -1042,6 +1278,24 @@
                 }
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Milestone rejected successfully\",\n  \"data\": {\n    \"id\": 2,\n    \"projectId\": 4,\n    \"title\": \"Milestone 1 - Backend API & Postman\",\n    \"description\": \"Deliver REST APIs, Swagger docs, and unit tests\",\n    \"amount\": 500.0,\n    \"dueDate\": \"2026-12-26\",\n    \"status\": \"REJECTED\",\n    \"totalDeliveries\": 1,\n    \"latestVersion\": 1,\n    \"submittedAt\": \"2026-12-16T19:01:50.146631\",\n    \"approvedAt\": null,\n    \"paid\": false,\n    \"createdAt\": \"2026-12-16T19:01:49.975396\",\n    \"updatedAt\": \"2026-12-16T19:01:50.15439\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:50.210249304\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
             }
           ]
         },
@@ -1129,6 +1383,24 @@
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Delivery submitted successfully\",\n  \"data\": {\n    \"id\": 4,\n    \"milestoneId\": 2,\n    \"milestoneTitle\": \"Milestone 1 - Backend API & Postman\",\n    \"fileUrl\": \"/api/files/3\",\n    \"note\": \"Submitted delivery v2 with Postman examples\",\n    \"version\": 2,\n    \"status\": \"SUBMITTED\",\n    \"submittedById\": 3,\n    \"submittedByName\": \"Minh Tuan Expert\",\n    \"submittedAt\": \"2026-12-16T19:01:50.241431811\",\n    \"approvedAt\": null,\n    \"rejectReason\": null,\n    \"createdAt\": \"2026-12-16T19:01:50.241883518\",\n    \"updatedAt\": \"2026-12-16T19:01:50.241883518\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:50.255591552\"\n}"
             }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
           ]
         },
         {
@@ -1190,6 +1462,24 @@
                 }
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Deliveries retrieved successfully\",\n  \"data\": [\n    {\n      \"id\": 3,\n      \"milestoneId\": 2,\n      \"milestoneTitle\": \"Milestone 1 - Backend API & Postman\",\n      \"fileUrl\": \"/api/files/3\",\n      \"note\": \"Submitted delivery v1 for review\",\n      \"version\": 1,\n      \"status\": \"REJECTED\",\n      \"submittedById\": 3,\n      \"submittedByName\": \"Minh Tuan Expert\",\n      \"submittedAt\": \"2026-12-16T19:01:50.146631\",\n      \"approvedAt\": null,\n      \"rejectReason\": \"Please add Postman example responses (testing versioning)\",\n      \"createdAt\": \"2026-12-16T19:01:50.146974\",\n      \"updatedAt\": \"2026-12-16T19:01:50.19972\"\n    },\n    {\n      \"id\": 4,\n      \"milestoneId\": 2,\n      \"milestoneTitle\": \"Milestone 1 - Backend API & Postman\",\n      \"fileUrl\": \"/api/files/3\",\n      \"note\": \"Submitted delivery v2 with Postman examples\",\n      \"version\": 2,\n      \"status\": \"SUBMITTED\",\n      \"submittedById\": 3,\n      \"submittedByName\": \"Minh Tuan Expert\",\n      \"submittedAt\": \"2026-12-16T19:01:50.241432\",\n      \"approvedAt\": null,\n      \"rejectReason\": null,\n      \"createdAt\": \"2026-12-16T19:01:50.241884\",\n      \"updatedAt\": \"2026-12-16T19:01:50.241884\"\n    }\n  ],\n  \"timestamp\": \"2026-12-16T19:01:50.291938295\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
             }
           ]
         },
@@ -1253,6 +1543,24 @@
               ],
               "body": "{\n  \"success\": true,\n  \"message\": \"Milestone approved successfully\",\n  \"data\": {\n    \"id\": 2,\n    \"projectId\": 4,\n    \"title\": \"Milestone 1 - Backend API & Postman\",\n    \"description\": \"Deliver REST APIs, Swagger docs, and unit tests\",\n    \"amount\": 500.0,\n    \"dueDate\": \"2026-12-26\",\n    \"status\": \"APPROVED\",\n    \"totalDeliveries\": 2,\n    \"latestVersion\": 2,\n    \"submittedAt\": \"2026-12-16T19:01:50.241432\",\n    \"approvedAt\": \"2026-12-16T19:01:50.363723054\",\n    \"paid\": false,\n    \"createdAt\": \"2026-12-16T19:01:49.975396\",\n    \"updatedAt\": \"2026-12-16T19:01:50.24619\"\n  },\n  \"timestamp\": \"2026-12-16T19:01:50.383632792\"\n}"
             }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});"
+                ]
+              }
+            }
           ]
         },
         {
@@ -1314,6 +1622,28 @@
                 }
               ],
               "body": "{\n  \"success\": false,\n  \"message\": \"No escrow payment held for this milestone. Deposit funds before releasing.\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 or 422\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 422]);",
+                  "});",
+                  "pm.test(\"Response is JSON with success field\", function () {",
+                  "    pm.response.to.be.json;",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});",
+                  "pm.test(\"Response contains message or data\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.satisfy(d => d.hasOwnProperty(\"data\") || d.hasOwnProperty(\"message\"));",
+                  "});"
+                ]
+              }
             }
           ]
         }
