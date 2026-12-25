@@ -4,22 +4,22 @@
 - **Người rà soát:** Lê Lý Phúc An
 - **Tài liệu rà soát:** `docs/SRS.md` (v1.0)
 - **Phạm vi phụ trách:** Chương 1–2 & Flow 1 (Auth, Token, User, Admin Test)
-- **Package mã nguồn đối chiếu:** `auth`, `user`, `admin`
-- **Ngày thực hiện:** `[DD/MM/2026]`
+- **Package mã nguồn đối chiếu:** `auth`, `user`, `admin`, `security`
+- **Ngày thực hiện:** `24/12/2026`
 
 ## 2. Danh sách phát hiện
 
-*(Điền tất cả các sai lệch, thiếu sót hoặc điểm mơ hồ tìm được khi đối chiếu `docs/SRS.md` với mã nguồn. Thêm dòng mới nếu cần.)*
-
 | ID | Vị trí trong SRS (Mục / Bảng) | Loại lỗi (`Missing` / `Wrong` / `Extra` / `Ambiguous`) | Mức độ (`Major` / `Minor`) | Mô tả vấn đề & đối chiếu mã nguồn | Đề xuất chỉnh sửa tài liệu |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| `FTR-AN-01` | `[VD: Mục 3.x / Bảng x]` | `[Wrong]` | `[Major]` | `[Mô tả cụ thể điểm lệch giữa SRS và code]` | `[Đề xuất nội dung sửa trong SRS]` |
-| `FTR-AN-02` | `[Vị trí]` | `[Loại]` | `[Mức độ]` | `[Mô tả]` | `[Đề xuất]` |
-| `FTR-AN-03` | `[Vị trí]` | `[Loại]` | `[Mức độ]` | `[Mô tả]` | `[Đề xuất]` |
+| `FTR-AN-01` | Bảng 0.1 (`Revision History` dòng `v1.0`), Mục 4.4 (`NFR-08`) & Mục 4.5 (điểm 4) | `Wrong` | `Major` | Bảng 0.1 ghi *"và bản vá P0 Ring 1"*, `NFR-08` ghi *"JUnit 5 / MockMvc (`43/43` tests đạt)"* và Mục 4.5 mô tả đã áp các bản chuẩn hóa DTO. Thực tế trên nhánh baseline `main` (`v0.1.0`), mã nguồn giữ nguyên bản gốc chưa áp bản vá P0 (lỗi `POST /api/payments/deposit` trả `500` và lỗi context filter trên một số lớp `@WebMvcTest` vẫn tồn tại). | Cập nhật lại Bảng 0.1, `NFR-08` và Mục 4.5 phản ánh đúng mã nguồn gốc trên `main` (`v0.1.0`), tách các lỗi chưa vá sang `testing/bug-reports/known-issues.md`. |
+| `FTR-AN-02` | Mục 3.3 (`UC-02`, Bảng 3.3 — `E3`) & Mục 4.3 (`BR-03`) | `Wrong` | `Major` | `UC-02` và `BR-03` đặc tả tài khoản `BANNED` hoặc `SUSPENDED` bị từ chối đăng nhập (HTTP `403`) và không dùng được token cũ. Tuy nhiên trong `AuthServiceImpl.java` (dòng 104–144), hàm `login()` không kiểm tra `user.getStatus()`; đồng thời `CustomUserDetails.java` (dòng 44–53) luôn trả `isAccountNonLocked() = true`, `isEnabled() = true` và `JwtFilter.java` (dòng 65–80) không chặn user `BANNED`. | Giữ nguyên yêu cầu nghiệp vụ ở `BR-03`/`UC-02`, bổ sung ghi chú hành vi thực tế ở Mục 4.5 (Baseline) và ghi nhận lỗi bảo mật vào `testing/bug-reports/known-issues.md`. |
+| `FTR-AN-03` | Mục 3.3 (`UC-02`, Bảng 3.3 — `E4`) & Phụ lục A (`STT 5–7`) | `Wrong` | `Major` | `UC-02 (E4)` ghi *"Gọi `/refresh` bằng token hết hạn hoặc đã thu hồi → từ chối yêu cầu"* nhưng chưa nêu mã HTTP thực tế. Tại `RefreshTokenController.java` (dòng 35–44, 65–79, 86–91), mọi trường hợp lỗi (rỗng token, token hết hạn/revoked, không tìm thấy) đều trả **HTTP `200 OK`** với `ApiResponse.fail(...)` (`success: false`) thay vì `400/401`. Ngoài ra, `revokeToken()` (dòng 61–79) chỉ gắn `@PreAuthorize("isAuthenticated()")`, không kiểm tra `token.getUser()` trùng người gọi (có thể thu hồi token của user khác). | Làm rõ mã HTTP `200` + `success: false` của `/api/auth/token/*` trong `UC-02` và Phụ lục A; ghi nhận lỗ hổng thiếu kiểm tra sở hữu tại `/revoke` vào `known-issues.md`. |
+| `FTR-AN-04` | Mục 4.4 (`NFR-04`) | `Wrong` | `Major` | `NFR-04` nêu chỉ tin header `X-Forwarded-For` khi `trust-forwarded-header=true` và CORS hỗ trợ đầy đủ `OPTIONS` preflight. Đối chiếu mã nguồn: (1) `RateLimitFilter.java` (dòng 53–60) có kiểm tra `trustForwardedHeader`, nhưng `AuthServiceImpl.java` (dòng 94–99) đọc trực tiếp `req.getHeader("X-Forwarded-For")` không qua cờ này (dễ giả IP né khóa brute-force theo IP); (2) `SecurityConfig.java` (dòng 52–56) chỉ khai báo `GET, POST, PUT, DELETE, PATCH`, thiếu `OPTIONS`. | Bổ sung ghi chú sai lệch thực tế ở Mục 4.5 và chuyển cả 2 điểm bảo mật/CORS này vào `testing/bug-reports/known-issues.md` để lập Bug ở vòng sau. |
+| `FTR-AN-05` | Mục 3.2 (Bảng 3.1: `UC-03`, `UC-04`) & Mục 3.3 | `Missing` | `Major` | Bảng 3.1 liệt kê `UC-03` (Khôi phục mật khẩu) và `UC-04` (Xem thông tin `/api/users/me`), nhưng Mục 3.3 nhảy từ `UC-02` sang `UC-06`, thiếu đặc tả chi tiết cho `forgot-password`, `reset-password` (`PasswordResetServiceImpl.java`: xóa token cũ, hiệu lực 15 phút, đánh dấu `used=true`, ném `BusinessException`) và `/api/users/me`. Ngoài ra `RegisterRequest.java` (dòng 21) và `ResetPasswordRequest.java` (dòng 17) chỉ có `@Size(min = 6)`, chưa có giới hạn độ dài tối đa (`max`). | Bổ sung bảng đặc tả ngắn cho `UC-03`, `UC-04` và ghi chú ràng buộc biên mật khẩu (`min=6`, chưa có `max`) trong `docs/SRS.md` v1.1. |
+| `FTR-AN-06` | Mục 1.5 (`[6]`), Mục 2.1 & Mục 4.5 | `Wrong` | `Minor` | Mục 1.5 (`[6]`) và Mục 4.5 vẫn tham chiếu nhánh cũ `ring-1-setup-srs-postman` thay vì `main` (`v0.1.0`). Đồng thời `SecurityConfig.java` (dòng 72–73) cấu hình phân quyền cho `/api/expert/**` (số ít) và `/api/client/**`, trong khi các Controller thực tế dùng `/api/experts/**` (số nhiều) và không có endpoint `/api/client/**`. | Cập nhật tham chiếu nhánh thành `main` (`v0.1.0`) trong Mục 1.5 & Mục 4.5; ghi chú rule thừa/lệch `/api/expert/**` vào `known-issues.md`. |
 
 ## 3. Tóm tắt số liệu
-- **Tổng số phát hiện:** `[Điền số]`
-- **Phân theo mức độ:** Major: `[0]` · Minor: `[0]`
-- **Phân theo loại:** Missing: `[0]` · Wrong: `[0]` · Extra: `[0]` · Ambiguous: `[0]`
-- **Ghi chú thêm cho buổi họp FTR:** `[Điền nếu có]`
-r
+- **Tổng số phát hiện:** `6`
+- **Phân theo mức độ:** Major: `5` · Minor: `1`
+- **Phân theo loại:** Missing: `1` · Wrong: `5` · Extra: `0` · Ambiguous: `0`
+- **Ghi chú thêm cho buổi họp FTR:** Các phát hiện `FTR-AN-01`, `FTR-AN-05`, `FTR-AN-06` (phần tham chiếu nhánh) cần `Accept` để cập nhật trực tiếp vào `docs/SRS.md` v1.1. Các phát hiện lỗi mã nguồn (`FTR-AN-02` user `BANNED` vẫn đăng nhập, `FTR-AN-03` `/revoke` thiếu kiểm tra sở hữu, `FTR-AN-04` `X-Forwarded-For` ở `AuthServiceImpl` & thiếu `OPTIONS` CORS) đề xuất `Defer` sang `testing/bug-reports/known-issues.md` để lập Bug Report ở vòng sau (không sửa `app/` trong Ring 2).
