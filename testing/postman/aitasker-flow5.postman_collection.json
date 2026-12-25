@@ -1595,8 +1595,8 @@
                   ]
                 }
               },
-              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
-              "code": 422,
+              "status": "Created",
+              "code": 201,
               "_postman_previewlanguage": null,
               "header": [
                 {
@@ -1645,7 +1645,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:59:18 GMT"
+                  "value": "Thu, 24 Dec 2026 15:07:49 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -1657,7 +1657,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": false,\n    \"message\": \"Project này đang có một Dispute chưa được xử lý xong\"\n}"
+              "body": "{\n    \"success\": true,\n    \"message\": \"Dispute created successfully\",\n    \"data\": {\n        \"id\": 2,\n        \"projectId\": 1,\n        \"projectTitle\": \"Job test Flow 5\",\n        \"createdById\": 2,\n        \"createdByName\": \"Client Hau Test\",\n        \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n        \"status\": \"OPEN\",\n        \"resolution\": null,\n        \"resolvedAt\": null,\n        \"evidences\": [],\n        \"messages\": [],\n        \"createdAt\": \"2026-12-24T22:07:49.9493008\"\n    },\n    \"timestamp\": \"2026-12-24T22:07:49.9879257\"\n}"
             }
           ]
         },
@@ -1859,8 +1859,8 @@
                   ]
                 }
               },
-              "status": "Internal Server Error",
-              "code": 500,
+              "status": "OK",
+              "code": 200,
               "_postman_previewlanguage": null,
               "header": [
                 {
@@ -1909,15 +1909,19 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:59:29 GMT"
+                  "value": "Thu, 24 Dec 2026 15:10:05 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
                 },
                 {
                   "key": "Connection",
-                  "value": "close"
+                  "value": "keep-alive"
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": false,\n    \"message\": \"Internal Server Error\"\n}"
+              "body": "{\n    \"success\": true,\n    \"message\": \"Dispute retrieved successfully\",\n    \"data\": {\n        \"id\": 2,\n        \"projectId\": 1,\n        \"projectTitle\": \"Job test Flow 5\",\n        \"createdById\": 2,\n        \"createdByName\": \"Client Hau Test\",\n        \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n        \"status\": \"OPEN\",\n        \"resolution\": null,\n        \"resolvedAt\": null,\n        \"evidences\": [],\n        \"messages\": [],\n        \"createdAt\": \"2026-12-24T22:07:49.949301\"\n    },\n    \"timestamp\": \"2026-12-24T22:10:05.6683331\"\n}"
             }
           ]
         },
@@ -2008,17 +2012,57 @@
                   ]
                 }
               },
-              "status": "Unauthorized",
-              "code": 401,
+              "status": "OK",
+              "code": 200,
               "_postman_previewlanguage": null,
               "header": [
                 {
-                  "key": "Content-Length",
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "X-XSS-Protection",
                   "value": "0"
                 },
                 {
+                  "key": "Cache-Control",
+                  "value": "no-cache, no-store, max-age=0, must-revalidate"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Expires",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "DENY"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:59:34 GMT"
+                  "value": "Thu, 24 Dec 2026 15:10:45 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -2030,7 +2074,7 @@
                 }
               ],
               "cookie": [],
-              "body": null
+              "body": "{\n    \"success\": true,\n    \"message\": \"Evidence added successfully\",\n    \"data\": {\n        \"id\": 2,\n        \"projectId\": 1,\n        \"projectTitle\": \"Job test Flow 5\",\n        \"createdById\": 2,\n        \"createdByName\": \"Client Hau Test\",\n        \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n        \"status\": \"OPEN\",\n        \"resolution\": null,\n        \"resolvedAt\": null,\n        \"evidences\": [\n            {\n                \"id\": 3,\n                \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n                \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\",\n                \"createdAt\": \"2026-12-24T22:10:45.455428\"\n            }\n        ],\n        \"messages\": [],\n        \"createdAt\": \"2026-12-24T22:07:49.949301\"\n    },\n    \"timestamp\": \"2026-12-24T22:10:45.4921045\"\n}"
             }
           ]
         },
@@ -2040,11 +2084,13 @@
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200',function(){pm.response.to.have.status(200);});",
                   "pm.test('Response success = true',function(){var j=pm.response.json();pm.expect(j.success).to.eql(true);});"
-                ]
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
               }
             }
           ],
@@ -2121,17 +2167,57 @@
                   ]
                 }
               },
-              "status": "Unauthorized",
-              "code": 401,
+              "status": "OK",
+              "code": 200,
               "_postman_previewlanguage": null,
               "header": [
                 {
-                  "key": "Content-Length",
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "X-XSS-Protection",
                   "value": "0"
                 },
                 {
+                  "key": "Cache-Control",
+                  "value": "no-cache, no-store, max-age=0, must-revalidate"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Expires",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "DENY"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:59:40 GMT"
+                  "value": "Thu, 24 Dec 2026 15:11:37 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -2143,7 +2229,7 @@
                 }
               ],
               "cookie": [],
-              "body": null
+              "body": "{\n    \"success\": true,\n    \"message\": \"Message sent successfully\",\n    \"data\": {\n        \"id\": 2,\n        \"projectId\": 1,\n        \"projectTitle\": \"Job test Flow 5\",\n        \"createdById\": 2,\n        \"createdByName\": \"Client Hau Test\",\n        \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n        \"status\": \"OPEN\",\n        \"resolution\": null,\n        \"resolvedAt\": null,\n        \"evidences\": [\n            {\n                \"id\": 3,\n                \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n                \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\",\n                \"createdAt\": \"2026-12-24T22:10:45.455428\"\n            }\n        ],\n        \"messages\": [\n            {\n                \"id\": 2,\n                \"senderId\": 4,\n                \"senderName\": \"Expert Hau Test\",\n                \"message\": \"Expert xác nhận đã nhận thông tin và sẽ chỉnh sửa theo yêu cầu\",\n                \"createdAt\": \"2026-12-24T22:11:37.2634947\"\n            }\n        ],\n        \"createdAt\": \"2026-12-24T22:07:49.949301\"\n    },\n    \"timestamp\": \"2026-12-24T22:11:37.2805181\"\n}"
             }
           ]
         },
@@ -2236,17 +2322,57 @@
                   ]
                 }
               },
-              "status": "Unauthorized",
-              "code": 401,
+              "status": "OK",
+              "code": 200,
               "_postman_previewlanguage": null,
               "header": [
                 {
-                  "key": "Content-Length",
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "X-XSS-Protection",
                   "value": "0"
                 },
                 {
+                  "key": "Cache-Control",
+                  "value": "no-cache, no-store, max-age=0, must-revalidate"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Expires",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "DENY"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:59:46 GMT"
+                  "value": "Thu, 24 Dec 2026 15:14:13 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -2258,7 +2384,7 @@
                 }
               ],
               "cookie": [],
-              "body": null
+              "body": "{\n    \"success\": true,\n    \"message\": \"Dispute resolved successfully\",\n    \"data\": {\n        \"id\": 2,\n        \"projectId\": 1,\n        \"projectTitle\": \"Job test Flow 5\",\n        \"createdById\": 2,\n        \"createdByName\": \"Client Hau Test\",\n        \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n        \"status\": \"RESOLVED\",\n        \"resolution\": \"Đã xem xét bằng chứng và xử lý tranh chấp\",\n        \"resolvedAt\": \"2026-12-24T22:14:13.3350784\",\n        \"evidences\": [\n            {\n                \"id\": 3,\n                \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n                \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\",\n                \"createdAt\": \"2026-12-24T22:10:45.455428\"\n            }\n        ],\n        \"messages\": [\n            {\n                \"id\": 2,\n                \"senderId\": 4,\n                \"senderName\": \"Expert Hau Test\",\n                \"message\": \"Expert xác nhận đã nhận thông tin và sẽ chỉnh sửa theo yêu cầu\",\n                \"createdAt\": \"2026-12-24T22:11:37.263495\"\n            }\n        ],\n        \"createdAt\": \"2026-12-24T22:07:49.949301\"\n    },\n    \"timestamp\": \"2026-12-24T22:14:13.3683128\"\n}"
             }
           ]
         }
