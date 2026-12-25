@@ -3,8 +3,8 @@
 
 **Học phần:** Kiểm chứng phần mềm (Mã HP: `122040`)  
 **Trường:** Trường Đại học Giao thông Vận tải TP. Hồ Chí Minh (UTH) — Viện CNTT và Điện, Điện tử  
-**Phiên bản tài liệu:** `v1.0`  
-**Ngày phát hành:** 16/12/2026  
+**Phiên bản tài liệu:** `v1.1`  
+**Ngày phát hành:** 25/12/2026  
 **Người biên soạn:** Lê Lý Phúc An (Nhóm trưởng)  
 **Chuẩn áp dụng:** ISO/IEC/IEEE 29148:2018 (kế thừa IEEE 830) kết hợp chuẩn *Test Basis* môn Kiểm chứng phần mềm  
 **Kho mã nguồn:** `https://github.com/LeLyPhucAn/Kiem-chung-phan-mem`
@@ -19,8 +19,8 @@ Bảng 0.1 ghi nhận toàn bộ lịch sử khởi tạo và cập nhật tài 
 
 | Phiên bản | Ngày cập nhật | Tác giả | Phạm vi thay đổi / Nội dung cập nhật | Trạng thái |
 |---|---|---|---|---|
-| **v1.0** | 16/12/2026 | Lê Lý Phúc An | Khởi tạo SRS v1.0 hoàn chỉnh (5 Chương + 2 Phụ lục) đối chiếu trực tiếp mã nguồn baseline (`app/backend` 31 Controllers / 98 REST API + 1 WebSocket / 26 JPA Entities và `app/frontend`), tài liệu thiết kế gốc và bản vá P0 Ring 1. | Baseline (Ring 1) |
-| *v1.1* | *(Dự kiến Ring 2)* | *Nhóm kiểm thử* | *Cập nhật sau vòng Kiểm thử tĩnh (FTR/Review) và bổ sung điều chỉnh yêu cầu nếu phát hiện thiếu sót trong quá trình thiết kế Test Case.* | *Kế hoạch* |
+| **v1.0** | 16/12/2026 | Lê Lý Phúc An | Khởi tạo SRS v1.0 hoàn chỉnh (5 Chương + 2 Phụ lục) đối chiếu trực tiếp mã nguồn baseline (`app/backend` 31 Controllers / 98 REST API + 1 WebSocket / 26 JPA Entities và `app/frontend`) trên nhánh `main` (`v0.1.0`). | Baseline (Ring 1) |
+| **v1.1** | 25/12/2026 | Lê Lý Phúc An & Nhóm kiểm thử | Cập nhật hoàn chỉnh sau Rà soát kỹ thuật chính thức (FTR Ring 2 — đủ 6/6 phiếu An, Danh, Thái, Tuấn, Hậu, Bão, tổng 52 phát hiện, xem `testing/reports/ring-2/srs-ftr-review-log.md`): bổ sung đặc tả `UC-03`, `UC-04`, `UC-11`, `UC-12`; làm rõ schema AI/Recommendation/Delivery/Chat/Dashboard KPI, ràng buộc biên `FR-01/02/03/04/05/06/07/10/11/12`, trạng thái `JobPost`/`Project`/`Withdrawal`, `BR-08/22/23/24`, `NFR-02/07/08`, Bảng 5.1 (STT 7–10), Phụ lục A (STT 5–7, 10, 12, 14, 15, 18–21, 36–37, 80, 83, 85, 91, 96–97) và tổng hợp sai lệch Baseline `main` (`f31cbbb`) tại Mục 4.5 (`KI-01`..`KI-31`). | Phát hành FTR (Ring 2) |
 
 ---
 
@@ -45,7 +45,7 @@ Bảng 0.2 trình bày danh sách 6 thành viên tham gia dự án Kiểm chứn
 
 ## 1.1. Mục đích tài liệu
 
-Tài liệu Đặc tả Yêu cầu Phần mềm (*Software Requirements Specification — SRS*) phiên bản `v1.0` mô tả đầy đủ, nhất quán và có thể kiểm chứng các yêu cầu chức năng, yêu cầu phi chức năng, luồng nghiệp vụ, quy tắc nghiệp vụ, chuyển đổi trạng thái và mô hình dữ liệu của hệ thống **AITasker**.
+Tài liệu Đặc tả Yêu cầu Phần mềm (*Software Requirements Specification — SRS*) phiên bản `v1.1` mô tả đầy đủ, nhất quán và có thể kiểm chứng các yêu cầu chức năng, yêu cầu phi chức năng, luồng nghiệp vụ, quy tắc nghiệp vụ, chuyển đổi trạng thái và mô hình dữ liệu của hệ thống **AITasker**.
 
 Trong khuôn khổ học phần **Kiểm chứng phần mềm (`122040`)**, tài liệu này đóng hai vai trò cốt lõi:
 1. **Cơ sở kiểm thử (*Test Basis*):** Làm đầu vào chính thức để nhóm thực hiện các kỹ thuật kiểm thử tĩnh (rà soát tài liệu, *Formal Technical Review*), thiết kế ca kiểm thử hộp đen (*Equivalence Partitioning*, *Boundary Value Analysis*, *Decision Table Testing*, *State Transition Testing*, *Use Case Testing*), kiểm thử API bằng Postman (**98 REST API + 1 WebSocket**) và đối chiếu độ bao phủ với kiểm thử hộp trắng.
@@ -101,7 +101,7 @@ Các tài liệu làm cơ sở biên soạn SRS v1.0 bao gồm:
 - `[3]` Dorothy Graham, Erik van Veenendaal, Isabel Evans, Rex Black (2018). *Foundations of Software Testing: ISTQB Certification*, Cengage Learning EMEA.
 - `[4]` ISO/IEC/IEEE 29148:2018. *Systems and software engineering — Life cycle processes — Requirements engineering*.
 - `[5]` Tài liệu tổng quan và thiết kế đồ án gốc AITasker (`docs/system-overview.md` và hồ sơ thiết kế dự án Java).
-- `[6]` Mã nguồn hệ thống AITasker tại kho `Kiem-chung-phan-mem` (nhánh `ring-1-setup-srs-postman`: `app/backend` và `app/frontend`).
+- `[6]` Mã nguồn hệ thống AITasker tại kho `Kiem-chung-phan-mem` (nhánh `main`, tag `v0.1.0`: `app/backend` và `app/frontend`).
 
 ---
 
@@ -126,7 +126,7 @@ Khác với thông số dự kiến ban đầu trong tài liệu thiết kế s�
 | **Bảo mật & Xác thực** | Spring Security, JJWT, BCrypt, RateLimitFilter | `jjwt 0.12.6`, Stateless JWT (24h), Refresh Token (24h / 30d), 100 req/phút/IP |
 | **Giao tiếp thời gian thực** | Spring WebSocket, STOMP, SockJS | Endpoint `/ws`, Broker `/topic`, `/queue`, App Prefix `/app` |
 | **Tài liệu API** | springdoc-openapi-starter-webmvc-ui | `2.8.16`, Swagger UI tại `/swagger-ui/index.html` |
-| **Tích hợp AI** | Google Gemini REST API (tùy chọn bật/tắt) | Model mặc định `gemini-2.0-flash`, cờ `AI_ENABLED` (mặc định `false`), timeout `30s` |
+| **Tích hợp AI** | Đa AI Provider qua `AiGateway` (`gemini`, `openai`, `ollama`) | Provider mặc định `gemini` (model `gemini-2.0-flash`), cờ `AI_ENABLED` (mặc định `false`), timeout `30s` |
 | **Email & Lưu trữ tệp** | Spring Mail (SMTP Gmail 587), Local File Storage | Dev log console khi trống SMTP; thư mục `./uploads/`, giới hạn `10 MB`/tệp |
 | **Frontend SPA** | React, Vite, Tailwind CSS, Zustand, TanStack Query, Axios, STOMPJS | React `19.2.7`, Vite `8.1.1`, Tailwind `3.4.19`, cổng mặc định `5173` |
 
@@ -142,7 +142,7 @@ Hệ thống phục vụ 04 tác nhân con người và 01 tác nhân hệ thố
 | 2 | **Client** (Khách hàng / Doanh nghiệp) | Chính (Con người) | Người thuê dịch vụ AI; có quyền đăng/sửa/xóa công việc, dùng AI Job Assistant, xem gợi ý chuyên gia, duyệt Proposal để tạo Project, quản lý Milestone, nạp & giải ngân Escrow, chat realtime, đánh giá Expert và mở Dispute. |
 | 3 | **AI Expert** (Chuyên gia AI) | Chính (Con người) | Người cung cấp dịch vụ AI; có quyền cập nhật hồ sơ chuyên môn, quản lý Portfolio & Gói dịch vụ AI, dùng AI Service Generator, tìm việc, nộp/rút Proposal, tải tệp & nộp Delivery, chat realtime, yêu cầu rút tiền, đánh giá Client và tham gia Dispute. |
 | 4 | **Administrator** (Quản trị viên) | Chính (Con người) | Người vận hành nền tảng; có quyền quản lý tài khoản (khóa/mở khóa), kiểm duyệt Job/Project/ServicePackage, giám sát giao dịch Escrow, duyệt rút tiền, hoàn tiền, phân xử Dispute, xem Dashboard/Analytics/Reports, tra cứu Audit Logs và gửi email kiểm thử. |
-| 5 | **Gemini AI Service** | Phụ (Hệ thống ngoại vi) | Dịch vụ mô hình ngôn ngữ lớn bên ngoài cung cấp khả năng sinh bản nháp công việc (*AI Job Assistant*) và sinh mô tả gói dịch vụ (*AI Service Generator*) qua HTTPS khi được kích hoạt. |
+| 5 | **AI Service Providers** *(mặc định Gemini)* | Phụ (Hệ thống ngoại vi) | Dịch vụ mô hình ngôn ngữ lớn bên ngoài (`gemini`, `openai`, `ollama` thông qua `AiGateway`) cung cấp khả năng sinh bản nháp công việc (*AI Job Assistant*) và sinh mô tả gói dịch vụ (*AI Service Generator*) khi được kích hoạt. |
 
 Phạm vi truy cập các nhóm chức năng theo vai trò được tóm tắt trong Ma trận phân quyền tại Bảng 2.3.
 
@@ -152,7 +152,7 @@ Phạm vi truy cập các nhóm chức năng theo vai trò được tóm tắt t
 |---|:---:|:---:|:---:|:---:|
 | Đăng ký (`CLIENT`/`EXPERT`), Đăng nhập, Quên/Đặt lại mật khẩu | Có | Có | Có | Có |
 | Xem thông tin bản thân (`/api/users/me`), Thu hồi token đăng xuất | Không | Có | Có | Có |
-| Cập nhật Hồ sơ Expert, CRUD Portfolio, CRUD Gói dịch vụ AI | Không | Chỉ xem | Toàn quyền (của mình) | Kiểm duyệt / Xóa |
+| Cập nhật Hồ sơ Expert, Tạo/Xem/Xóa Portfolio, CRUD Gói dịch vụ AI | Không | Chỉ xem | Toàn quyền (của mình) | Kiểm duyệt / Xóa |
 | Đăng, sửa, xóa JobPost & gọi AI Expert Recommendation | Không | Toàn quyền (của mình) | Chỉ xem / Tìm kiếm | Xem tất cả / Xóa |
 | Nộp / Rút Proposal | Không | Không | Có (của mình) | Chỉ xem |
 | Chấp nhận / Từ chối Proposal | Không | Có (chủ Job) | Không | Không |
@@ -186,7 +186,7 @@ Phạm vi truy cập các nhóm chức năng theo vai trò được tóm tắt t
    - Khi khởi chạy lần đầu trên CSDL trống `AITasker`, Hibernate tự tạo đầy đủ 26 bảng (`ddl-auto=update`) và lớp `AdminSeeder` chỉ khởi tạo duy nhất 01 tài khoản quản trị mặc định: `admin@aitasker.com` / `Admin@123`.
    - Hệ thống không có `DemoDataSeeder`; toàn bộ dữ liệu kiểm thử cho `CLIENT`, `EXPERT`, `JobPost`, `Proposal`, `Project` được khởi tạo sạch thông qua các API nghiệp vụ (đảm bảo tính lặp lại của bộ kiểm thử).
 3. **Phụ thuộc dịch vụ ngoài:**
-   - Hai API trợ lý AI (`/api/ai/job-assistant`, `/api/ai/service-generator`) phụ thuộc khóa `AI_GEMINI_API_KEY` và cờ `AI_ENABLED=true`. Khi tắt AI ở môi trường kiểm thử cục bộ, hệ thống được thiết kế trả về HTTP `503 Service Unavailable`.
+   - Hai API trợ lý AI (`/api/ai/job-assistant`, `/api/ai/service-generator`) hỗ trợ đa provider (`gemini`, `openai`, `ollama`, mặc định `gemini`) qua `AiGateway`, phụ thuộc cờ `AI_ENABLED=true` và khóa cấu hình tương ứng (VD `AI_GEMINI_API_KEY`). Khi tắt AI ở môi trường kiểm thử cục bộ, hệ thống được thiết kế trả về HTTP `503 Service Unavailable`.
    - Dịch vụ gửi email (`EmailServiceImpl`) bỏ qua kết nối SMTP thực khi `MAIL_USERNAME` hoặc `MAIL_PASSWORD` để trống ở profile `dev`, đồng thời xuất nội dung email (bao gồm token đặt lại mật khẩu) ra console log để kiểm thử viên xác minh.
 
 ---
@@ -258,7 +258,7 @@ Toàn bộ 28 ca sử dụng (`UC-01` đến `UC-28`) bao phủ trọn vẹn 4 M
 
 ## 3.3. Đặc tả chi tiết các Use Case cốt lõi
 
-Phần này đặc tả chi tiết 12 Use Case cốt lõi đại diện cho toàn bộ 4 Main Flows nhằm làm đầu vào trực tiếp cho kỹ thuật **Use Case Testing** và xây dựng bộ ca kiểm thử Positive/Negative.
+Phần này đặc tả chi tiết 16 Use Case cốt lõi đại diện cho toàn bộ 4 Main Flows nhằm làm đầu vào trực tiếp cho kỹ thuật **Use Case Testing** và xây dựng bộ ca kiểm thử Positive/Negative.
 
 ### UC-01: Đăng ký tài khoản (`POST /api/auth/register`)
 
@@ -285,8 +285,36 @@ Phần này đặc tả chi tiết 12 Use Case cốt lõi đại diện cho toà
 | **Tiền điều kiện** | Tài khoản đã đăng ký, trạng thái `ACTIVE`, email và địa chỉ IP không nằm trong thời gian khóa tạm thời chống brute-force. |
 | **Hậu điều kiện** | Cấp JWT Access Token (hiệu lực 24 giờ) và Refresh Token (24 giờ hoặc 30 ngày nếu `rememberMe = true`); reset bộ đếm đăng nhập sai; ghi `AuditLog` (`LOGIN_SUCCESS`) và `AnalyticsEvent` (`USER_LOGIN`). |
 | **Luồng sự kiện chính** | 1. Người dùng nhập `email`, `password` và tùy chọn `rememberMe` rồi gửi `POST /api/auth/login`.<br>2. Hệ thống kiểm tra trạng thái khóa tạm thời theo email và địa chỉ IP trong `LoginAttemptService`.<br>3. Hệ thống tìm người dùng theo email, xác minh tài khoản đang hoạt động (`ACTIVE`) và đối chiếu mật khẩu BCrypt.<br>4. Hệ thống tạo JWT Access Token, thu hồi Refresh Token cũ (nếu có), sinh và lưu Refresh Token mới.<br>5. Hệ thống trả về `{token, refreshToken, message}`.<br>6. Khi Access Token sắp hết hạn, client gọi `POST /api/auth/token/refresh` để nhận Access Token mới; khi đăng xuất, client gọi `POST /api/auth/token/revoke` để hủy phiên. |
-| **Luồng thay thế / Ngoại lệ** | - **E1 (Sai thông tin xác thực):** Email không tồn tại hoặc sai mật khẩu → tăng bộ đếm lỗi cho email và IP, ghi `AuditLog` (`LOGIN_FAILED`), trả HTTP `400` (`"Email hoặc mật khẩu không đúng!"`).<br>- **E2 (Vượt ngưỡng brute-force):** Đăng nhập sai liên tiếp `>= 5` lần → khóa tạm thời `15 phút`, trả HTTP `400` thông báo tài khoản/IP bị khóa.<br>- **E3 (Tài khoản bị khóa quản trị):** Tài khoản có `status = BANNED` hoặc `SUSPENDED` → từ chối cấp phiên đăng nhập (HTTP `403`).<br>- **E4 (Refresh Token hết hạn/thu hồi):** Gọi `/refresh` bằng token hết hạn hoặc đã thu hồi → từ chối yêu cầu, buộc đăng nhập lại. |
+| **Luồng thay thế / Ngoại lệ** | - **E1 (Sai thông tin xác thực):** Email không tồn tại hoặc sai mật khẩu → tăng bộ đếm lỗi cho email và IP, ghi `AuditLog` (`LOGIN_FAILED`), trả HTTP `400` (`"Email hoặc mật khẩu không đúng!"`).<br>- **E2 (Vượt ngưỡng brute-force):** Đăng nhập sai liên tiếp `>= 5` lần → khóa tạm thời `15 phút`, trả HTTP `400` thông báo tài khoản/IP bị khóa.<br>- **E3 (Tài khoản bị khóa quản trị):** Tài khoản có `status = BANNED` hoặc `SUSPENDED` → từ chối cấp phiên đăng nhập (HTTP `403`).<br>- **E4 (Refresh Token hết hạn/thu hồi):** Gọi `/api/auth/token/refresh`, `/verify` hoặc `/revoke` với token rỗng, không tồn tại, hết hạn hoặc đã thu hồi → `RefreshTokenController` từ chối nghiệp vụ bằng **HTTP `200 OK`** kèm payload `ApiResponse.fail(...)` (`success: false`), buộc đăng nhập lại. |
 | **Business Rules liên quan** | `BR-03`, `BR-04`, `BR-05` |
+
+### UC-03: Khôi phục mật khẩu (`POST /api/auth/forgot-password`, `POST /api/auth/reset-password`)
+
+*Bảng 3.3a. Đặc tả chi tiết UC-03 — Khôi phục mật khẩu.*
+
+| Thành phần | Nội dung đặc tả |
+|---|---|
+| **Mã & Tên UC** | `UC-03` — Yêu cầu quên mật khẩu và đặt lại mật khẩu mới |
+| **Tác nhân chính** | Guest |
+| **Tiền điều kiện** | Người dùng quên mật khẩu và có địa chỉ email hợp lệ (hoặc đã nhận token khôi phục). |
+| **Hậu điều kiện** | Tạo `PasswordResetToken` mới (xóa token cũ chưa dùng của user, hiệu lực `15 phút`); sau khi `reset-password` thành công, mật khẩu được mã hóa BCrypt, token được đánh dấu `used = true`. |
+| **Luồng sự kiện chính** | 1. Người dùng gửi `POST /api/auth/forgot-password` với `email` hợp lệ.<br>2. Nếu email tồn tại, hệ thống xóa token cũ, tạo token mới có hiệu lực `15 phút` và gửi email (hoặc ghi log console ở profile `dev`); phản hồi chung không tiết lộ sự tồn tại của email.<br>3. Người dùng gửi `POST /api/auth/reset-password` kèm `token` và `newPassword` (`>= 6` ký tự).<br>4. Hệ thống xác minh token tồn tại, chưa dùng (`used = false`) và chưa hết hạn, cập nhật mật khẩu mới và đánh dấu `used = true`. |
+| **Luồng thay thế / Ngoại lệ** | - **E1 (Dữ liệu sai):** Email sai định dạng, thiếu token hoặc `newPassword < 6` ký tự → HTTP `400 Bad Request` *(lưu ý DTO hiện chưa có giới hạn `max` ký tự)*.<br>- **E2 (Token không hợp lệ / hết hạn / đã dùng):** Ném `BusinessException` từ chối đặt lại mật khẩu (`422` / `400`). |
+| **Business Rules liên quan** | `BR-05` |
+
+### UC-04: Xem thông tin tài khoản hiện tại (`GET /api/users/me`)
+
+*Bảng 3.3b. Đặc tả chi tiết UC-04 — Xem thông tin tài khoản hiện tại.*
+
+| Thành phần | Nội dung đặc tả |
+|---|---|
+| **Mã & Tên UC** | `UC-04` — Truy vấn thông tin người dùng đang đăng nhập |
+| **Tác nhân chính** | Client, AI Expert, Administrator |
+| **Tiền điều kiện** | Người dùng đã đăng nhập và gửi kèm `Authorization: Bearer <token>` hợp lệ. |
+| **Hậu điều kiện** | Trả về thông tin tài khoản hiện tại (`id`, `name`, `email`, `role`, `status`) không bao gồm `password`. |
+| **Luồng sự kiện chính** | 1. Client gửi `GET /api/users/me` kèm JWT Access Token.<br>2. `JwtFilter` xác thực token, trích xuất thông tin người dùng hiện tại và trả về HTTP `200 OK`. |
+| **Luồng thay thế / Ngoại lệ** | - **E1 (Chưa xác thực / Token sai hoặc hết hạn):** Từ chối truy cập với HTTP `401 Unauthorized` / `403 Forbidden`. |
+| **Business Rules liên quan** | `BR-03` |
 
 ### UC-06: Quản lý Hồ sơ Chuyên gia, Portfolio & Gói dịch vụ AI
 
@@ -298,8 +326,8 @@ Phần này đặc tả chi tiết 12 Use Case cốt lõi đại diện cho toà
 | **Tác nhân chính** | AI Expert (phụ: Gemini AI Service) |
 | **Tiền điều kiện** | Người dùng đã đăng nhập với vai trò `EXPERT`. |
 | **Hậu điều kiện** | Thông tin `ExpertProfile`, danh sách `Portfolio` hoặc `ServicePackage` được lưu mới/cập nhật/xóa trong CSDL. |
-| **Luồng sự kiện chính** | 1. Expert gọi `GET /api/experts/me` để xem hồ sơ hiện tại và `PUT /api/experts/me` để cập nhật `fullName` (2–50 ký tự), `title`, `skills`, `experienceYears` (`>= 0`), `hourlyRate` (`>= 0`).<br>2. Expert thêm dự án tiêu biểu qua `POST /api/experts/portfolio` (`projectName <= 100` ký tự, `description`, `projectUrl`) hoặc xóa qua `DELETE /api/experts/portfolio/{id}`.<br>3. *(Tùy chọn mở rộng)* Expert gọi `POST /api/ai/service-generator?prompt=...` để AI sinh nội dung mô tả gói dịch vụ.<br>4. Expert tạo gói dịch vụ qua `POST /api/services` (`packageName`, `price > 0`, `deliveryDays > 0`), chỉnh sửa qua `PUT /api/services/{id}` hoặc xóa qua `DELETE /api/services/{id}`. |
-| **Luồng thay thế / Ngoại lệ** | - **E1 (Sai vai trò):** Tài khoản `CLIENT` gọi các API cập nhật hồ sơ/portfolio/service → trả HTTP `403 Forbidden`.<br>- **E2 (Vi phạm sở hữu):** Expert sửa hoặc xóa Portfolio / ServicePackage thuộc Expert khác → từ chối (HTTP `403`).<br>- **E3 (AI tắt ở dev):** Gọi `/api/ai/service-generator` khi `AI_ENABLED=false` → trả HTTP `503 Service Unavailable`. |
+| **Luồng sự kiện chính** | 1. Expert gọi `GET /api/experts/me` để xem hồ sơ hiện tại và `PUT /api/experts/me` để cập nhật `fullName` (`@NotBlank`, 2–50 ký tự), `title` (`@NotBlank`), `skills` (`@NotBlank`), `experienceYears` (`@NotNull`, `>= 0`), `hourlyRate` (`@NotNull`, `>= 0`).<br>2. Expert tạo (`POST /api/experts/portfolio`: `projectName <= 100` ký tự, `description`, `projectUrl`), xem (`GET /api/experts/portfolio/{expertId}`) hoặc xóa (`DELETE /api/experts/portfolio/{id}`) Portfolio *(không có API `PUT` sửa Portfolio)*.<br>3. *(Tùy chọn mở rộng)* Expert gọi `POST /api/ai/service-generator?prompt=...` (vai trò kỳ vọng: `EXPERT`) để AI sinh `ServiceGeneratorResponse` gồm 5 trường (`title`, `description`, `tags`, `suggestedPrice`, `deliveryDays`).<br>4. Expert tạo gói dịch vụ qua `POST /api/services` (`packageName`, `price > 0`, `deliveryDays > 0`), cập nhật qua `PUT /api/services/{id}` *(bắt buộc gửi đủ 3 trường)* hoặc xóa qua `DELETE /api/services/{id}`. |
+| **Luồng thay thế / Ngoại lệ** | - **E1 (Sai vai trò):** Tài khoản `CLIENT` gọi các API cập nhật hồ sơ/portfolio/service hoặc `/api/ai/service-generator` → trả HTTP `403 Forbidden`.<br>- **E2 (Không tồn tại / Vi phạm sở hữu):** Xóa Portfolio hoặc sửa/xóa ServicePackage với ID không tồn tại → trả HTTP `404 Not Found` (tra cứu bản ghi trước); ID tồn tại nhưng thuộc Expert khác → trả HTTP `403 Forbidden`.<br>- **E3 (Ngoại lệ AI Service Generator):** `prompt` rỗng → `400`; `AI_ENABLED=false` hoặc thiếu API key → `503 Service Unavailable`; lỗi mạng / lỗi parse JSON từ AI Provider → `422 Unprocessable Entity`. |
 | **Business Rules liên quan** | `BR-06`, `BR-07`, `BR-23` |
 
 ### UC-07: Đăng tin tuyển dụng & Trợ lý AI tạo Job (`POST /api/jobs`, `/api/ai/job-assistant`)
@@ -312,8 +340,8 @@ Phần này đặc tả chi tiết 12 Use Case cốt lõi đại diện cho toà
 | **Tác nhân chính** | Client (phụ: Gemini AI Service) |
 | **Tiền điều kiện** | Người dùng đã đăng nhập với vai trò `CLIENT`. |
 | **Hậu điều kiện** | Bản ghi `job_posts` mới được tạo với trạng thái `OPEN`, gắn `client_id` của người tạo và ghi nhận sự kiện `JOB_CREATED`. |
-| **Luồng sự kiện chính** | 1. *(Tùy chọn)* Client nhập yêu cầu sơ bộ và gọi `POST /api/ai/job-assistant?prompt=...` để nhận bản nháp JSON (`title`, `description`, `skills`, `estimatedBudget`).<br>2. Client hoàn thiện biểu mẫu và gửi `POST /api/jobs` gồm `title`, `description`, `budget > 0`, `deadline >= hôm nay`, `requiredSkills`.<br>3. Hệ thống kiểm tra tính hợp lệ, lưu `JobPost` ở trạng thái `OPEN` và trả về `JobPostResponse`.<br>4. Client có thể cập nhật (`PUT /api/jobs/{id}`) khi công việc chưa ở trạng thái `IN_PROGRESS` hoặc xóa (`DELETE /api/jobs/{id}`). |
-| **Luồng thay thế / Ngoại lệ** | - **E1 (Dữ liệu biên sai):** `budget <= 0`, `deadline` thuộc quá khứ, hoặc trường bắt buộc để trống → trả HTTP `400 Bad Request`.<br>- **E2 (Cập nhật sai trạng thái):** Sửa Job đang `IN_PROGRESS` → trả HTTP `400 Bad Request` (`"Không thể cập nhật Job đang IN_PROGRESS"`).<br>- **E3 (Trái quyền sở hữu):** Client A sửa/xóa Job của Client B → trả HTTP `403 Forbidden`.<br>- **E4 (Xóa Job đang có ràng buộc):** Job đã phát sinh Proposal hoặc Project → hệ thống phải ngăn chặn xóa hoặc thông báo lỗi nghiệp vụ rõ ràng thay vì phát sinh lỗi hệ thống. |
+| **Luồng sự kiện chính** | 1. *(Tùy chọn)* Client nhập yêu cầu sơ bộ và gọi `POST /api/ai/job-assistant?prompt=...` (vai trò kỳ vọng: `CLIENT`) để nhận bản nháp `JobAssistantResponse` gồm 5 trường (`title`, `description`, `skills`, `estimatedBudget`, `currency`).<br>2. Client hoàn thiện biểu mẫu và gửi `POST /api/jobs` gồm `title`, `description`, `budget > 0`, `deadline >= hôm nay` (`YYYY-MM-DD`), `requiredSkills`.<br>3. Hệ thống kiểm tra tính hợp lệ, lưu `JobPost` ở trạng thái `OPEN` và trả về `JobPostResponse`.<br>4. Client có thể cập nhật (`PUT /api/jobs/{id}`) khi công việc chưa ở trạng thái `IN_PROGRESS` hoặc xóa (`DELETE /api/jobs/{id}`). |
+| **Luồng thay thế / Ngoại lệ** | - **E1 (Dữ liệu biên sai):** `budget <= 0`, `deadline` thuộc quá khứ hoặc sai định dạng `YYYY-MM-DD`, trường bắt buộc để trống → trả HTTP `400 Bad Request`.<br>- **E2 (Cập nhật sai trạng thái):** Sửa Job đang `IN_PROGRESS` → trả HTTP `400 Bad Request` (`"Không thể cập nhật Job đang IN_PROGRESS"`).<br>- **E3 (Trái quyền sở hữu):** Client A sửa/xóa Job của Client B → trả HTTP `403 Forbidden`.<br>- **E4 (Xóa Job đang có ràng buộc):** Job đã phát sinh Proposal hoặc Project → hệ thống phải ngăn chặn xóa hoặc thông báo lỗi nghiệp vụ rõ ràng thay vì phát sinh lỗi hệ thống.<br>- **E5 (Ngoại lệ AI Job Assistant):** `prompt` rỗng → `400`; `AI_ENABLED=false` → `503`; lỗi gọi AI Provider / parse JSON → `422`. |
 | **Business Rules liên quan** | `BR-08`, `BR-09`, `BR-23` |
 
 ### UC-08: Gợi ý Chuyên gia AI & Ghi nhận Phản hồi (`/api/ai/recommend-experts/{jobId}`)
@@ -327,7 +355,7 @@ Phần này đặc tả chi tiết 12 Use Case cốt lõi đại diện cho toà
 | **Tiền điều kiện** | `JobPost` tồn tại trong CSDL; người gọi là chủ sở hữu Job hoặc `ADMIN`. |
 | **Hậu điều kiện** | Danh sách các `Recommendation` đạt `matchScore >= 50.0` được lưu/cập nhật vào bảng `recommendations` và trả về theo thứ tự điểm giảm dần; ghi sự kiện `EXPERT_RECOMMENDED`. |
 | **Luồng sự kiện chính** | 1. Client gọi `GET /api/ai/recommend-experts/{jobId}`.<br>2. Hệ thống xác minh quyền sở hữu Job và nạp hàng loạt hồ sơ toàn bộ `EXPERT`, điểm đánh giá trung bình, số dự án hoàn thành và số lượng Portfolio.<br>3. Với mỗi Expert, hệ thống tính 5 điểm thành phần (thang 0–100) và tổng điểm có trọng số: `30% Skill + 20% Rating + 20% SuccessRate + 15% Experience + 15% Portfolio`.<br>4. Hệ thống lọc các Expert có `matchScore >= 50.0`, lưu kết quả và trả về danh sách sắp xếp giảm dần theo `matchScore`.<br>5. Client có thể gửi phản hồi qua `POST /api/recommendations/feedback` (`recommended`, `hired`); nếu `hired = true`, hệ thống tự động đánh dấu `isAccepted = true` trên bản ghi gợi ý tương ứng. |
-| **Luồng thay thế / Ngoại lệ** | - **E1 (Không tìm thấy Job):** `jobId` không tồn tại → trả HTTP `404 Not Found`.<br>- **E2 (Không có quyền):** Người dùng khác không phải chủ Job hay Admin gọi API → trả HTTP `403 Forbidden`.<br>- **E3 (Không có chuyên gia đạt ngưỡng):** Không có Expert nào đạt `>= 50.0` điểm → trả danh sách rỗng `[]` với HTTP `200`. |
+| **Luồng thay thế / Ngoại lệ** | - **E1 (Không tìm thấy Job / Expert):** `jobId` không tồn tại hoặc `expertId` không tồn tại ở `POST /api/recommendations/feedback` → trả HTTP `404 Not Found`.<br>- **E2 (Không có quyền):** Người dùng khác không phải chủ Job hay Admin gọi API → trả HTTP `403 Forbidden`.<br>- **E3 (Không có chuyên gia đạt ngưỡng):** Không có Expert nào đạt `>= 50.0` điểm → trả danh sách rỗng `[]` với HTTP `200`.<br>- **E4 (Tham số phân trang/sắp xếp không hợp lệ ở Admin):** `page < 0` hoặc `size <= 0` → HTTP `400`; `sortBy` phải thuộc các trường hợp lệ của `Recommendation` (mặc định `createdAt`, `matchScore`, `id`). |
 | **Business Rules liên quan** | `BR-22` |
 
 ### UC-10: Gửi, Chấp nhận / Từ chối / Rút Proposal & Tạo Project (`/api/proposals/*`)
@@ -343,6 +371,34 @@ Phần này đặc tả chi tiết 12 Use Case cốt lõi đại diện cho toà
 | **Luồng sự kiện chính** | 1. Expert nộp Proposal qua `POST /api/proposals` (`jobId`, `bidAmount >= 0`, `duration >= 1`, `coverLetter`). Hệ thống tạo Proposal `PENDING` và thông báo cho Client.<br>2. Client xem danh sách Proposal của Job mình (`GET /api/proposals/job/{jobId}`).<br>3. Client chọn chấp nhận (`PUT /api/proposals/{id}/accept`): hệ thống xác nhận quyền chủ Job và trạng thái `PENDING`, chuyển Proposal → `ACCEPTED`, Job → `IN_PROGRESS`, tự động gọi `ProjectService.createProjectFromProposal()` tạo `Project` (`ACTIVE`, `startDate = hôm nay`, `endDate = job.deadline`) và thông báo cho Expert.<br>4. *(Nhánh thay thế)* Client từ chối (`PUT /api/proposals/{id}/reject`) → Proposal chuyển sang `REJECTED`; hoặc Expert rút lại trước khi được duyệt (`PUT /api/proposals/{id}/withdraw`) → Proposal chuyển sang `WITHDRAWN`. |
 | **Luồng thay thế / Ngoại lệ** | - **E1 (Job không mở):** Nộp Proposal khi Job không ở trạng thái `OPEN` → HTTP `422 Unprocessable Entity`.<br>- **E2 (Nộp trùng / Tự nộp):** Expert tự nộp cho Job do mình tạo (`403`) hoặc nộp lần thứ 2 cho cùng Job (`422`).<br>- **E3 (Chấp nhận trùng lặp):** Job đã có một Proposal `ACCEPTED` / đã chuyển `IN_PROGRESS` → từ chối chấp nhận thêm Proposal thứ hai bằng lỗi nghiệp vụ (HTTP `422`).<br>- **E4 (Sai quyền truy cập):** Người dùng không phải chủ Job hoặc tác giả Proposal không được xem/thao tác trên Proposal. |
 | **Business Rules liên quan** | `BR-10`, `BR-11`, `BR-12` |
+
+### UC-11: Quản lý không gian Dự án (`/api/projects/*`)
+
+*Bảng 3.7a. Đặc tả chi tiết UC-11 — Xem, khởi tạo thủ công và cập nhật không gian Dự án.*
+
+| Thành phần | Nội dung đặc tả |
+|---|---|
+| **Mã & Tên UC** | `UC-11` — Quản lý không gian Dự án (Project) |
+| **Tác nhân chính** | Client, AI Expert, Administrator |
+| **Tiền điều kiện** | Người dùng đã đăng nhập; khi tạo thủ công (`POST /api/projects`) cần có `Proposal` ở trạng thái `ACCEPTED`. |
+| **Hậu điều kiện** | Trả về danh sách/chi tiết Project kèm Milestone hoặc cập nhật trạng thái/thời hạn Project (bởi Admin). |
+| **Luồng sự kiện chính** | 1. Người dùng xem danh sách Project tham gia qua `GET /api/projects/me`, `GET /api/projects/client` (`CLIENT`), `GET /api/projects/expert` (`EXPERT`) và xem chi tiết qua `GET /api/projects/{id}`.<br>2. *(Trường hợp tạo thủ công)* Client gọi `POST /api/projects` (`CreateProjectRequest`: `proposalId`, `startDate >= hôm nay`, `endDate >= startDate`) → HTTP `201 Created`.<br>3. Admin gọi `PUT /api/projects/{id}` (`UpdateProjectRequest`) để cập nhật `startDate`, `endDate` (`@Future`) hoặc `status` (`ACTIVE`/`COMPLETED`/`CANCELLED`/`DISPUTED`). |
+| **Luồng thay thế / Ngoại lệ** | - **E1 (Không có quyền):** Người không thuộc Project (và không phải Admin) xem chi tiết Project, hoặc người không phải Admin gọi `PUT /api/projects/{id}` → HTTP `403 Forbidden`.<br>- **E2 (Dữ liệu sai):** `proposalId` không tồn tại / chưa `ACCEPTED` hoặc đã có Project cho Job đó → `404`/`422`; `endDate` không ở tương lai khi Admin cập nhật → `400`. |
+| **Business Rules liên quan** | `BR-12`, `BR-18` |
+
+### UC-12: Tạo & Cập nhật cột mốc dự án (`POST /api/milestones`, `PUT /api/milestones/{id}`, `GET /api/milestones/project/{projectId}`)
+
+*Bảng 3.7b. Đặc tả chi tiết UC-12 — Tạo, xem và cập nhật Milestone của Dự án.*
+
+| Thành phần | Nội dung đặc tả |
+|---|---|
+| **Mã & Tên UC** | `UC-12` — Tạo, xem và cập nhật cột mốc (Milestone) |
+| **Tác nhân chính** | Client (tạo/sửa), AI Expert & Admin (xem) |
+| **Tiền điều kiện** | Project tồn tại ở trạng thái `ACTIVE`; khi cập nhật Milestone, Milestone phải ở trạng thái `PENDING` hoặc `REJECTED`. |
+| **Hậu điều kiện** | Milestone mới được lưu ở trạng thái `PENDING` (`201 Created`) hoặc được cập nhật thông tin (`200 OK`). |
+| **Luồng sự kiện chính** | 1. Client chủ Project gọi `POST /api/milestones` (`projectId`, `title`, `description`, `amount > 0`, `dueDate` tương lai).<br>2. Thành viên Project xem danh sách Milestone qua `GET /api/milestones/project/{projectId}`.<br>3. Client chủ Project chỉnh sửa Milestone khi đang `PENDING` hoặc `REJECTED` qua `PUT /api/milestones/{id}` (`UpdateMilestoneRequest`). |
+| **Luồng thay thế / Ngoại lệ** | - **E1 (Sai trạng thái):** Project không `ACTIVE`, hoặc cập nhật Milestone đang `SUBMITTED`/`APPROVED`/`PAID` → từ chối (`400`/`422`).<br>- **E2 (Dữ liệu sai / Sai quyền):** `amount <= 0`, `dueDate` không ở tương lai (`400`); không phải Client chủ Project tạo/sửa (`403`). |
+| **Business Rules liên quan** | `BR-13`, `BR-17` |
 
 ### UC-13: Tạo Milestone & Nạp tiền ký quỹ Escrow (`/api/milestones`, `/api/payments/deposit`)
 
@@ -368,7 +424,7 @@ Phần này đặc tả chi tiết 12 Use Case cốt lõi đại diện cho toà
 | **Tác nhân chính** | AI Expert (được phân công cho Project) |
 | **Tiền điều kiện** | Project ở trạng thái `ACTIVE`; Milestone ở trạng thái `PENDING` hoặc `REJECTED`. |
 | **Hậu điều kiện** | Tệp vật lý được lưu an toàn trong thư mục `./uploads/` (gắn tiền tố UUID); tạo bản ghi `Delivery` với `version = version_trước + 1` và `status = SUBMITTED`; Milestone chuyển sang `SUBMITTED`. |
-| **Luồng sự kiện chính** | 1. Expert tải tệp kết quả qua `POST /api/files/upload` (form-data: `file`, tùy chọn `projectId`).<br>2. `FileSecurityService` xác thực tệp không rỗng, kích thước `<= 10 MB`, phần mở rộng và MIME type thuộc 9 định dạng hợp lệ (`pdf, doc, docx, png, jpg, jpeg, zip, xlsx, xls`), chống tấn công *Path Traversal*.<br>3. Expert gửi `POST /api/deliveries` (hoặc `PUT /api/milestones/{id}/submit`) kèm `milestoneId`, `fileUrl` (`<=1000` ký tự) và `note` (`<=2000` ký tự).<br>4. Hệ thống khóa bản ghi Milestone (`findByIdForUpdate`), tính phiên bản kế tiếp (`v1`, `v2`...), lưu `Delivery` (`SUBMITTED`) và cập nhật Milestone sang `SUBMITTED`. |
+| **Luồng sự kiện chính** | 1. Expert tải tệp kết quả qua `POST /api/files/upload` (form-data: `file`, tùy chọn `projectId`).<br>2. `FileSecurityService` xác thực tệp không rỗng, kích thước `<= 10 MB`, phần mở rộng và MIME type thuộc 9 định dạng hợp lệ (`pdf, doc, docx, png, jpg, jpeg, zip, xlsx, xls`), chống tấn công *Path Traversal*.<br>3. Expert nộp bàn giao theo 1 trong 2 endpoint:<br>&nbsp;&nbsp;• `POST /api/deliveries` (`SubmitDeliveryRequest`: `milestoneId`, `fileUrl <= 1000`, `note <= 2000`) → trả **HTTP `201 Created`** (`DeliveryResponse`).<br>&nbsp;&nbsp;• `PUT /api/milestones/{id}/submit` (`SubmitMilestoneRequest`: `fileUrl <= 1000`, `note <= 5000`, ủy quyền sang `DeliveryService.submitDelivery`) → trả **HTTP `200 OK`** (`MilestoneResponse`).<br>4. Hệ thống khóa bản ghi Milestone (`findByIdForUpdate`), tính phiên bản kế tiếp (`v1`, `v2`...), lưu `Delivery` (`SUBMITTED`) và cập nhật Milestone sang `SUBMITTED`. |
 | **Luồng thay thế / Ngoại lệ** | - **E1 (Tệp không hợp lệ):** Tệp rỗng, vượt `10 MB`, sai phần mở rộng (VD `.exe`, `.sh`, `.js`) hoặc sai MIME type → HTTP `400 Bad Request`.<br>- **E2 (Sai người thực hiện):** Người dùng không phải Expert được gán cho Project nộp Delivery → HTTP `403 Forbidden`.<br>- **E3 (Sai trạng thái Milestone):** Milestone đang `SUBMITTED`, `APPROVED` hoặc `PAID` → từ chối nộp mới. |
 | **Business Rules liên quan** | `BR-14`, `BR-15`, `BR-28` |
 
@@ -425,7 +481,7 @@ Phần này đặc tả chi tiết 12 Use Case cốt lõi đại diện cho toà
 | **Tiền điều kiện** | Với Review: Project đạt `COMPLETED`, người đánh giá thuộc Project và chưa đánh giá Project này. Với Dispute: người mở thuộc Project và Project chưa có Dispute nào đang `OPEN`/`IN_REVIEW`. |
 | **Hậu điều kiện** | Review lưu vào bảng `reviews` (1–5 sao). Dispute sau phân xử chuyển sang `RESOLVED` (kèm hoàn tiền Escrow `REFUNDED` nếu có) hoặc `REJECTED`, cập nhật `resolvedAt` và ghi `DISPUTE_RESOLVED`. |
 | **Luồng sự kiện chính** | **Phần A — Đánh giá chéo (`POST /api/reviews`):**<br>1. Client hoặc Expert gửi `projectId`, `revieweeId`, `rating` (1–5), `comment`, `type`.<br>2. Hệ thống xác minh 5 quy tắc: Project `COMPLETED`, Reviewer thuộc Project, chưa từng review Project này, không tự review bản thân, Reviewee thuộc Project.<br>3. Lưu Review và cập nhật dữ liệu đánh giá phục vụ thuật toán gợi ý.<br>**Phần B — Tranh chấp (`/api/disputes/*`):**<br>1. Client hoặc Expert mở tranh chấp qua `POST /api/disputes` (`projectId`, `reason`) → tạo `Dispute (OPEN)`.<br>2. Các bên bổ sung bằng chứng (`POST /api/disputes/{id}/evidence`, chỉ khi `OPEN`) và trao đổi (`POST /api/disputes/{id}/messages`, khi `OPEN`/`IN_REVIEW`).<br>3. Admin kiểm tra hồ sơ và gọi `PUT /api/disputes/{id}/resolve` chọn `RESOLVED` hoặc `REJECTED` kèm `resolution` (và tùy chọn `paymentId`, `refundAmount > 0` để hoàn tiền Escrow). |
-| **Luồng thay thế / Ngoại lệ** | - **E1 (Review sai điều kiện):** Project chưa `COMPLETED` (`400`), review lần 2 (`422`), tự review hoặc sai thành viên (`403`), `rating` ngoài `[1..5]` (`400`).<br>- **E2 (Mở trùng Dispute):** Project đang có Dispute `OPEN`/`IN_REVIEW` → HTTP `422`.<br>- **E3 (Phân xử sai tham số):** Có `refundAmount > 0` nhưng thiếu `paymentId` hoặc `paymentId` không thuộc Project tranh chấp hoặc vượt số tiền Payment `HELD` → HTTP `400`.<br>- **E4 (Thao tác sau khi đóng):** Thêm bằng chứng/tin nhắn hoặc giải quyết lại Dispute đã `RESOLVED`/`REJECTED` → HTTP `422`. |
+| **Luồng thay thế / Ngoại lệ** | - **E1 (Review sai điều kiện — theo thứ tự kiểm tra):** `rating` ngoài `[1..5]` hoặc thiếu trường (`400`); Project hoặc Reviewee không tồn tại (`404`); Project chưa `COMPLETED` (`400`); người gửi không thuộc Project (`403`); đã review Project này rồi (`422`); tự review chính mình hoặc Reviewee có tồn tại nhưng ngoài Project (`403`); `type` ngược chiều vai trò (`400`/`422`).<br>- **E2 (Mở trùng Dispute):** Project đang có Dispute `OPEN`/`IN_REVIEW` → HTTP `422`.<br>- **E3 (Phân xử sai tham số):** Có `refundAmount > 0` nhưng thiếu `paymentId` hoặc `paymentId` không thuộc Project tranh chấp hoặc vượt số tiền Payment `HELD` → HTTP `400`.<br>- **E4 (Thao tác sau khi đóng):** Thêm bằng chứng/tin nhắn hoặc giải quyết lại Dispute đã `RESOLVED`/`REJECTED` → HTTP `422`. |
 | **Business Rules liên quan** | `BR-24`, `BR-25`, `BR-26` |
 
 ## 3.4. Sơ đồ luồng hoạt động (Activity Diagrams)
@@ -456,18 +512,18 @@ Bảng 4.1 tổng hợp 12 nhóm yêu cầu chức năng (`FR-01` đến `FR-12`
 
 | Mã FR | Phân hệ chức năng | Đầu vào chính & Ràng buộc miền giá trị (Validation / BVA) | Xử lý & Kết quả đầu ra kỳ vọng |
 |---|---|---|---|
-| **FR-01** | Đăng ký & Xác thực tài khoản | - `fullName`: bắt buộc, không rỗng.<br>- `email`: bắt buộc, đúng chuẩn email, duy nhất.<br>- `password` / `newPassword`: bắt buộc, độ dài `>= 6` ký tự (biên: `5` không hợp lệ, `6` hợp lệ).<br>- `role`: chỉ nhận `CLIENT` hoặc `EXPERT`.<br>- `rememberMe`: boolean (tùy chọn). | Mã hóa BCrypt, tạo `User` (+ `ExpertProfile` nếu `EXPERT`), phát hành JWT (24h) + Refresh Token (24h/30d), khóa tạm 15 phút sau 5 lần sai mật khẩu, hỗ trợ khôi phục mật khẩu bằng token 15 phút dùng 1 lần. |
-| **FR-02** | Hồ sơ Chuyên gia & Portfolio | - `UpdateExpertProfileRequest`: `fullName` (`2..50` ký tự — biên `1`, `2`, `50`, `51`), `title` (bắt buộc), `skills` (bắt buộc), `experienceYears` (`>= 0`, số nguyên), `hourlyRate` (`>= 0`, `decimal(15,2)`).<br>- `CreatePortfolioRequest`: `projectName` (bắt buộc, `<= 100` ký tự), `description` (bắt buộc), `projectUrl` (tùy chọn). | Cập nhật hồ sơ chuyên gia và quản lý Portfolio cá nhân; hỗ trợ tìm kiếm chuyên gia theo `skill`, `minExp`, `maxRate`. |
-| **FR-03** | Gói dịch vụ AI (`ServicePackage`) | - `packageName`: bắt buộc, không rỗng.<br>- `price`: bắt buộc, `> 0` (`@Positive`, biên: `0` không hợp lệ, `0.01` hợp lệ).<br>- `deliveryDays`: bắt buộc, số nguyên `> 0` (biên: `0` không hợp lệ, `1` hợp lệ). | Expert tạo/sửa/xóa gói dịch vụ của mình; mặc định `active = true`; Admin có quyền duyệt (`approve`), ẩn (`hide`) hoặc xóa. |
-| **FR-04** | Quản lý Công việc (`JobPost`) | - `title`, `description`, `requiredSkills`: bắt buộc, không rỗng.<br>- `budget`: bắt buộc, `> 0` (`@DecimalMin(0.0, inclusive=false)`).<br>- `deadline`: bắt buộc, `>= ngày hiện tại` (`@FutureOrPresent`).<br>- Bộ lọc tìm kiếm: `keyword`, `skills`, `minBudget`, `maxBudget`, `status`, `deadlineBefore`. | Tạo Job ở trạng thái `OPEN`; cho phép tìm kiếm đa tiêu chí và phân trang; chặn sửa Job đã chuyển `IN_PROGRESS`; kiểm tra quyền sở hữu khi sửa/xóa. |
-| **FR-05** | Đề xuất dự thầu (`Proposal`) | - `jobId`: bắt buộc.<br>- `bidAmount`: bắt buộc, `>= 0` (`@Min(0)`).<br>- `duration`: bắt buộc, số nguyên `>= 1` (`@Min(1)`, đơn vị ngày).<br>- `coverLetter`: bắt buộc, không rỗng. | Chuyên gia nộp Proposal cho Job `OPEN` (tối đa 1 Proposal/Expert/Job); Client Accept/Reject hoặc Expert Withdraw khi `PENDING`; Accept tự động tạo `Project (ACTIVE)` và gửi thông báo. |
-| **FR-06** | Trợ lý AI & Gợi ý Chuyên gia | - AI Assistant: query param `prompt` bắt buộc, không rỗng.<br>- Recommendation: `jobId` tồn tại; Feedback yêu cầu `jobId`, `expertId`, `recommended`, `hired`. | AI Assistant gọi Gemini API (trả `503` nếu tắt); Recommendation chạy rule-based 5 tiêu chí lọc `matchScore >= 50.0` và tính toán chỉ số chuyển đổi cho Admin. |
-| **FR-07** | Dự án, Cột mốc & Bàn giao | - `CreateProjectRequest`: `proposalId` bắt buộc, `startDate >= hôm nay`, `endDate >= startDate`.<br>- `Create/UpdateMilestoneRequest`: `title` (`1..255`), `description` (`1..3000`), `amount > 0`, `dueDate > hôm nay` (`@Future`).<br>- `SubmitDeliveryRequest`: `fileUrl` (`1..1000`), `note` (`0..2000`; ở `SubmitMilestoneRequest` là `0..5000`).<br>- Lý do từ chối Milestone (`reason`): bắt buộc, `1..1000` ký tự. | Quản lý vòng đời Project & Milestone; tự động tăng số phiên bản `Delivery` (`v1, v2...`) mỗi lần nộp/nộp lại; tự động hoàn thành Project khi 100% Milestone đã `PAID`. |
+| **FR-01** | Đăng ký & Xác thực tài khoản | - `fullName`: bắt buộc, không rỗng.<br>- `email`: bắt buộc, đúng chuẩn email, duy nhất.<br>- `password` / `newPassword`: bắt buộc, độ dài `>= 6` ký tự (biên: `5` không hợp lệ, `6` hợp lệ; DTO baseline chưa khai báo giới hạn `max`).<br>- `role`: chỉ nhận `CLIENT` hoặc `EXPERT`.<br>- `rememberMe`: boolean (tùy chọn). | Mã hóa BCrypt, tạo `User` (+ `ExpertProfile` nếu `EXPERT`), phát hành JWT (24h) + Refresh Token (24h/30d), khóa tạm 15 phút sau 5 lần sai mật khẩu, hỗ trợ khôi phục mật khẩu bằng token 15 phút dùng 1 lần. |
+| **FR-02** | Hồ sơ Chuyên gia & Portfolio | - `UpdateExpertProfileRequest`: `fullName` (`@NotBlank`, `2..50` ký tự — biên `1`, `2`, `50`, `51`; chuỗi toàn khoảng trắng không hợp lệ), `title` (`@NotBlank`), `skills` (`@NotBlank`), `experienceYears` (`@NotNull`, `@PositiveOrZero`, `>= 0`), `hourlyRate` (`@NotNull`, `@PositiveOrZero`, `>= 0`, `decimal(15,2)`).<br>- `CreatePortfolioRequest`: `projectName` (`@NotBlank`, `<= 100` ký tự), `description` (`@NotBlank`), `projectUrl` (tùy chọn).<br>- Tìm kiếm (`GET /api/experts/search`): query params `skill`, `minRating`, `minExperience` *(lưu ý Baseline chưa lọc `minRating` — xem `KI-29`; lưu ý `expertId` trên Portfolio là `users.id`, khác `expert_profiles.id`)*. | Cập nhật hồ sơ chuyên gia và quản lý Portfolio cá nhân (tạo, xem, xóa); hỗ trợ tìm kiếm chuyên gia theo `skill` và `experienceYears >= minExperience`. |
+| **FR-03** | Gói dịch vụ AI (`ServicePackage`) | - `CreateServicePackageRequest` & `UpdateServicePackageRequest` (`PUT` bắt buộc gửi lại đủ 3 trường): `packageName` (`@NotBlank`), `price` (`@NotNull`, `> 0` — `@Positive`, biên `0` không hợp lệ, `0.01` hợp lệ), `deliveryDays` (`@NotNull`, số nguyên `> 0`, biên `0` không hợp lệ, `1` hợp lệ). | Expert tạo/sửa/xóa gói dịch vụ của mình; mặc định `active = true`; Admin có quyền duyệt (`approve`), ẩn (`hide`) hoặc xóa. |
+| **FR-04** | Quản lý Công việc (`JobPost`) | - `title`, `description`, `requiredSkills`: bắt buộc, không rỗng *(cột `title`/`required_skills` DB dài `255` ký tự; DTO baseline chưa có `@Size(max=255)`)*.<br>- `budget`: bắt buộc, `> 0` (`@DecimalMin(0.0, inclusive=false)`).<br>- `deadline` / `deadlineBefore`: định dạng ISO `YYYY-MM-DD`; `deadline >= ngày hiện tại` (`@FutureOrPresent`).<br>- Tìm kiếm (`GET /api/jobs/search`): `keyword` (đối khớp không phân biệt hoa thường chỉ trên `title`), `skills`, `minBudget`, `maxBudget` *(nếu `minBudget > maxBudget` trả `[]`)*, `status`, `deadlineBefore`; phân trang `GET /api/jobs`: `page >= 0`, `size >= 1`. | Tạo Job ở trạng thái `OPEN`; `GET /api/jobs` phân trang, `GET /api/jobs/search` trả `List` không phân trang; `JobController` trả trực tiếp DTO/`PageResponse`/`204` (không bọc `ApiResponse`); chặn sửa Job `IN_PROGRESS`; kiểm tra quyền sở hữu khi sửa/xóa. |
+| **FR-05** | Đề xuất dự thầu (`Proposal`) | - `jobId`: bắt buộc.<br>- `bidAmount`: bắt buộc, `>= 0` (`@Min(0)` — đã chốt giữ biên `>= 0`).<br>- `duration`: bắt buộc, số nguyên `>= 1` (`@Min(1)`, đơn vị ngày; lưu DB nhưng `ProposalResponseDTO` baseline chưa trả về trường này).<br>- `coverLetter`: bắt buộc, không rỗng.<br>- Phân trang (`GET /api/proposals/job/{jobId}`): `page >= 0`, `size >= 1`. | Chuyên gia nộp Proposal cho Job `OPEN` (tối đa 1 Proposal/Expert/Job); Client Accept/Reject hoặc Expert Withdraw khi `PENDING`; Accept tự động tạo `Project (ACTIVE)` và gửi thông báo. |
+| **FR-06** | Trợ lý AI & Gợi ý Chuyên gia | - AI Assistant: query param `prompt` bắt buộc, không rỗng (`@NotBlank`); hỗ trợ `gemini`/`openai`/`ollama` (mặc định `gemini`).<br>- Recommendation: `jobId` tồn tại; Feedback yêu cầu `jobId`, `expertId` (tồn tại — `404` nếu không thấy, cần role `EXPERT`), `recommended`, `hired`.<br>- Admin Recommendation: `page >= 0`, `size >= 1`, `sortBy` thuộc trường hợp lệ của `Recommendation` (VD `createdAt`, `matchScore`, `id`). | AI Assistant trả `JobAssistantResponse` (5 trường gồm `currency`) hoặc `ServiceGeneratorResponse` (5 trường); ngoại lệ `400` (rỗng `prompt`), `422` (lỗi provider/JSON), `503` (tắt AI). Recommendation chạy rule-based 5 tiêu chí lọc `matchScore >= 50.0` và tính 7 chỉ số Analytics RQ1 cho Admin. |
+| **FR-07** | Dự án, Cột mốc & Bàn giao | - `CreateProjectRequest`: `proposalId` bắt buộc, `startDate >= hôm nay`, `endDate >= startDate` *(lưu ý DTO baseline chưa gắn `@NotNull` cho `endDate` — xem `KI-17`)*.<br>- `UpdateProjectRequest` (Admin): `endDate` yêu cầu `@Future`, tùy chọn `startDate`, `status`.<br>- `Create/UpdateMilestoneRequest`: `title` (`1..255`), `description` (`1..3000`), `amount > 0`, `dueDate > hôm nay` (`@Future`).<br>- Bàn giao: `POST /api/deliveries` (`fileUrl 1..1000`, `note 0..2000` → `201 Created`, `DeliveryResponse`) hoặc `PUT /api/milestones/{id}/submit` (`fileUrl 1..1000`, `note 0..5000` → `200 OK`, `MilestoneResponse`).<br>- Lý do từ chối Milestone (`reason`): bắt buộc, `1..1000` ký tự. | Quản lý vòng đời Project & Milestone; tự động tăng số phiên bản `Delivery` (`v1, v2...`) mỗi lần nộp/nộp lại; tự động hoàn thành Project khi 100% Milestone đã `PAID`. |
 | **FR-08** | Lưu trữ & Bảo mật Tệp (`Attachment`) | - `file`: multipart không rỗng, dung lượng `1 byte .. 10,485,760 bytes` (`10 MB`, tối đa request `15 MB`).<br>- Phần mở rộng & MIME hợp lệ: `pdf, doc, docx, png, jpg, jpeg, zip, xlsx, xls`. | Xác thực định dạng + MIME + chống *Path Traversal*, gắn tiền tố UUID lưu tại `./uploads/`; kiểm tra quyền thành viên Project khi tải xuống và quyền sở hữu khi xóa. |
 | **FR-09** | Thanh toán Escrow & Rút tiền | - `DepositRequest`: `projectId` bắt buộc, `milestoneId` tùy chọn, `amount >= 0.01`.<br>- `ReleaseRequest`: `paymentId` bắt buộc.<br>- `RefundRequest`: `amount >= 0.01` và `<= payment.amount`, `reason` bắt buộc.<br>- `WithdrawalRequest`: `amount >= 0.01` và `<= số dư khả dụng`. | Giữ tiền `HELD`, giải ngân `RELEASED` khi Milestone `APPROVED`, hoàn tiền `REFUNDED` bởi Admin; mọi biến động đều sinh bản ghi `Transaction` bất biến; kiểm soát đồng thời bằng `@Version`. |
-| **FR-10** | Chat Realtime & Thông báo | - WebSocket: `projectId`, `content` không rỗng, xác thực JWT tại frame `CONNECT`.<br>- Notification: đánh dấu đã đọc theo `id`. | Lưu `Message` vào DB và broadcast thời gian thực tới `/topic/projects/{projectId}`; tự động phát `Notification` cho các sự kiện Proposal/Dự án. |
-| **FR-11** | Đánh giá chéo & Tranh chấp | - `ReviewRequest`: `projectId`, `revieweeId`, `rating` nguyên trong `[1..5]` (biên: `0`, `1`, `5`, `6`), `type` (`CLIENT_TO_EXPERT` / `EXPERT_TO_CLIENT`), `comment` tùy chọn.<br>- `CreateDisputeRequest`: `projectId`, `reason` bắt buộc.<br>- `DisputeResolveRequest`: `status` thuộc `{RESOLVED, REJECTED}`, `resolution` bắt buộc; nếu `refundAmount > 0` thì bắt buộc `paymentId`. | Kiểm tra đủ 5 điều kiện Review; giới hạn tối đa 1 Dispute mở trên mỗi Project; cho phép bổ sung bằng chứng (`OPEN`) và tin nhắn (`OPEN`/`IN_REVIEW`); hỗ trợ hoàn tiền Escrow khi Admin phân xử. |
-| **FR-12** | Quản trị, Thống kê & Kiểm toán | - Phân trang (`page >= 0`, `size > 0`), từ khóa lọc `keyword`, `role`, `status`, `email`, `action`.<br>- `EmailTestRequest`: `to` (email hợp lệ), `subject`, `body` bắt buộc. | Quản lý Ban/Unban User, kiểm duyệt Marketplace, tổng hợp Dashboard KPI (`totalUsers`, `projectSuccessRate`, `openDisputes`...), báo cáo 6 tháng, truy xuất `AuditLog` và kiểm thử Email. |
+| **FR-10** | Chat Realtime & Thông báo | - WebSocket (`ChatMessageRequest`): `projectId`, `receiverId` (tồn tại và thuộc Project), `content` không rỗng *(lưu ý Baseline chưa gắn `@Valid` — xem `KI-24`)*, xác thực JWT tại frame `CONNECT`.<br>- Notification: đánh dấu đã đọc theo `id`. | Lưu `Message` vào DB và broadcast thời gian thực tới `/topic/projects/{projectId}`; tự động phát `Notification` cho các sự kiện Proposal/Dự án. |
+| **FR-11** | Đánh giá chéo & Tranh chấp | - `ReviewRequest`: `projectId`, `revieweeId` (`users.id`), `rating` nguyên trong `[1..5]` (biên: `0`, `1`, `5`, `6`), `type` (`CLIENT_TO_EXPERT` / `EXPERT_TO_CLIENT` — khớp chiều vai trò người gửi; *lưu ý Baseline khai báo sai chính tả `EXPERT_TO_cLIENT`, xem `KI-30`*), `comment` tùy chọn.<br>- `CreateDisputeRequest`: `projectId`, `reason` bắt buộc.<br>- `DisputeResolveRequest`: `status` thuộc `{RESOLVED, REJECTED}`, `resolution` bắt buộc; nếu `refundAmount > 0` thì bắt buộc `paymentId`. | Kiểm tra đủ 5 điều kiện Review cùng chiều vai trò `type`; giới hạn tối đa 1 Dispute mở trên mỗi Project; cho phép bổ sung bằng chứng (`OPEN`) và tin nhắn (`OPEN`/`IN_REVIEW`); hỗ trợ hoàn tiền Escrow khi Admin phân xử. |
+| **FR-12** | Quản trị, Thống kê & Kiểm toán | - Phân trang (`page >= 0`, `size > 0`): `/api/admin/users` lọc `keyword`, `role` *(không có param `status`, `UserSummaryResponse` không trả `status`)*; `/api/admin/jobs` & `/api/admin/projects` chỉ nhận `page`, `size`; `/api/admin/audit-logs` lọc `email`, `action`.<br>- `EmailTestRequest`: `to` (email hợp lệ), `subject`, `body` bắt buộc. | Quản lý Ban/Unban User, kiểm duyệt Marketplace; Dashboard KPI gồm `totalUsers`, `activeJobs`, `projectSuccessRate` (`PROJECT_COMPLETED / tổng Project * 100`, làm tròn 2 chữ số), `proposalAcceptanceRate` (`PROPOSAL_ACCEPTED / tổng Proposal * 100`) *(không có trường `openDisputes`; `topSkillsDemanded`, `aiPromptAcceptanceRate`, `totalAiPromptsServiceGenerator` hiện rỗng/0)*; báo cáo 6 tháng, truy xuất `AuditLog` và kiểm thử Email. |
 
 ## 4.2. Sơ đồ & Bảng chuyển đổi trạng thái (State Transition Testing Reference)
 
@@ -509,12 +565,12 @@ Bảng 4.2 cụ thể hóa các chuyển đổi hợp lệ và chuyển đổi b
 |---|---|---|---|---|---|
 | **JobPost** | `[Start]` | `POST /api/jobs` | Client đăng hợp lệ | `OPEN` | Cập nhật khi `IN_PROGRESS` |
 | **JobPost** | `OPEN` | `PUT /api/proposals/{id}/accept` | Client chủ Job chấp nhận 1 Proposal | `IN_PROGRESS` | Nộp thêm Proposal khi đã `IN_PROGRESS`/`CLOSED`/`CANCELLED` |
-| **JobPost** | `IN_PROGRESS` / `OPEN` | Hoàn thành dự án / Hủy Job | Hệ thống / Admin | `CLOSED` / `CANCELLED` | Chuyển ngược từ `CLOSED`/`CANCELLED` về `OPEN` |
+| **JobPost** | `IN_PROGRESS` / `OPEN` | Hoàn thành dự án / Hủy Job *(mới khai báo enum, chưa có API/luồng chuyển đổi ở Baseline v1.0)* | Hệ thống / Admin | `CLOSED` / `CANCELLED` | Chuyển ngược từ `CLOSED`/`CANCELLED` về `OPEN` |
 | **Proposal** | `[Start]` | `POST /api/proposals` | Expert, Job đang `OPEN`, chưa nộp trước đó | `PENDING` | Expert nộp lần 2 cho cùng Job |
 | **Proposal** | `PENDING` | `accept` / `reject` / `withdraw` | Client chủ Job (`accept`/`reject`); Expert (`withdraw`) | `ACCEPTED` / `REJECTED` / `WITHDRAWN` | Accept/Reject/Withdraw khi đã khác `PENDING` |
 | **Project** | `[Start]` | Proposal được `ACCEPTED` | Tự động (hoặc `POST /api/projects`) | `ACTIVE` | Tạo 2 Project cho cùng 1 Proposal/Job |
 | **Project** | `ACTIVE` | Tất cả Milestone đều `PAID` | Tự động sau `release-payment` cuối cùng | `COMPLETED` | Gửi Review khi chưa `COMPLETED` |
-| **Project** | `ACTIVE` | Mở Dispute / Admin cập nhật | Thành viên Project / Admin | `DISPUTED` / `CANCELLED` | Tạo/nộp/duyệt Milestone khi không phải `ACTIVE` |
+| **Project** | `ACTIVE` | Mở Dispute / Admin cập nhật `PUT /api/projects/{id}` *(chưa có luồng gán tự động `DISPUTED`/`CANCELLED` ở Baseline v1.0)* | Thành viên Project / Admin | `DISPUTED` / `CANCELLED` | Tạo/nộp/duyệt Milestone khi không phải `ACTIVE` |
 | **Milestone** | `[Start]` | `POST /api/milestones` | Client chủ Project, Project `ACTIVE` | `PENDING` | Tạo Milestone khi Project không `ACTIVE` |
 | **Milestone** | `PENDING` hoặc `REJECTED` | `POST /api/deliveries` hoặc `PUT .../submit` | Expert của Project | `SUBMITTED` | Approve/Reject/Release trực tiếp từ `PENDING` |
 | **Milestone** | `SUBMITTED` | `PUT .../approve` / `PUT .../reject` | Client chủ Project (`reject` kèm `reason`) | `APPROVED` / `REJECTED` | Submit đè khi đang `SUBMITTED` hoặc đã `APPROVED`/`PAID` |
@@ -523,7 +579,7 @@ Bảng 4.2 cụ thể hóa các chuyển đổi hợp lệ và chuyển đổi b
 | **Payment** | `HELD` | `PUT /api/payments/release` (hoặc qua Milestone) | Client chủ Project; Milestone gắn kèm phải `APPROVED` | `RELEASED` | Release khi Milestone chưa `APPROVED` |
 | **Payment** | `HELD` | `PUT /api/payments/{id}/refund` | Admin, `0 < amount <= payment.amount` | `REFUNDED` | Client/Expert tự gọi Refund (`403`); hoàn vượt số tiền `HELD` |
 | **Withdrawal** | `[Start]` | `POST /api/withdrawals` | Expert, `0.01 <= amount <= số dư khả dụng` | `PENDING` | Rút vượt số dư khả dụng |
-| **Withdrawal** | `PENDING` | `PUT /api/admin/payments/withdrawals/{id}/approve` | Admin | `APPROVED` | Duyệt lại yêu cầu đã `APPROVED`/`REJECTED` |
+| **Withdrawal** | `PENDING` | `PUT /api/admin/payments/withdrawals/{id}/approve` *(nhánh từ chối `REJECTED` trên Hình 4.6 chưa có endpoint ở Baseline v1.0)* | Admin | `APPROVED` | Duyệt lại yêu cầu đã `APPROVED`/`REJECTED` |
 | **Dispute** | `[Start]` | `POST /api/disputes` | Client/Expert của Project, chưa có Dispute mở | `OPEN` | Mở Dispute thứ 2 khi đang có Dispute `OPEN`/`IN_REVIEW` |
 | **Dispute** | `OPEN` | Bổ sung Evidence / Nhắn tin / Chuyển xem xét | Thành viên Project / Admin | `OPEN` / `IN_REVIEW` | Thêm Evidence khi không còn `OPEN` |
 | **Dispute** | `OPEN` / `IN_REVIEW` | `PUT /api/disputes/{id}/resolve` | Admin (`status` = `RESOLVED` hoặc `REJECTED`) | `RESOLVED` / `REJECTED` | Gửi tin nhắn hoặc phân xử lại Dispute đã `RESOLVED`/`REJECTED` |
@@ -543,7 +599,7 @@ Hệ thống áp dụng 28 quy tắc nghiệp vụ cốt lõi (`BR-01` đến `B
 | **BR-05** | Auth / Security | Token đặt lại mật khẩu có hiệu lực `15 phút` và chỉ được sử dụng duy nhất 01 lần (`used = true`); API `forgot-password` không tiết lộ sự tồn tại của email để chống dò tài khoản. |
 | **BR-06** | Expert | Chỉ người dùng vai trò `EXPERT` mới được cập nhật hồ sơ chuyên gia và thêm/xóa Portfolio của chính mình. |
 | **BR-07** | Service | Chỉ `EXPERT` chủ sở hữu mới được sửa/xóa `ServicePackage` của mình; giá gói và số ngày bàn giao bắt buộc dương (`> 0`). |
-| **BR-08** | Job | Chỉ `CLIENT` chủ sở hữu Job (hoặc `ADMIN`) mới được sửa hoặc xóa Job đó; không được sửa nội dung Job đã chuyển sang trạng thái `IN_PROGRESS`. |
+| **BR-08** | Job | Chỉ `CLIENT` chủ sở hữu Job mới được sửa hoặc xóa Job qua `PUT/DELETE /api/jobs/{id}` (`ADMIN` xóa Job vi phạm qua `DELETE /api/admin/jobs/{id}`); không được sửa nội dung Job đã chuyển sang trạng thái `IN_PROGRESS`. |
 | **BR-09** | Job | Không được phép xóa đột ngột một Job đã có Project hoạt động hoặc ràng buộc tài chính mà không xử lý toàn vẹn dữ liệu (trả lỗi nghiệp vụ rõ ràng thay vì lỗi máy chủ `500`). |
 | **BR-10** | Proposal | Chỉ người dùng vai trò `EXPERT` mới được gửi Proposal cho Job đang `OPEN`; không được tự gửi Proposal cho Job do chính mình tạo và mỗi Expert chỉ được gửi tối đa 01 Proposal cho mỗi Job. |
 | **BR-11** | Proposal | Danh sách Proposal của một Job và chi tiết Proposal chỉ được hiển thị cho Client chủ Job, Expert nộp Proposal đó hoặc Admin (bảo vệ tính riêng tư giá thầu). |
@@ -557,9 +613,9 @@ Hệ thống áp dụng 28 quy tắc nghiệp vụ cốt lõi (`BR-01` đến `B
 | **BR-19** | Concurrency | Mọi thao tác cập nhật số dư/trạng thái trên cùng một khoản `Payment` phải được bảo vệ bằng khóa lạc quan (`@Version`), trả về HTTP `409 Conflict` nếu xảy ra xung đột đồng thời. |
 | **BR-20** | Withdrawal | Chỉ `EXPERT` mới được tạo yêu cầu rút tiền; số tiền rút không được vượt quá số dư khả dụng đã được giải ngân (`RELEASED`) chưa rút. |
 | **BR-21** | Withdrawal | Chỉ `ADMIN` mới được phê duyệt yêu cầu rút tiền đang `PENDING` và thực hiện hoàn tiền Escrow (`REFUND`). |
-| **BR-22** | Recommendation | Công thức chấm điểm ghép nối chuyên gia (chỉ lưu và trả về khi `matchScore >= 50.0`): `MatchScore = 0.30*Skill + 0.20*Rating + 0.20*SuccessRate + 0.15*Experience + 0.15*Portfolio`. Trong đó: chưa có đánh giá mặc định `RatingScore = 80`; chưa có dự án mặc định `SuccessRateScore = 100`; kinh nghiệm tối đa `5 năm = 100`; Portfolio tối đa `5 dự án = 100`. |
-| **BR-23** | AI Assistant | Các API trợ lý AI sử dụng `@RequestParam String prompt` không rỗng; khi `AI_ENABLED=false` hoặc thiếu `AI_GEMINI_API_KEY`, trả về HTTP `503 Service Unavailable`. |
-| **BR-24** | Review | Đánh giá chéo chỉ hợp lệ khi thỏa đồng thời 5 điều kiện: (1) Project đạt `COMPLETED`; (2) Reviewer thuộc Project; (3) mỗi bên chỉ đánh giá 01 lần/Project; (4) không tự đánh giá chính mình; (5) Reviewee là đối tác còn lại trong Project; `rating` là số nguyên từ `1` đến `5`. |
+| **BR-22** | Recommendation | Công thức chấm điểm ghép nối chuyên gia (làm tròn 2 chữ số thập phân, chỉ lưu và trả về khi `matchScore >= 50.0`; chạy lại mà điểm mới `< 50.0` không xóa bản ghi cũ): `MatchScore = 0.30*Skill + 0.20*Rating + 0.20*SuccessRate + 0.15*Experience + 0.15*Portfolio`. Trong đó: `SkillScore` tách chuỗi kỹ năng bằng dấu `,`, `trim`, `lowercase` và so khớp chính xác (`requiredSkills` rỗng → `100.0`, `expertSkills` rỗng → `0.0`); chưa có đánh giá mặc định `RatingScore = 80`; chưa có dự án mặc định `SuccessRateScore = 100`; kinh nghiệm tối đa `5 năm = 100`; Portfolio tối đa `5 dự án = 100`. |
+| **BR-23** | AI Assistant | Các API trợ lý AI hỗ trợ đa provider (`gemini`, `openai`, `ollama`, mặc định `gemini`), nhận `@RequestParam String prompt` không rỗng (`400` nếu rỗng); phân quyền tách riêng `CLIENT` cho `/api/ai/job-assistant` và `EXPERT` cho `/api/ai/service-generator` *(Baseline chưa gắn `@PreAuthorize` — xem `KI-28`)*; khi `AI_ENABLED=false` hoặc thiếu khóa cấu hình trả HTTP `503 Service Unavailable`; khi lỗi gọi provider hoặc parse JSON trả HTTP `422`. |
+| **BR-24** | Review | Đánh giá chéo chỉ hợp lệ khi thỏa đồng thời 5 điều kiện: (1) Project đạt `COMPLETED`; (2) Reviewer thuộc Project; (3) mỗi bên chỉ đánh giá 01 lần/Project; (4) không tự đánh giá chính mình; (5) Reviewee (`users.id`) là đối tác còn lại trong Project; `rating` là số nguyên từ `1` đến `5`, và `type` (`CLIENT_TO_EXPERT` / `EXPERT_TO_CLIENT`) phải khớp đúng chiều vai trò của Reviewer → Reviewee *(Baseline chưa đối khớp chiều `type` và sai chính tả `EXPERT_TO_cLIENT` — xem `KI-30`, `KI-31`)*. |
 | **BR-25** | Dispute | Mỗi Project chỉ được tồn tại tối đa 01 Dispute đang mở (`OPEN` hoặc `IN_REVIEW`); khi mở Dispute, Project cần phản ánh trạng thái tranh chấp (`DISPUTED`); chỉ được thêm bằng chứng khi `OPEN` và nhắn tin khi `OPEN`/`IN_REVIEW`. |
 | **BR-26** | Dispute / Refund | Chỉ `ADMIN` được phân xử Dispute (`RESOLVED` hoặc `REJECTED`, không được xử lý lại khi đã đóng). Nếu có hoàn tiền (`refundAmount > 0`), bắt buộc truyền `paymentId` thuộc đúng Project đang tranh chấp và `refundAmount <= remainingAmount`. |
 | **BR-27** | Chat / File | Chỉ thành viên của Project (hoặc Admin) mới được xem/gửi/đăng ký nhận tin nhắn WebSocket của Project đó và tải tệp đính kèm thuộc Project đó; người tải tệp lên (Client hoặc Expert) có quyền xóa tệp do chính mình tải lên. |
@@ -574,22 +630,29 @@ Các yêu cầu phi chức năng phân nhóm theo giao diện ngoài và thuộc
 | Mã NFR | Danh mục | Yêu cầu chi tiết & Tiêu chí kiểm chứng |
 |---|---|---|
 | **NFR-01** | Giao diện người dùng (UI) | Ứng dụng Web SPA (React 19 + Tailwind CSS) tương thích tốt trên trình duyệt Chrome/Edge/Firefox hiện đại, phân tách rõ 4 khu vực điều hướng (`Public`, `Client`, `Expert`, `Admin`) và có cơ chế bảo vệ route (`ProtectedRoute`, `RoleRoute`, `GuestRoute`). |
-| **NFR-02** | Giao diện API & Tài liệu | Toàn bộ 98 REST API trao đổi JSON UTF-8 chuẩn hóa qua `ApiResponse<T>` / `PageResponse<T>` / `BaseResponse`, tự động công bố đặc tả OpenAPI 3 tại `/swagger-ui/index.html`; WebSocket hỗ trợ STOMP/SockJS tại `/ws`. |
+| **NFR-02** | Giao diện API & Tài liệu | Toàn bộ 98 REST API trao đổi JSON UTF-8 chuẩn hóa qua `ApiResponse<T>` / `PageResponse<T>` / `BaseResponse` *(ngoại lệ Baseline v1.0: `JobController` trả trực tiếp DTO/`List`/`PageResponse`/`204`; `MessageController` & `NotificationController` trả trực tiếp `List`/entity; lỗi validation trả `Map`; `AuditLogController` trả Spring `Page` trong `ApiResponse`)*, tự động công bố đặc tả OpenAPI 3 tại `/swagger-ui/index.html`; WebSocket hỗ trợ STOMP/SockJS tại `/ws`. |
 | **NFR-03** | Bảo mật xác thực & Mật khẩu | Mật khẩu người dùng bắt buộc băm một chiều bằng `BCryptPasswordEncoder` và gắn `@JsonIgnore` không bao giờ lộ ra JSON response. Phiên API không trạng thái (*Stateless*) sử dụng JWT ký HMAC-SHA (`secret >= 32` ký tự), thời hạn Access Token mặc định `24 giờ`, Refresh Token `24 giờ` (hoặc `30 ngày` khi `rememberMe = true`). |
 | **NFR-04** | Bảo mật chống tấn công mạng | `RateLimitFilter` giới hạn tối đa `100 request/phút/IP`, trả HTTP `429 Too Many Requests` khi vượt ngưỡng và chỉ tin header `X-Forwarded-For` khi `trust-forwarded-header=true`. CORS chỉ chấp nhận danh sách nguồn cấu hình (`CORS_ALLOWED_ORIGINS`), hỗ trợ đầy đủ `OPTIONS` preflight. |
 | **NFR-05** | Toàn vẹn dữ liệu & Đồng thời | Các thao tác tài chính và chuyển trạng thái cột mốc thực thi trong giao dịch nguyên tử (`@Transactional`), áp dụng khóa lạc quan (`@Version` trên `Payment`) và khóa bi quan (`findByIdForUpdate` trên `Milestone`) chống điều kiện tranh chấp (*Race Condition*). |
 | **NFR-06** | Hiệu năng & Giới hạn tải | Thời gian phản hồi các API CRUD tiêu chuẩn trên môi trường cục bộ `< 500 ms`; truy vấn danh sách lớn bắt buộc hỗ trợ phân trang (`page`, `size`); thuật toán gợi ý chuyên gia nạp dữ liệu dạng *Batch* tránh lỗi truy vấn `N+1`; timeout gọi Gemini API là `30 giây`; dung lượng tệp tải lên tối đa `10 MB` (`15 MB` cho toàn bộ multipart request). |
-| **NFR-07** | Khả năng kiểm toán & Giám sát | Các sự kiện bảo mật (đăng nhập thành công/thất bại, thao tác quản trị) được ghi vào `audit_logs` kèm `actorEmail`, `ipAddress`, `details`; 21 loại sự kiện nghiệp vụ được ghi vào `analytics_events`; cung cấp endpoint kiểm tra sức khỏe hệ thống `/actuator/health`. |
-| **NFR-08** | Khả năng bảo trì & Kiểm thử | Mã nguồn Backend phân chia theo gói nghiệp vụ độc lập (*Package-by-Feature*), đi kèm bộ kiểm thử đơn vị JUnit 5 / MockMvc (`43/43` tests đạt) và hướng dẫn cài đặt đầy đủ tại `docs/SETUP.md`. |
+| **NFR-07** | Khả năng kiểm toán & Giám sát | Các sự kiện bảo mật (đăng nhập thành công/thất bại, thao tác quản trị) được ghi vào `audit_logs` kèm `actorEmail`, `ipAddress`, `details` *(lưu ý Baseline hiện chỉ ghi `LOGIN_SUCCESS`/`LOGIN_FAILED` — xem `KI-25`)*; enum `AnalyticsEvent` gồm `21` loại sự kiện *(Baseline ghi `19/21`, chưa ghi `JOB_CLOSED` và `PROJECT_CANCELLED` — xem `KI-26`)*; cung cấp endpoint kiểm tra sức khỏe hệ thống `/actuator/health`. |
+| **NFR-08** | Khả năng bảo trì & Kiểm thử | Mã nguồn Backend phân chia theo gói nghiệp vụ độc lập (*Package-by-Feature*), đi kèm thư mục kiểm thử đơn vị JUnit 5 / MockMvc tại `app/backend/src/test/` *(đếm tĩnh trên `main` `f31cbbb` có `44` `@Test` trong `11` file; một số lớp `@WebMvcTest` gặp lỗi filter/security context — xem `KI-02`, sẽ chạy kiểm chứng & khảo sát ở Ring 3)* và hướng dẫn cài đặt đầy đủ tại `docs/SETUP.md`. |
 
-## 4.5. Ghi chú hành vi đặc thù của SUT (Baseline v1.0)
+## 4.5. Ghi chú hành vi đặc thù của SUT (Baseline `main` `f31cbbb` & Đối chiếu FTR v1.1)
 
-Mục này ghi nhận các đặc điểm triển khai thực tế tại bản baseline `v1.0` để nhóm kiểm thử cấu hình môi trường và thiết lập Postman chính xác (đối chiếu với mã nguồn trên nhánh `ring-1-setup-srs-postman`):
-1. **Hành vi các API Trợ lý AI:** `POST /api/ai/job-assistant` và `POST /api/ai/service-generator` nhận tham số qua *Query Parameter* `?prompt=...` (không phải JSON body). Ở cấu hình mặc định `AI_ENABLED=false` (chưa cấp `AI_GEMINI_API_KEY`), việc nhận HTTP `503 Service Unavailable` là hành vi đúng thiết kế; riêng nhóm 6 API của `RecommendationController` chạy hoàn toàn bằng thuật toán rule-based nên hoạt động bình thường không cần API key.
+Mục này ghi nhận các đặc điểm triển khai thực tế tại bản baseline `v0.1.0` (nhánh `main`, commit `f31cbbb`) và các sai lệch phát hiện qua FTR Ring 2 để nhóm kiểm thử cấu hình môi trường, thiết lập Postman và phân biệt rõ **Test Oracle (yêu cầu đúng)** với **hành vi thực tế của SUT** (không sửa mã nguồn trong `app/`):
+1. **Hành vi các API Trợ lý AI:** `POST /api/ai/job-assistant` và `POST /api/ai/service-generator` nhận tham số qua *Query Parameter* `?prompt=...` (không phải JSON body), hỗ trợ 3 provider (`gemini`, `openai`, `ollama`, mặc định `gemini`); trên Baseline chưa gắn `@PreAuthorize` tách `CLIENT`/`EXPERT` (xem `KI-28`). Ở cấu hình mặc định `AI_ENABLED=false`, việc nhận HTTP `503 Service Unavailable` là hành vi đúng thiết kế; riêng nhóm 6 API của `RecommendationController` chạy hoàn toàn bằng thuật toán rule-based nên hoạt động bình thường không cần API key.
 2. **Mối liên hệ giữa Milestone `release-payment` và Payment `release`:** Trong bản baseline hiện tại, `PUT /api/milestones/{id}/release-payment` tìm khoản `Payment` gắn với `milestoneId`, gọi trực tiếp `PaymentService.release()` chuyển Payment sang `RELEASED`, chuyển Milestone sang `PAID` và tự động chuyển Project sang `COMPLETED` nếu toàn bộ Milestone đã `PAID`. Ngoài ra, `PUT /api/payments/release` cho phép giải ngân trực tiếp theo `paymentId`.
 3. **Nhóm API quản trị dịch vụ (`AdminServiceController`):** Đã hoàn thiện đủ 05 endpoint (`GET /api/admin/services`, `GET /{id}`, `PUT /{id}/approve`, `PUT /{id}/hide`, `DELETE /{id}`).
-4. **Chuẩn hóa DTO phản hồi:** Các API thanh toán và thông báo trả về DTO chuẩn (`PaymentResponse`, `TransactionResponse`, `WithdrawalResponse`, `NotificationResponse` với khóa JSON `isRead`) thay vì trả trực tiếp Entity JPA.
-5. **Dịch vụ Email ở profile `dev`:** Khi `MAIL_USERNAME` và `MAIL_PASSWORD` để trống, `POST /api/email/test` và `POST /api/auth/forgot-password` không kết nối máy chủ SMTP mà ghi trực tiếp nội dung email ra console log của Backend.
+4. **Cấu trúc phản hồi đặc thù:** `JobController` trả trực tiếp DTO / `List` / `PageResponse` / `204`; `MessageController` và `NotificationController` trả trực tiếp `List`/entity (`Notification` kèm `recipient`, khóa JSON dự kiến `read` thay vì `isRead` — xem `KI-27`); `AuditLogController` trả Spring `Page` trong `ApiResponse`; lỗi validation trả `Map`; `RefreshTokenController` (`/api/auth/token/*`) trả HTTP `200 OK` kèm `success: false` cho các lỗi token; `ProposalResponseDTO` chưa trả trường `duration`.
+5. **Dịch vụ Email ở profile `dev`:** Do cấu hình mặc định có `MAIL_HOST=smtp.gmail.com`, `JavaMailSender` vẫn được khởi tạo và thử gửi SMTP; khi thiếu `MAIL_USERNAME`/`MAIL_PASSWORD` hoặc gửi thất bại, hệ thống bắt ngoại lệ rồi fallback ghi nội dung email ra console log và `/api/email/test` vẫn trả phản hồi thành công.
+6. **Sai lệch mã nguồn Baseline đã ghi nhận sang `testing/bug-reports/known-issues.md` (FTR Ring 2 — đủ 6/6 phiếu, 31 mục `KI-01`..`KI-31`):**
+   - **Flow 1 (`KI-03`..`KI-07`):** Tài khoản `BANNED`/`SUSPENDED` vẫn đăng nhập, dùng JWT cũ và kết nối WebSocket (`BR-03`, đồng phát hiện bởi An & Bão); `/api/auth/token/revoke` thiếu kiểm tra sở hữu token; `AuthServiceImpl` đọc trực tiếp `X-Forwarded-For`; `SecurityConfig` thiếu `OPTIONS` trong CORS và khai báo path lệch `/api/expert/**`.
+   - **Flow 2 (`KI-29`..`KI-31`):** `GET /api/experts/search` nhận `minRating` nhưng bỏ qua không lọc; `ReviewType` khai báo sai chính tả `EXPERT_TO_cLIENT` (chữ `c` thường); `ReviewService` không đối khớp chiều `type` với vai trò người gửi (`BR-24`); lưu ý khóa `expert_profiles.id` (ở `/api/experts/me`) khác `users.id` (`expertId`/`revieweeId`).
+   - **Flow 3 (`KI-08`..`KI-15`, `KI-28`):** IDOR trên `GET /api/proposals/job/{jobId}` & `GET /api/proposals/{id}` (`BR-11`); `ProposalController` thiếu `@PreAuthorize("hasRole('EXPERT')")` (`BR-10`); `AiAssistantController` thiếu `@PreAuthorize` tách `CLIENT`/`EXPERT` (`BR-23`); `acceptProposal` không chặn accept trùng dẫn đến HTTP `500` (`BR-12`); `DELETE /api/jobs/{id}` không kiểm tra khóa ngoại dẫn đến HTTP `500` (`BR-09`); `JobStatus` `CLOSED`/`CANCELLED` chưa có chuyển đổi; thiếu `@Size(max)` trên cột `255` và dùng `VARCHAR`/`TEXT` trên SQL Server gây lỗi tiếng Việt có dấu; `recommendationAccuracy` gán bằng `averageMatchScoreOfAccepted` và `/api/recommendations/history/{jobId}` trả nhầm message.
+   - **Flow 4 (`KI-16`..`KI-18`):** `DELETE /api/files/{id}` chỉ gắn `EXPERT` chặn `CLIENT` (`BR-27`); `CreateProjectRequest.endDate` thiếu `@NotNull` gây `NullPointerException`; `GET /api/milestones/project/{projectId}` thiếu kiểm tra thành viên Project (IDOR, `BR-17`).
+   - **Flow 5 (`KI-01`, `KI-19`..`KI-21`):** `PaymentServiceImpl.deposit()` không gán `remainingAmount` gây HTTP `500` (`BR-16`); `deposit`/`release` không kiểm tra `clientId` chủ Project (IDOR, `BR-17`); `createDispute` không đổi Project sang `DISPUTED` (`BR-25`); `resolveDispute` không kiểm tra `paymentId` thuộc đúng Project (`BR-26`); chưa có API từ chối rút tiền (`REJECTED`).
+   - **Flow 6 (`KI-22`..`KI-27`):** `JwtHandshakeChannelInterceptor` không kiểm tra frame `SUBSCRIBE` (IDOR WebSocket `/topic/projects/{projectId}`, `BR-27`); `ChatWebSocketController.getCurrentUser` đọc `SecurityContextHolder` bỏ qua `Principal` (nguy cơ NPE `/app/chat.send`); `ChatMessageRequest` thiếu `@Valid` và `saveMessage` không kiểm tra `receiverId` thuộc Project; `audit_logs` chỉ ghi đăng nhập, chưa ghi thao tác quản trị (`NFR-07`); chỉ `19/21` sự kiện `AnalyticsEvent` được ghi làm `activeJobs` không giảm; `NotificationController` trả thẳng entity `Notification`.
 
 ---
 
@@ -617,10 +680,10 @@ Toàn bộ 26 bảng trong cơ sở dữ liệu `AITasker`, phân nhóm theo 6 m
 | 4 | `expert_profiles` | `ExpertProfile` | Hồ sơ & Dịch vụ | `user_id -> users (1:1)` | `id (PK)`, `full_name`, `title`, `skills`, `experience_years`, `hourly_rate (15,2)`, `internal_notes` |
 | 5 | `portfolios` | `Portfolio` | Hồ sơ & Dịch vụ | `expert_id -> users (N:1)` | `id (PK)`, `project_name (NOT NULL)`, `description`, `project_url` |
 | 6 | `service_packages` | `ServicePackage` | Hồ sơ & Dịch vụ | `expert_id` (tham chiếu logic `users`) | `id (PK)`, `package_name (NOT NULL)`, `price (15,2, NOT NULL)`, `delivery_days (NOT NULL)`, `active (default true)` |
-| 7 | `job_posts` | `JobPost` | Tuyển dụng & AI | `client_id -> users (N:1)` | `id (PK)`, `title`, `description`, `budget`, `deadline`, `required_skills`, `status (OPEN/IN_PROGRESS/CLOSED/CANCELLED)` |
-| 8 | `proposals` | `Proposal` | Tuyển dụng & AI | `job_id -> job_posts`, `expert_id -> users` | `id (PK)`, `bid_amount (18,2)`, `duration`, `cover_letter`, `submitted_at`, `status (PENDING/ACCEPTED/REJECTED/WITHDRAWN)` |
-| 9 | `recommendations` | `Recommendation` | Tuyển dụng & AI | `job_id -> job_posts`, `expert_id -> users` | `id (PK)`, `match_score`, `skill_score`, `rating_score`, `success_rate_score`, `experience_score`, `portfolio_score`, `is_accepted` |
-| 10 | `recommendation_feedbacks` | `RecommendationFeedback` | Tuyển dụng & AI | `job_id -> job_posts`, `expert_id -> users` | `id (PK)`, `recommended (bool)`, `hired (bool)` |
+| 7 | `job_posts` | `JobPost` | Tuyển dụng & AI | `client_id -> users (N:1, NOT NULL)` | `id (PK)`, `title (VARCHAR(255), NOT NULL)`, `description (TEXT)`, `budget (DECIMAL(38,2), NOT NULL)`, `deadline`, `required_skills (VARCHAR(255))`, `status (OPEN/IN_PROGRESS/CLOSED/CANCELLED)`, `created_at` *(lưu ý Unicode `VARCHAR`/`TEXT` — xem `KI-15`)* |
+| 8 | `proposals` | `Proposal` | Tuyển dụng & AI | `job_id -> job_posts (NOT NULL)`, `expert_id -> users (NOT NULL)` | `id (PK)`, `bid_amount (18,2, NOT NULL)`, `duration (NOT NULL)`, `cover_letter (TEXT, NOT NULL)`, `submitted_at (NOT NULL)`, `status (PENDING/ACCEPTED/REJECTED/WITHDRAWN, NOT NULL)`, `created_at`; Index: `idx_proposal_job`, `idx_proposal_expert`, `idx_proposal_status` |
+| 9 | `recommendations` | `Recommendation` | Tuyển dụng & AI | `job_id -> job_posts (NOT NULL)`, `expert_id -> users (NOT NULL)` | `id (PK)`, `match_score (NOT NULL)`, `skill_score`, `rating_score`, `success_rate_score`, `experience_score`, `portfolio_score`, `is_accepted (NOT NULL)`, `created_at` |
+| 10 | `recommendation_feedbacks` | `RecommendationFeedback` | Tuyển dụng & AI | `job_id -> job_posts (NOT NULL)`, `expert_id -> users (NOT NULL)` | `id (PK)`, `recommended (bool, NOT NULL)`, `hired (bool, NOT NULL)`, `created_at` |
 | 11 | `projects` | `Project` | Thực thi Dự án | `client_id`, `expert_id`, `job_id (1:1)`, `proposal_id (1:1)` | `id (PK)`, `start_date`, `end_date`, `status (ACTIVE/COMPLETED/CANCELLED/DISPUTED)` |
 | 12 | `milestones` | `Milestone` | Thực thi Dự án | `project_id -> projects (N:1)` | `id (PK)`, `title (255)`, `description (nvarchar(max))`, `amount (19,2)`, `due_date`, `status (PENDING/SUBMITTED/APPROVED/REJECTED/PAID)`, `submitted_at`, `approved_at` |
 | 13 | `deliveries` | `Delivery` | Thực thi Dự án | `milestone_id -> milestones`, `submitted_by -> users` | `id (PK)`, `file_url (1000)`, `note`, `version (NOT NULL)`, `submitted_at`, `status (SUBMITTED/APPROVED/REJECTED)`, `approved_at`, `reject_reason` |
@@ -663,9 +726,9 @@ Phụ lục A liệt kê toàn bộ **98 REST API** (30 REST Controllers) và **
 | 2 | `AuthController` | **POST** | `/api/auth/login` | Public | LoginRequest | `200` | Đăng nhập bằng email/mật khẩu, nhận JWT Access Token và Refresh Token |
 | 3 | `AuthController` | **POST** | `/api/auth/forgot-password` | Public | ForgotPasswordRequest | `200` | Yêu cầu tạo mã đặt lại mật khẩu (hiệu lực 15 phút) và gửi qua email |
 | 4 | `AuthController` | **POST** | `/api/auth/reset-password` | Public | ResetPasswordRequest | `200` | Đặt lại mật khẩu mới bằng token hợp lệ chưa sử dụng |
-| 5 | `RefreshTokenController` | **POST** | `/api/auth/token/refresh` | Public (RefreshToken) | {refreshToken} | `200` | Cấp mới Access Token JWT từ Refresh Token còn hạn |
-| 6 | `RefreshTokenController` | **POST** | `/api/auth/token/revoke` | Authenticated | {refreshToken} | `200` | Thu hồi Refresh Token khi người dùng đăng xuất |
-| 7 | `RefreshTokenController` | **POST** | `/api/auth/token/verify` | Public (RefreshToken) | {refreshToken} | `200` | Kiểm tra tính hợp lệ và thời hạn của Refresh Token |
+| 5 | `RefreshTokenController` | **POST** | `/api/auth/token/refresh` | Public (RefreshToken) | {refreshToken} | `200` | Cấp mới Access Token JWT từ Refresh Token còn hạn *(lỗi token vẫn trả HTTP `200` kèm `success: false`)* |
+| 6 | `RefreshTokenController` | **POST** | `/api/auth/token/revoke` | Authenticated | {refreshToken} | `200` | Thu hồi Refresh Token khi người dùng đăng xuất *(lỗi token trả HTTP `200` kèm `success: false`)* |
+| 7 | `RefreshTokenController` | **POST** | `/api/auth/token/verify` | Public (RefreshToken) | {refreshToken} | `200` | Kiểm tra tính hợp lệ và thời hạn của Refresh Token *(lỗi token trả HTTP `200` kèm `success: false`)* |
 | 8 | `UserController` | **GET** | `/api/users/me` | Authenticated | — | `200` | Lấy thông tin hồ sơ người dùng đang đăng nhập |
 | 9 | `AdminController` | **GET** | `/api/admin/test` | ADMIN | — | `200` | Kiểm tra kết nối và phân quyền truy cập nhóm API quản trị |
 
@@ -673,18 +736,18 @@ Phụ lục A liệt kê toàn bộ **98 REST API** (30 REST Controllers) và **
 
 | STT | Controller | Method | Endpoint | Vai trò kỳ vọng | Đầu vào chính | HTTP | Mô tả nghiệp vụ |
 |---:|---|---|---|---|---|---:|---|
-| 10 | `ExpertController` | **GET** | `/api/experts/me` | EXPERT | — | `200` | Lấy thông tin hồ sơ chuyên gia của tài khoản hiện tại |
+| 10 | `ExpertController` | **GET** | `/api/experts/me` | EXPERT | — | `200` | Lấy thông tin hồ sơ chuyên gia của tài khoản hiện tại *(trả `id` là `expert_profiles.id`)* |
 | 11 | `ExpertController` | **PUT** | `/api/experts/me` | EXPERT | UpdateExpertProfileRequest | `200` | Cập nhật họ tên, chức danh, kỹ năng, số năm kinh nghiệm và đơn giá theo giờ |
-| 12 | `ExpertController` | **GET** | `/api/experts/search` | Authenticated | ?skill&minExp&maxRate | `200` | Tìm kiếm danh sách chuyên gia AI theo kỹ năng, kinh nghiệm và đơn giá |
+| 12 | `ExpertController` | **GET** | `/api/experts/search` | Authenticated | ?skill&minRating&minExperience | `200` | Tìm kiếm danh sách chuyên gia AI theo kỹ năng và số năm kinh nghiệm *(Baseline bỏ qua `minRating` — xem `KI-29`)* |
 | 13 | `PortfolioController` | **POST** | `/api/experts/portfolio` | EXPERT | CreatePortfolioRequest | `200` | Thêm dự án tiêu biểu vào Portfolio của chuyên gia |
-| 14 | `PortfolioController` | **GET** | `/api/experts/portfolio/{expertId}` | Authenticated | Path: expertId | `200` | Xem danh sách Portfolio của một chuyên gia theo expertId |
-| 15 | `PortfolioController` | **DELETE** | `/api/experts/portfolio/{id}` | EXPERT (Owner) | Path: id | `200` | Xóa một mục Portfolio thuộc sở hữu của chuyên gia |
+| 14 | `PortfolioController` | **GET** | `/api/experts/portfolio/{expertId}` | Authenticated | Path: expertId (`users.id`) | `200` | Xem danh sách Portfolio của một chuyên gia theo `users.id` |
+| 15 | `PortfolioController` | **DELETE** | `/api/experts/portfolio/{id}` | EXPERT (Owner) | Path: id | `200` | Xóa một mục Portfolio thuộc sở hữu của chuyên gia *(không tồn tại: `404`, sai chủ: `403`)* |
 | 16 | `ServicePackageController` | **POST** | `/api/services` | EXPERT | CreateServicePackageRequest | `200` | Tạo gói dịch vụ AI mới (tên gói, giá, số ngày bàn giao) |
 | 17 | `ServicePackageController` | **GET** | `/api/services` | Authenticated | — | `200` | Lấy danh sách các gói dịch vụ AI đang hoạt động trên sàn |
-| 18 | `ServicePackageController` | **PUT** | `/api/services/{id}` | EXPERT (Owner) | UpdateServicePackageRequest | `200` | Cập nhật thông tin gói dịch vụ AI do chuyên gia sở hữu |
-| 19 | `ServicePackageController` | **DELETE** | `/api/services/{id}` | EXPERT (Owner) | Path: id | `200` | Xóa gói dịch vụ AI do chuyên gia sở hữu |
-| 20 | `ReviewController` | **POST** | `/api/reviews` | CLIENT / EXPERT (Participant) | ReviewRequest | `200` | Gửi đánh giá chéo (1–5 sao, nhận xét) sau khi Project đạt COMPLETED |
-| 21 | `ReviewController` | **GET** | `/api/reviews/user/{id}` | Authenticated | Path: id | `200` | Xem danh sách đánh giá mà một người dùng đã nhận được |
+| 18 | `ServicePackageController` | **PUT** | `/api/services/{id}` | EXPERT (Owner) | UpdateServicePackageRequest | `200` | Cập nhật thông tin gói dịch vụ AI *(gửi đủ 3 trường; không tồn tại: `404`, sai chủ: `403`)* |
+| 19 | `ServicePackageController` | **DELETE** | `/api/services/{id}` | EXPERT (Owner) | Path: id | `200` | Xóa gói dịch vụ AI do chuyên gia sở hữu *(không tồn tại: `404`, sai chủ: `403`)* |
+| 20 | `ReviewController` | **POST** | `/api/reviews` | CLIENT / EXPERT (Participant) | ReviewRequest (`revieweeId` = `users.id`) | `200` | Gửi đánh giá chéo (1–5 sao, nhận xét) sau khi Project đạt COMPLETED |
+| 21 | `ReviewController` | **GET** | `/api/reviews/user/{id}` | Authenticated | Path: id (`users.id`) | `200` | Xem danh sách đánh giá mà một người dùng đã nhận được |
 
 ### Flow 3 — Công việc, Đề xuất, Trợ lý AI & Gợi ý Chuyên gia (22 REST API — Vũ Duy Thái)
 
@@ -704,8 +767,8 @@ Phụ lục A liệt kê toàn bộ **98 REST API** (30 REST Controllers) và **
 | 33 | `ProposalController` | **PUT** | `/api/proposals/{id}/accept` | CLIENT (Job Owner) | Path: id | `200` | Chấp nhận đề xuất, chuyển Job sang IN_PROGRESS và tự động khởi tạo Project ACTIVE |
 | 34 | `ProposalController` | **PUT** | `/api/proposals/{id}/reject` | CLIENT (Job Owner) | Path: id | `200` | Từ chối đề xuất đang ở trạng thái PENDING |
 | 35 | `ProposalController` | **PUT** | `/api/proposals/{id}/withdraw` | EXPERT (Owner) | Path: id | `200` | Chuyên gia tự rút lại đề xuất đang ở trạng thái PENDING |
-| 36 | `AiAssistantController` | **POST** | `/api/ai/job-assistant` | Authenticated | ?prompt (Query Param) | `200 / 503` | Gọi Gemini AI gợi ý tiêu đề, mô tả, kỹ năng và ngân sách dự kiến cho Job |
-| 37 | `AiAssistantController` | **POST** | `/api/ai/service-generator` | Authenticated | ?prompt (Query Param) | `200 / 503` | Gọi Gemini AI sinh nội dung mô tả gói dịch vụ AI |
+| 36 | `AiAssistantController` | **POST** | `/api/ai/job-assistant` | CLIENT *(Baseline: Authenticated — xem `KI-28`)* | ?prompt (Query Param) | `200 / 503` | Gọi AI Provider gợi ý tiêu đề, mô tả, kỹ năng, ngân sách và tiền tệ cho Job |
+| 37 | `AiAssistantController` | **POST** | `/api/ai/service-generator` | EXPERT *(Baseline: Authenticated — xem `KI-28`)* | ?prompt (Query Param) | `200 / 503` | Gọi AI Provider sinh nội dung mô tả gói dịch vụ AI |
 | 38 | `RecommendationController` | **GET** | `/api/ai/recommend-experts/{jobId}` | CLIENT (Owner) / ADMIN | Path: jobId | `200` | Chạy thuật toán gợi ý chuyên gia 5 tiêu chí (ngưỡng điểm >= 50.0) cho Job |
 | 39 | `RecommendationController` | **GET** | `/api/recommendations/history/{jobId}` | CLIENT (Owner) / ADMIN | Path: jobId | `200` | Xem lịch sử danh sách chuyên gia đã được gợi ý cho một Job |
 | 40 | `RecommendationController` | **GET** | `/api/admin/recommendations` | ADMIN | ?page&size&sortBy&sortDir | `200` | Quản trị viên xem toàn bộ lịch sử gợi ý chuyên gia có phân trang và sắp xếp |
@@ -763,24 +826,24 @@ Phụ lục A liệt kê toàn bộ **98 REST API** (30 REST Controllers) và **
 
 | STT | Controller | Method | Endpoint | Vai trò kỳ vọng | Đầu vào chính | HTTP | Mô tả nghiệp vụ |
 |---:|---|---|---|---|---|---:|---|
-| 80 | `AdminUserController` | **GET** | `/api/admin/users` | ADMIN | ?keyword&role&status&page&size | `200` | Admin tìm kiếm và lọc danh sách người dùng có phân trang |
+| 80 | `AdminUserController` | **GET** | `/api/admin/users` | ADMIN | ?keyword&role&page&size | `200` | Admin tìm kiếm và lọc danh sách người dùng có phân trang *(không có param `status`; `UserSummaryResponse` không trả `status`)* |
 | 81 | `AdminUserController` | **PUT** | `/api/admin/users/{id}/ban` | ADMIN | Path: id | `200` | Admin khóa tài khoản người dùng (chuyển UserStatus sang BANNED) |
 | 82 | `AdminUserController` | **PUT** | `/api/admin/users/{id}/unban` | ADMIN | Path: id | `200` | Admin mở khóa tài khoản người dùng (chuyển UserStatus về ACTIVE) |
-| 83 | `AdminJobController` | **GET** | `/api/admin/jobs` | ADMIN | ?page&size&status | `200` | Admin quản lý toàn bộ công việc trên sàn có phân trang |
+| 83 | `AdminJobController` | **GET** | `/api/admin/jobs` | ADMIN | ?page&size | `200` | Admin quản lý toàn bộ công việc trên sàn có phân trang *(không có param `status`)* |
 | 84 | `AdminJobController` | **DELETE** | `/api/admin/jobs/{id}` | ADMIN | Path: id | `200` | Admin xóa công việc vi phạm trên sàn |
-| 85 | `AdminProjectController` | **GET** | `/api/admin/projects` | ADMIN | ?page&size&status | `200` | Admin theo dõi danh sách tất cả dự án trên hệ thống |
+| 85 | `AdminProjectController` | **GET** | `/api/admin/projects` | ADMIN | ?page&size | `200` | Admin theo dõi danh sách tất cả dự án trên hệ thống *(không có param `status`)* |
 | 86 | `AdminServiceController` | **GET** | `/api/admin/services` | ADMIN | — | `200` | Admin lấy danh sách toàn bộ gói dịch vụ AI |
 | 87 | `AdminServiceController` | **GET** | `/api/admin/services/{id}` | ADMIN | Path: id | `200` | Admin xem chi tiết một gói dịch vụ AI |
 | 88 | `AdminServiceController` | **PUT** | `/api/admin/services/{id}/approve` | ADMIN | Path: id | `200` | Admin phê duyệt kích hoạt gói dịch vụ AI (active = true) |
 | 89 | `AdminServiceController` | **PUT** | `/api/admin/services/{id}/hide` | ADMIN | Path: id | `200` | Admin ẩn gói dịch vụ AI khỏi sàn (active = false) |
 | 90 | `AdminServiceController` | **DELETE** | `/api/admin/services/{id}` | ADMIN | Path: id | `200` | Admin xóa gói dịch vụ AI |
-| 91 | `AdminAnalyticsController` | **GET** | `/api/admin/dashboard` | ADMIN | — | `200` | Lấy tổng hợp chỉ số KPI Dashboard (người dùng, dự án, tỷ lệ thành công, doanh thu, tranh chấp) |
+| 91 | `AdminAnalyticsController` | **GET** | `/api/admin/dashboard` | ADMIN | — | `200` | Lấy tổng hợp chỉ số KPI Dashboard (`DashboardSummaryResponse`: người dùng, dự án, tỷ lệ thành công, doanh thu — không có trường tranh chấp/`openDisputes`) |
 | 92 | `AdminAnalyticsController` | **GET** | `/api/admin/analytics` | ADMIN | — | `200` | Lấy số liệu phân tích hành vi và sự kiện hệ thống |
 | 93 | `AdminAnalyticsController` | **GET** | `/api/admin/reports` | ADMIN | — | `200` | Lấy dữ liệu báo cáo tăng trưởng theo chuỗi 6 tháng gần nhất |
 | 94 | `AuditLogController` | **GET** | `/api/admin/audit-logs` | ADMIN | ?email&action&page&size | `200` | Tra cứu nhật ký kiểm toán hành động bảo mật/quản trị theo email và hành động |
 | 95 | `MessageController` | **GET** | `/api/messages/project/{projectId}` | Participant / ADMIN | Path: projectId | `200` | Lấy lịch sử tin nhắn trò chuyện trong không gian làm việc của một Project |
-| 96 | `NotificationController` | **GET** | `/api/notifications` | Authenticated | — | `200` | Lấy danh sách thông báo của người dùng hiện tại |
-| 97 | `NotificationController` | **PUT** | `/api/notifications/{id}/read` | Recipient (Owner) | Path: id | `200` | Đánh dấu một thông báo là đã đọc (isRead = true) |
+| 96 | `NotificationController` | **GET** | `/api/notifications` | Authenticated | — | `200` | Lấy danh sách thông báo của người dùng hiện tại *(Baseline trả trực tiếp entity `Notification` — xem `KI-27`)* |
+| 97 | `NotificationController` | **PUT** | `/api/notifications/{id}/read` | Recipient (Owner) | Path: id | `200` | Đánh dấu một thông báo là đã đọc *(Baseline trả entity `Notification`, khóa JSON dự kiến `read` — xem `KI-27`)* |
 | 98 | `EmailController` | **POST** | `/api/email/test` | ADMIN | EmailTestRequest | `200` | Gửi email kiểm thử cấu hình SMTP (hoặc ghi console log ở môi trường dev) |
 | 99 | `ChatWebSocketController` | **WS/STOMP** | `/app/chat.send` | Authenticated (JWT STOMP) | ChatMessageRequest (dest: /app/chat.send) | `Broadcast -> /topic/projects/{projectId}` | Gửi tin nhắn thời gian thực qua WebSocket STOMP, lưu DB và phát tới phòng Project |
 
