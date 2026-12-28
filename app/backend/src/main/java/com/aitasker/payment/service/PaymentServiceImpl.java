@@ -53,6 +53,7 @@ public class PaymentServiceImpl implements PaymentService {
                 .project(project)
                 .milestone(milestone)
                 .amount(request.getAmount())
+                .remainingAmount(request.getAmount())
                 .status(PaymentStatus.HELD)
                 .transactionRef("TXN-" + System.currentTimeMillis())
                 .build();
