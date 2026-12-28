@@ -1,0 +1,39 @@
+[
+  {
+    "caseId": "F4-DATA-01",
+    "description": "KI-16: CLIENT xóa tệp do chính mình tải lên",
+    "type": "positive",
+    "method": "DELETE",
+    "endpoint": "/api/files/{id}",
+    "input": {
+      "fileId": "REPLACE_WITH_CLIENT_FILE_ID"
+    },
+    "expectedStatus": 200,
+    "expectedField": ""
+  },
+  {
+    "caseId": "F4-DATA-02",
+    "description": "KI-17: Tạo Project thiếu endDate (null)",
+    "type": "negative",
+    "method": "POST",
+    "endpoint": "/api/projects",
+    "input": {
+      "title": "Project test null endDate",
+      "endDate": null
+    },
+    "expectedStatus": 400,
+    "expectedField": ""
+  },
+  {
+    "caseId": "F4-DATA-03",
+    "description": "KI-18: User ngoài Project xem danh sách Milestone (IDOR)",
+    "type": "negative",
+    "method": "GET",
+    "endpoint": "/api/milestones/project/{projectId}",
+    "input": {
+      "projectId": "REPLACE_WITH_OTHER_PROJECT_ID"
+    },
+    "expectedStatus": 403,
+    "expectedField": ""
+  }
+]

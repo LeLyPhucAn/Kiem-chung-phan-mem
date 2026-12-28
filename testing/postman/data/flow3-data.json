@@ -1,0 +1,41 @@
+[
+  {
+    "caseId": "F3-DATA-01",
+    "description": "KI-08: User không phải chủ Job xem danh sách Proposal (IDOR)",
+    "type": "negative",
+    "method": "GET",
+    "endpoint": "/api/proposals/job/{jobId}",
+    "input": {
+      "jobId": "REPLACE_WITH_OTHER_CLIENT_JOB_ID"
+    },
+    "expectedStatus": 403,
+    "expectedField": ""
+  },
+  {
+    "caseId": "F3-DATA-02",
+    "description": "KI-09: Tài khoản CLIENT nộp Proposal cho Job",
+    "type": "negative",
+    "method": "POST",
+    "endpoint": "/api/proposals",
+    "input": {
+      "jobId": "REPLACE_WITH_OPEN_JOB_ID",
+      "bidAmount": 1000000,
+      "duration": "7 ngày",
+      "coverLetter": "Test RBAC"
+    },
+    "expectedStatus": 403,
+    "expectedField": ""
+  },
+  {
+    "caseId": "F3-DATA-03",
+    "description": "KI-10: Chấp nhận trùng Proposal trên Job đã có ACCEPTED",
+    "type": "negative",
+    "method": "PUT",
+    "endpoint": "/api/proposals/{id}/accept",
+    "input": {
+      "proposalId": "REPLACE_WITH_SECOND_PROPOSAL_ID"
+    },
+    "expectedStatus": 422,
+    "expectedField": ""
+  }
+]

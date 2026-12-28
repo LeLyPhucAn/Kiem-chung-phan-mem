@@ -1,0 +1,36 @@
+[
+  {
+    "caseId": "F6-DATA-01",
+    "description": "KI-27: Lấy danh sách thông báo trả DTO có khóa isRead",
+    "type": "positive",
+    "method": "GET",
+    "endpoint": "/api/notifications",
+    "input": {},
+    "expectedStatus": 200,
+    "expectedField": "data"
+  },
+  {
+    "caseId": "F6-DATA-02",
+    "description": "KI-24: Gửi tin nhắn với nội dung rỗng",
+    "type": "negative",
+    "method": "POST",
+    "endpoint": "/api/messages",
+    "input": {
+      "projectId": "REPLACE_WITH_PROJECT_ID",
+      "receiverId": "REPLACE_WITH_RECEIVER_ID",
+      "content": ""
+    },
+    "expectedStatus": 400,
+    "expectedField": ""
+  },
+  {
+    "caseId": "F6-DATA-03",
+    "description": "RBAC: Tài khoản CLIENT gọi API quản trị người dùng",
+    "type": "negative",
+    "method": "GET",
+    "endpoint": "/api/admin/users",
+    "input": {},
+    "expectedStatus": 403,
+    "expectedField": ""
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "caseId": "F2-DATA-01",
+    "description": "KI-29: Tìm kiếm Expert lọc theo minRating",
+    "type": "positive",
+    "method": "GET",
+    "endpoint": "/api/experts/search?minRating=4.5",
+    "input": {
+      "minRating": 4.5
+    },
+    "expectedStatus": 200,
+    "expectedField": "data"
+  },
+  {
+    "caseId": "F2-DATA-02",
+    "description": "KI-30: Gửi Review với enum EXPERT_TO_CLIENT đúng chính tả",
+    "type": "positive",
+    "method": "POST",
+    "endpoint": "/api/reviews",
+    "input": {
+      "projectId": "REPLACE_WITH_COMPLETED_PROJECT_ID",
+      "rating": 5,
+      "comment": "Hợp tác tốt",
+      "type": "EXPERT_TO_CLIENT"
+    },
+    "expectedStatus": 200,
+    "expectedField": "data"
+  },
+  {
+    "caseId": "F2-DATA-03",
+    "description": "KI-31: Client gửi sai chiều ReviewType EXPERT_TO_CLIENT",
+    "type": "negative",
+    "method": "POST",
+    "endpoint": "/api/reviews",
+    "input": {
+      "projectId": "REPLACE_WITH_COMPLETED_PROJECT_ID",
+      "rating": 5,
+      "comment": "Sai chiều",
+      "type": "EXPERT_TO_CLIENT"
+    },
+    "expectedStatus": 403,
+    "expectedField": ""
+  }
+]
