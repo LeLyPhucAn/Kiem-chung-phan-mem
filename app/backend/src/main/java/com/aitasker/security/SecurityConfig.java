@@ -55,6 +55,8 @@ public class SecurityConfig {
         configuration.addAllowedMethod("PUT");
         configuration.addAllowedMethod("DELETE");
         configuration.addAllowedMethod("PATCH");
+        // KI-06: bo sung phuong thuc OPTIONS cho CORS preflight request
+        configuration.addAllowedMethod("OPTIONS");
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
         return source;
@@ -75,8 +77,7 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/actuator/health").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/api/expert/**").hasAnyRole("EXPERT", "ADMIN")
-                        .requestMatchers("/api/client/**").hasAnyRole("CLIENT", "ADMIN")
+                        // KI-07: da go 2 rule sai duong dan /api/expert/** va /api/client/** (phan quyen /api/experts/** dung @PreAuthorize)
 
                         .requestMatchers("/api/users/**")
                         .authenticated()

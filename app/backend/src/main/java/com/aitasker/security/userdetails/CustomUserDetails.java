@@ -1,6 +1,7 @@
 // CustomUserDetails.java
 package com.aitasker.security.userdetails;
 
+import com.aitasker.common.enums.UserStatus;
 import com.aitasker.user.entity.User;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -43,12 +44,18 @@ public class CustomUserDetails implements UserDetails {
     @Override
     public boolean isAccountNonExpired() { return true; }
 
+    // KI-03: tai khoan BANNED hoac SUSPENDED duoc xem la bi khoa
     @Override
-    public boolean isAccountNonLocked() { return true; }
+    public boolean isAccountNonLocked() {
+        return user.getStatus() != UserStatus.BANNED && user.getStatus() != UserStatus.SUSPENDED;
+    }
 
     @Override
     public boolean isCredentialsNonExpired() { return true; }
 
+    // KI-03: chi cho phep tai khoan dang ACTIVE hoat dong
     @Override
-    public boolean isEnabled() { return true; }
+    public boolean isEnabled() {
+        return user.getStatus() == UserStatus.ACTIVE;
+    }
 }

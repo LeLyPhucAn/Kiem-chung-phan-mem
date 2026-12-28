@@ -6,11 +6,14 @@ import com.aitasker.auth.dto.AuthResponse;
 import com.aitasker.auth.dto.LoginRequest;
 import com.aitasker.auth.dto.RegisterRequest;
 import com.aitasker.common.enums.Role;
+import com.aitasker.common.enums.UserStatus;
+import com.aitasker.exception.ForbiddenException;
 import com.aitasker.expert.repository.ExpertProfileRepository;
 import com.aitasker.security.jwt.JwtService;
 import com.aitasker.user.entity.User;
 import com.aitasker.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.aitasker.audit.service.AuditLogService;
@@ -38,6 +41,10 @@ public class AuthServiceImpl implements AuthService {
     private final LoginAttemptService loginAttemptService;
     private final AnalyticsService analyticsService;
     private final PasswordResetService passwordResetService;
+
+    // KI-05: mac dinh khong tin header X-Forwarded-For de tranh gia mao IP ne khoa brute-force
+    @Value("${app.security.trust-forwarded-header:false}")
+    private boolean trustForwardedHeader;
 
 
 
@@ -93,9 +100,10 @@ public class AuthServiceImpl implements AuthService {
         String ipAddress = "UNKNOWN";
         if (attributes != null) {
             HttpServletRequest req = attributes.getRequest();
-            String xff = req.getHeader("X-Forwarded-For");
-            if (xff != null && !xff.isEmpty()) {
-                ipAddress = xff.split(",")[0].trim();
+            // KI-05: chi doc X-Forwarded-For khi bat cau hinh tin cay proxy
+            if (trustForwardedHeader) {
+                String xff = req.getHeader("X-Forwarded-For");
+                ipAddress = (xff != null && !xff.isEmpty()) ? xff.split(",")[0].trim() : req.getRemoteAddr();
             } else {
                 ipAddress = req.getRemoteAddr();
             }
@@ -122,6 +130,12 @@ public class AuthServiceImpl implements AuthService {
             loginAttemptService.loginFailed(ipAddress);
             auditLogService.log("LOGIN_FAILED", "Sai mật khẩu", request.getEmail(), ipAddress);
             throw new IllegalArgumentException("Email hoặc mật khẩu không đúng!");
+        }
+
+        // KI-03: chan tai khoan BANNED/SUSPENDED/INACTIVE dang nhap (tra ve 403 Forbidden)
+        if (user.getStatus() != UserStatus.ACTIVE) {
+            auditLogService.log("LOGIN_FAILED", "Tai khoan khong hoat dong: " + user.getStatus(), user.getEmail(), ipAddress);
+            throw new ForbiddenException("Tai khoan cua ban dang bi khoa hoac cam hoat dong!");
         }
 
         // Đăng nhập thành công -> Reset đếm lỗi
@@ -156,6 +170,10 @@ public class AuthServiceImpl implements AuthService {
         }
 
         com.aitasker.user.entity.User user = refreshToken.getUser();
+        // KI-03: chan lam moi token neu tai khoan khong con trang thai ACTIVE
+        if (user.getStatus() != UserStatus.ACTIVE) {
+            throw new ForbiddenException("Tai khoan cua ban dang bi khoa hoac cam hoat dong!");
+        }
         com.aitasker.security.userdetails.CustomUserDetails userDetails = new com.aitasker.security.userdetails.CustomUserDetails(user);
         String newAccessToken = jwtService.generateToken(userDetails);
 

@@ -69,6 +69,15 @@ public class JwtFilter extends OncePerRequestFilter {
                 UserDetails userDetails = userDetailsService.loadUserByUsername(username);
 
                 if (jwtService.isTokenValid(token, userDetails)) {
+                    // KI-03: chan JWT cu cua tai khoan khong con trang thai ACTIVE
+                    if (!userDetails.isEnabled() || !userDetails.isAccountNonLocked()) {
+                        SecurityContextHolder.clearContext();
+                        log.warn("Blocked inactive/locked user '{}' for {}", username, request.getRequestURI());
+                        response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                        response.setContentType("application/json;charset=UTF-8");
+                        response.getWriter().write("{\"success\":false,\"message\":\"Tai khoan cua ban dang bi khoa hoac cam hoat dong!\"}");
+                        return;
+                    }
 
                     UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(
