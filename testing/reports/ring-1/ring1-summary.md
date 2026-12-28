@@ -1,8 +1,7 @@
 # Báo Cáo Tổng Kết Ring 1 (Tuần 1: 12/12 – 18/12/2026)
 
 - **Dự án (SUT):** AITasker — AI Service Marketplace Platform (`30 REST Controllers = 98 REST APIs + 1 WebSocket`)
-- **Học phần:** Kiểm chứng phần mềm (`122040`) — Trường ĐH Giao thông Vận tải TP.HCM
-- **Nhánh tuần:** `ring-1-setup-srs-postman` → `main` (Version release mục tiêu: **`v0.1.0`**)
+- **Nhánh tuần:** `ring-1-setup-srs-postman` → `main` (PR #10, `f31cbbb`, tag **`v0.1.0`**)
 - **Mục tiêu Ring 1:**
   1. **GĐ1 (Hạ tầng & Môi trường):** 6/6 thành viên cài đặt & chạy thành công AITasker local (SQL Server + Backend `8080` + Frontend `5173` + Swagger) theo `docs/SETUP.md`.
   2. **GĐ2 (Tài liệu SRS v1.0):** Biên soạn và phát hành `docs/SRS.md` v1.0 kèm 16 sơ đồ UML 2.5 / ERD chuẩn kiểm thử (*Test Basis*).
@@ -45,7 +44,7 @@
   - 2 API AI (`/api/ai/job-assistant`, `/api/ai/service-generator`) trả `HTTP 503` khi `AI_ENABLED=false` (đúng thiết kế).
   - `/api/auth/forgot-password` & `/api/email/test` tự động fallback sang `MOCK EMAIL` in ra console khi chưa cấu hình SMTP.
 - **Kỷ luật Git & Jira áp dụng bắt buộc từ Ring 2:**
-  1. Luôn tách nhánh mới từ nhánh tuần bằng `git fetch --prune origin` và `git checkout --no-track -B ring-2/<ten>-<task> origin/ring-2-static-blackbox`.
+  1. Luôn tách nhánh mới từ nhánh tuần bằng `git fetch --prune origin` và `git checkout --no-track -B ring-2/<ten>-<task> origin/ring-2-static-testing`.
   2. Mọi commit bắt buộc gắn mã `SCRUM-<so>:` (hạn chế dùng *Add files via upload* trên web).
   3. Đặt tên file chuẩn, không lặp đuôi, không đẩy file Environment trùng lặp; mở PR **trước 22:00 tối Thứ Năm**.
 

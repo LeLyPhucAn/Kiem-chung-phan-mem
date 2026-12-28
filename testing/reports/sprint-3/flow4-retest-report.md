@@ -8,7 +8,9 @@
 | **Collection Postman** | `testing/postman/aitasker-flow4.postman_collection.json` |
 | **Data File `.json`** | `testing/postman/data/flow4-data.json` |
 | **Công cụ chạy test** | `[ ] Postman Runner  [ ] Newman CLI  [ ] VS Code Extension` |
-| **Ngày hoàn thành GĐ1 / GĐ2** | GĐ1: `___/12/2026` · GĐ2: `___/12/2026` |
+| **Mã thẻ Jira (GĐ1 / GĐ2)** | `SCRUM-59 / SCRUM-60` |
+| **Hạn hoàn thành (GĐ1 / GĐ2)** | GĐ1: **`30/12/2026`** *(chỉ commit & push)* · GĐ2: **`31/12/2026`** *(mở 01 PR)* |
+| **Người review chéo PR** | **Cảnh Hậu** |
 
 > - **Lưu ý:** Gỡ assertion nới lỏng `oneOf([200, 422])` ở API `release-payment` sau khi Hậu fix `KI-01`, kiểm tra xác nhận trả `200 OK`. Không sửa `ExpertServiceImpl.java` (Danh phụ trách).
 
@@ -61,4 +63,24 @@
 - **Vấn đề chưa xử lý được / đề xuất chuyển Sprint 4:**
   - `[Ghi rõ Issue_ID hoặc ghi: Không có]`
 - **Ghi chú review chéo (sáng Thứ 6):**
-  - Đã review PR `#[số]` của `[Tên thành viên ghép cặp]`: `[OK / Cần sửa nhỏ]`
+  - Đã review PR `#[số]` của **Cảnh Hậu**: `[OK / Cần sửa nhỏ]`
+
+---
+
+## 5. Tóm tắt nắm việc & số liệu bàn giao cho Báo cáo tổng
+
+- **Số API chuyển FAIL/Blocked → PASS sau khi sửa:** `___ / 18`
+- **1. Quy tắc SRS v1.1 bị vi phạm (`BR-xx` / `NFR-xx`):** `[Điền ngắn 1 dòng]`
+- **2. File Java / hàm đã sửa & lý do không làm gãy luồng chính:** `[Điền ngắn 1 dòng]`
+- **3. Test Case chứng minh lỗi cũ đã hết (`F4-TC__`):** `[Điền ngắn 1 dòng]`
+
+---
+
+## 6. Checklist tự kiểm tra trước khi mở PR (bắt buộc)
+
+- [ ] Build Backend xanh (`.\mvnw.cmd -B -ntp -DskipTests package` tại `app/backend`).
+- [ ] Chỉ sửa đúng các file Java được phân công (`git diff --name-only origin/sprint-3-fix-api-postman-tools`).
+- [ ] Đã điền đủ 5 mục trong báo cáo này (không còn ô `___`).
+- [ ] File `testing/postman/data/flow4-data.json` hợp lệ JSON, có đủ dòng `positive` và `negative`.
+- [ ] File `testing/postman/aitasker-flow4.postman_collection.json` đã cập nhật `pm.test` và Example sau khi retest.
+- [ ] Đã lưu ảnh minh chứng tại `testing/evidence/sprint-3/` và dán link vào Mục 4.

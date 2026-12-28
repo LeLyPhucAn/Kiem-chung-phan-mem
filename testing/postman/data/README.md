@@ -76,3 +76,19 @@ npx newman run testing/postman/aitasker-flow1.postman_collection.json `
 1. Mở **Collection** cần chạy → nhấn **Run**.
 2. Chọn Environment **`AITasker-Local`**.
 3. Tại mục **Data** → chọn **Select File** → trỏ tới `testing/postman/data/flowN-data.json` → kiểm tra **Preview** hiện đúng các dòng rồi nhấn **Run**.
+
+---
+
+## 4. Biến môi trường & tài khoản sẵn có trong `AITasker-Local`
+
+Import `testing/postman/aitasker.postman_environment.json` để dùng ngay các biến đã cấu hình sẵn:
+
+| Nhóm biến | Tên biến & giá trị mặc định |
+| :--- | :--- |
+| Server | `baseUrl` = `http://localhost:8080` |
+| Tài khoản `CLIENT` | `clientEmail` = `flow1.client@aitasker.com` · `clientPassword` = `Password@123` |
+| Tài khoản `EXPERT` | `expertEmail` = `flow1.expert@aitasker.com` · `expertPassword` = `Password@123` |
+| Tài khoản `ADMIN` | `adminEmail` = `admin@aitasker.com` · `adminPassword` = `Admin@123` |
+| Tài khoản phụ test IDOR/RBAC | `victimEmail` = `flow6.victim@example.com` · `victimPassword` = `Flow6@123` |
+| Token (tự động lưu sau Login) | `clientToken`, `expertToken`, `adminToken`, `refreshToken`, `resetToken` |
+| Biến ID động | `expertId`, `portfolioId`, `serviceId`, `jobId`, `proposalId`, `projectId`, `milestoneId`, `deliveryId`, `fileId`, `paymentId`, `withdrawalId`, `disputeId`, `victimId`, `notificationId` |

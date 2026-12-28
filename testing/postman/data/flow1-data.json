@@ -6,8 +6,8 @@
     "method": "POST",
     "endpoint": "/api/auth/login",
     "input": {
-      "email": "client@aitasker.test",
-      "password": "REPLACE_WITH_LOCAL_PASSWORD"
+      "email": "flow1.client@aitasker.com",
+      "password": "Password@123"
     },
     "expectedStatus": 200,
     "expectedField": "data.accessToken"

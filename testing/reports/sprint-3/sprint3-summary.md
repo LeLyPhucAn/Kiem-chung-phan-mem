@@ -21,12 +21,12 @@
 
 | Thành viên | Mã Jira (`SCRUM-xx`) | Nhánh cá nhân | Đầu việc đã hoàn thành (GĐ1 + GĐ2) | Minh chứng GitHub (Commit GĐ1 / PR) | Tỷ lệ hoàn thành | Tồn đọng |
 | :--- | :-: | :--- | :--- | :--- | :-: | :--- |
-| Lê Lý Phúc An *(Leader)* | `SCRUM-__`, `SCRUM-__` | `sprint-3/an-tools-ci-and-flow1` | Dàn khung, SonarQube, CodeceptJS, CI, Screen Flow, Fix & Retest Flow 1, Hợp nhất & Báo cáo cộng dồn | | `___%` | |
-| Mai Hoàng Danh | `SCRUM-__`, `SCRUM-__` | `sprint-3/danh-flow2-fix-postman` | Fix `KI-29, 30, 31` & Retest Flow 2 + `flow2-data.json` | | `___%` | |
-| Vũ Duy Thái | `SCRUM-__`, `SCRUM-__` | `sprint-3/thai-flow3-fix-postman` | Fix `KI-08, 09, 10, 11, 13` & Retest Flow 3 + `flow3-data.json` | | `___%` | |
-| Nguyễn Ngọc Minh Tuấn | `SCRUM-__`, `SCRUM-__` | `sprint-3/tuan-flow4-fix-postman` | Fix `KI-16, 17, 18` + hỗ trợ `KI-28, 12, 14` & Retest Flow 4 + `flow4-data.json` | | `___%` | |
-| Phan Cảnh Hậu | `SCRUM-__`, `SCRUM-__` | `sprint-3/hau-flow5-fix-postman` | Fix `KI-01, 19, 20, 21` & Retest Flow 5 + `flow5-data.json` | | `___%` | |
-| Nguyễn Tấn Bão | `SCRUM-__`, `SCRUM-__` | `sprint-3/bao-flow6-fix-postman` | Fix `KI-03 (WS), 22, 23, 24, 25, 27` (rà `KI-26`) & Retest Flow 6 + `flow6-data.json` | | `___%` | |
+| Lê Lý Phúc An *(Leader)* | `SCRUM-53`, `SCRUM-54` | `sprint-3/an-tools-ci-and-flow1` | Dàn khung, SonarQube, CodeceptJS, CI, Screen Flow, Fix & Retest Flow 1, Hợp nhất & Báo cáo cộng dồn | | `___%` | |
+| Mai Hoàng Danh | `SCRUM-55`, `SCRUM-56` | `sprint-3/danh-flow2-fix-postman` | Fix `KI-29, 30, 31` & Retest Flow 2 + `flow2-data.json` | | `___%` | |
+| Vũ Duy Thái | `SCRUM-57`, `SCRUM-58` | `sprint-3/thai-flow3-fix-postman` | Fix `KI-08, 09, 10, 11, 13` & Retest Flow 3 + `flow3-data.json` | | `___%` | |
+| Nguyễn Ngọc Minh Tuấn | `SCRUM-59`, `SCRUM-60` | `sprint-3/tuan-flow4-fix-postman` | Fix `KI-16, 17, 18` + hỗ trợ `KI-28, 12, 14` & Retest Flow 4 + `flow4-data.json` | | `___%` | |
+| Phan Cảnh Hậu | `SCRUM-61`, `SCRUM-62` | `sprint-3/hau-flow5-fix-postman` | Fix `KI-01, 19, 20, 21` & Retest Flow 5 + `flow5-data.json` | | `___%` | |
+| Nguyễn Tấn Bão | `SCRUM-63`, `SCRUM-64` | `sprint-3/bao-flow6-fix-postman` | Fix `KI-03 (WS), 22, 23, 24, 25, 27` (rà `KI-26`) & Retest Flow 6 + `flow6-data.json` | | `___%` | |
 
 ---
 

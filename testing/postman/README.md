@@ -27,3 +27,8 @@ Thư mục này chứa bộ Postman Collection tổng hợp, Environment dùng c
 2. Mở Postman → **`Ctrl + O`** → Import `aitasker.postman_collection.json` và `aitasker.postman_environment.json`.
 3. Ở góc trên bên phải Postman, chọn Environment **`AITasker-Local`**.
 4. Chạy các request đăng ký/đăng nhập trong thư mục **`1. Auth, Token & User`** để script tự lưu `clientToken`, `expertToken`, `adminToken`, `refreshToken`, sau đó thực thi các Flow tiếp theo.
+
+## 4. Chạy Data-Driven & Công cụ miễn phí (Sprint 3+)
+
+- Thư mục `testing/postman/data/` chứa 6 file dữ liệu đầu vào/kỳ vọng (`flow1-data.json` → `flow6-data.json`) để chạy kiểm thử lặp Positive & Negative.
+- Xem hướng dẫn đọc `pm.iterationData`, chạy **Newman CLI** không giới hạn lượt và dùng **VS Code Extension miễn phí** (`Postman for VS Code`, `Thunder Client`, `REST Client`) tại `testing/postman/data/README.md`.
