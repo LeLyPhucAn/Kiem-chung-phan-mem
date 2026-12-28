@@ -17,7 +17,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 @Component
 public class RateLimitFilter extends OncePerRequestFilter {
 
-    private static final int MAX_REQUESTS_PER_MINUTE = 100;
+    // KI-35: cho phep cau hinh gioi han request/phut (mac dinh 100) de khong chan 429 khi chay Newman 106+ API local
+    @Value("${app.security.rate-limit-per-minute:100}")
+    private int maxRequestsPerMinute = 100;
     private static final long WINDOW_MILLIS = 60_000;
     private final ConcurrentHashMap<String, RequestCounter> limitCache = new ConcurrentHashMap<>();
 
@@ -42,7 +44,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
             }
         });
 
-        if (counter.count.get() > MAX_REQUESTS_PER_MINUTE) {
+        if (counter.count.get() > maxRequestsPerMinute) {
             log.warn("Rate limit exceeded for IP: {}", ip);
             response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
             response.setContentType("application/json;charset=UTF-8");

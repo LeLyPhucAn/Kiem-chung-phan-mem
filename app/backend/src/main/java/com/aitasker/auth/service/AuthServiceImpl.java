@@ -169,6 +169,11 @@ public class AuthServiceImpl implements AuthService {
             throw new IllegalArgumentException("Refresh token đã hết hạn! Vui lòng đăng nhập lại.");
         }
 
+        // KI-36: chan refresh token da bi thu hoi (revoked) sinh JWT moi
+        if (Boolean.TRUE.equals(refreshToken.getRevoked())) {
+            throw new IllegalArgumentException("Refresh token da bi thu hoi! Vui long dang nhap lai.");
+        }
+
         com.aitasker.user.entity.User user = refreshToken.getUser();
         // KI-03: chan lam moi token neu tai khoan khong con trang thai ACTIVE
         if (user.getStatus() != UserStatus.ACTIVE) {

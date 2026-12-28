@@ -1,5 +1,6 @@
 package com.aitasker.expert.service.impl;
 
+import com.aitasker.exception.ResourceNotFoundException;
 import com.aitasker.expert.entity.Attachment;
 import com.aitasker.expert.repository.AttachmentRepository;
 import com.aitasker.expert.service.FileStorageService;
@@ -68,8 +69,9 @@ public class FileStorageServiceImpl implements FileStorageService {
 
     @Override
     public Resource downloadFile(Long fileId) {
+        // KI-33: tra ve 404 Not Found thay vi 500 khi tep tin khong ton tai
         Attachment attachment = attachmentRepository.findById(fileId)
-                .orElseThrow(() -> new RuntimeException("Không tìm thấy tệp tin yêu cầu trong hệ thống!"));
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy tệp tin yêu cầu trong hệ thống!"));
 
         org.springframework.security.core.Authentication auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
         if (auth != null && auth.getPrincipal() instanceof com.aitasker.security.userdetails.CustomUserDetails userDetails) {
@@ -85,7 +87,8 @@ public class FileStorageServiceImpl implements FileStorageService {
             if (resource.exists() || resource.isReadable()) {
                 return resource;
             } else {
-                throw new RuntimeException("Tập tin không tồn tại trên hệ thống lưu trữ vật lý!");
+                // KI-33: tra ve 404 Not Found thay vi 500 khi tep tin khong ton tai tren o dia
+                throw new ResourceNotFoundException("Tập tin không tồn tại trên hệ thống lưu trữ vật lý!");
             }
         } catch (MalformedURLException e) {
             throw new RuntimeException("Đường dẫn tệp tin không hợp lệ!", e);

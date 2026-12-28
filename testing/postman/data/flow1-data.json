@@ -32,7 +32,7 @@
     "method": "POST",
     "endpoint": "/api/auth/token/revoke",
     "input": {
-      "token": "REPLACE_WITH_OTHER_USER_REFRESH_TOKEN"
+      "refreshToken": "REPLACE_WITH_OTHER_USER_REFRESH_TOKEN"
     },
     "expectedStatus": 403,
     "expectedField": ""

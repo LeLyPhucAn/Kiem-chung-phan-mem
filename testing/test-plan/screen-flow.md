@@ -3,7 +3,7 @@
 Tài liệu đối chiếu trực tiếp với `app/frontend/src/App.jsx` và `app/frontend/src/router/guards.jsx`, làm cơ sở thiết kế kiểm thử theo từng tuần (`Public` · `Client` · `Expert` · `Admin`).
 
 - **Người phụ trách hoàn thiện / rà soát (Sprint 3):** Lê Lý Phúc An *(Leader)*
-- **Trạng thái:** `[ ] Bản khung khởi tạo   [ ] Đã rà soát hoàn thiện`
+- **Trạng thái:** `[x] Đã rà soát hoàn thiện (đối chiếu đủ 27 Route / 23 page component từ App.jsx)`
 
 ---
 
