@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.aitasker.analytics.enums.AnalyticsEventType;
 import com.aitasker.analytics.service.AnalyticsService;
 import com.aitasker.common.enums.DisputeStatus;
+import com.aitasker.common.enums.ProjectStatus;
 import com.aitasker.common.response.PageResponse;
 import com.aitasker.dispute.dto.request.AddDisputeMessageRequest;
 import com.aitasker.dispute.dto.request.AddEvidenceRequest;
@@ -29,6 +30,8 @@ import com.aitasker.exception.BadRequestException;
 import com.aitasker.exception.BusinessException;
 import com.aitasker.exception.ForbiddenException;
 import com.aitasker.exception.ResourceNotFoundException;
+import com.aitasker.payment.entity.Payment;
+import com.aitasker.payment.repository.PaymentRepository;
 import com.aitasker.payment.service.PaymentService;
 import com.aitasker.project.entity.Project;
 import com.aitasker.project.repository.ProjectRepository;
@@ -43,6 +46,7 @@ public class DisputeServiceImpl implements DisputeService {
     private final DisputeRepository disputeRepository;
     private final ProjectRepository projectRepository;
     private final PaymentService paymentService;
+        private final PaymentRepository paymentRepository;
     private final AnalyticsService analyticsService;
 
     private static final List<DisputeStatus> OPEN_STATES =
@@ -75,6 +79,10 @@ public class DisputeServiceImpl implements DisputeService {
                 .build();
 
         Dispute saved = disputeRepository.save(dispute);
+
+                // Project phải phản ánh trạng thái đang tranh chấp (BR-25)
+        project.setStatus(ProjectStatus.DISPUTED);
+        projectRepository.save(project);
         analyticsService.recordEvent(AnalyticsEventType.DISPUTE_CREATED, currentUser.getId(),
                 currentUser.getRole().name(), "DISPUTE", String.valueOf(saved.getId()));
         return toResponse(saved);
@@ -149,6 +157,13 @@ public class DisputeServiceImpl implements DisputeService {
                 && request.getRefundAmount().compareTo(java.math.BigDecimal.ZERO) > 0) {
             if (request.getPaymentId() == null) {
                 throw new BadRequestException("Cần truyền paymentId khi có refundAmount");
+            }
+
+                        // Payment phải thuộc đúng Project đang tranh chấp (BR-26)
+            Payment payment = paymentRepository.findById(request.getPaymentId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Payment không tìm thấy"));
+            if (!payment.getProject().getId().equals(dispute.getProject().getId())) {
+                throw new BusinessException("Payment không thuộc Project đang tranh chấp");
             }
             paymentService.refund(
                     request.getPaymentId(),
