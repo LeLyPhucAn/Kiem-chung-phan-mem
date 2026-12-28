@@ -15,11 +15,11 @@ Thư mục này chứa bộ Postman Collection tổng hợp, Environment dùng c
 | Flow | Tệp chi tiết | Phạm vi Controllers | Số REST API | Trạng thái |
 | :-: | :--- | :--- | :-: | :--- |
 | **Flow 1** | `aitasker-flow1.postman_collection.json` | `Auth`, `RefreshToken`, `User`, `AdminTest` | 9 | Đã kiểm thử & đủ Example (17/17) |
-| **Flow 2** | `aitasker-flow2.postman_collection.json` | `Expert`, `Portfolio`, `ServicePackage`, `Review` | 12 | Đã kiểm thử, đủ 12 Test Script & Example *(Leader hoàn thiện bù cho Ring 1)* |
-| **Flow 3** | `Flow3_Job_Proposal_AI_Recommendation.postman_collection.json` | `Job`, `Proposal`, `AiAssistant`, `Recommendation` | 22 | Đã kiểm thử & đủ Example (22/22) |
-| **Flow 4** | `aitasker-flow4.postman_collection.json` | `Project`, `Milestone`, `Delivery`, `FileStorage` | 18 | Đã kiểm thử & đủ Example (18/18) |
-| **Flow 5** | `aitasker-flow5.postman_collection.json` | `Payment`, `Withdrawal`, `AdminPayment`, `Dispute`, `AdminDispute` | 18 | Đã kiểm thử, đủ 18 Test Script & 18 Example *(ghi nhận Bug P0 `deposit 500` trên `main`)* |
-| **Flow 6** | `aitasker-flow6.postman_collection.json` | `Admin` (15), `Message` (1), `Notification` (2), `Email` (1) | 19 | Đã kiểm thử, đủ 43 Test Script & 43 Example |
+| **Flow 2** | `aitasker-flow2.postman_collection.json` | `Expert`, `Portfolio`, `ServicePackage`, `Review` | 12 | Đã kiểm thử, đủ 12 `pm.test` & Example (xác nhận local 12/12 PASS ở Sprint 2) |
+| **Flow 3** | `aitasker-flow3.postman_collection.json` | `Job`, `Proposal`, `AiAssistant`, `Recommendation` | 22 | Đã kiểm thử, đủ 22 `pm.test` & Example (22/22) |
+| **Flow 4** | `aitasker-flow4.postman_collection.json` | `Project`, `Milestone`, `Delivery`, `FileStorage` | 18 | Đã kiểm thử, đủ 18 `pm.test` & Example (18/18) |
+| **Flow 5** | `aitasker-flow5.postman_collection.json` | `Payment`, `Withdrawal`, `AdminPayment`, `Dispute`, `AdminDispute` | 18 | Đã kiểm thử, đủ 18 `pm.test` & 18 Example *(ghi nhận Bug `KI-01` `deposit 500` trên `main`)* |
+| **Flow 6** | `aitasker-flow6.postman_collection.json` | `Admin` (15), `Message` (1), `Notification` (2), `Email` (1) | 19 | Đã kiểm thử, đủ 19 `pm.test` & 19 Example (đồng bộ theo `AITasker-Local`) |
 
 ## 3. Hướng dẫn chạy nhanh
 

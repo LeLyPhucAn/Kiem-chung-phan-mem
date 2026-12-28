@@ -18,7 +18,7 @@ Tài liệu hướng dẫn cơ bản để các thành viên clone dự án, kh�
 ```powershell
 git clone https://github.com/LeLyPhucAn/Kiem-chung-phan-mem.git
 cd Kiem-chung-phan-mem
-git checkout ring-1-setup-srs-postman
+git checkout main
 ```
 
 ---

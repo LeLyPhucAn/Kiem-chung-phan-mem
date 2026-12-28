@@ -2,9 +2,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [ main, ring-2-static-testing ]
+    branches: [ main, 'sprint-*' ]
   push:
-    branches: [ main, ring-2-static-testing ]
+    branches: [ main, 'sprint-*' ]
 
 jobs:
   backend:
