@@ -19,6 +19,7 @@ public class ProposalResponseDTO {
     private Long expertId;
     private String expertName;
     private BigDecimal bidAmount;
+    private Integer duration;
     private String coverLetter;
     private ProposalStatus status;
     private LocalDateTime submittedAt;
