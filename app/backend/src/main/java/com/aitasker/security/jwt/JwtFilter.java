@@ -18,14 +18,7 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-/**
- * Lọc và xác thực JWT cho mỗi request.
- *
- * LƯU Ý BẢO MẬT: KHÔNG log token, header Authorization, hay bất kỳ dữ liệu
- * nhạy cảm nào ra console/log — kể cả ở mức DEBUG. Log token = log chìa khóa
- * đăng nhập của user, chỉ cần ai đó đọc được log là chiếm được phiên đăng nhập.
- * Chỉ log các thông tin không nhạy cảm (URI, username, kết quả valid/invalid).
- */
+// Loc va xac thuc JWT cho moi request; khong ghi log token nhay cam
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -37,6 +30,7 @@ public class JwtFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
     private final ObjectProvider<UserDetailsService> userDetailsServiceProvider;
 
+    // Tach Bearer token tu header, xac thuc va nap user vao SecurityContext
     @Override
     protected void doFilterInternal(
             @NonNull HttpServletRequest request,
@@ -98,8 +92,7 @@ public class JwtFilter extends OncePerRequestFilter {
             }
 
         } catch (JwtException | IllegalArgumentException ex) {
-            // Không log ex với đầy đủ stacktrace ra stdout (tránh in lại token trong message
-            // của một số exception). Log message ngắn gọn ở mức WARN là đủ để điều tra.
+            // Chi log message ngan, khong in stacktrace de tranh lo token
             log.warn("JWT processing failed for {}: {}", request.getRequestURI(), ex.getMessage());
             SecurityContextHolder.clearContext();
         }

@@ -1,19 +1,7 @@
 #!/usr/bin/env node
-/**
- * Chạy collection Flow 6 bằng Newman với backend ĐANG CHẠY, rồi ghi response THẬT vào mục
- * "Example" của 19 API (folder 01…09). Các example lỗi (403/404/422…) được giữ nguyên.
- *
- * Cách hoạt động: script dựng một reverse-proxy cục bộ đứng giữa Newman và backend để ghi lại
- * mọi request/response, sau đó ghép đúng request chính của từng item (bỏ qua các request
- * `pm.sendRequest` dùng để verify) theo thứ tự chạy.
- *
- * Cách dùng (từ thư mục testing/postman):
- *   node scripts/capture-examples.mjs aitasker-flow6.postman_collection.json aitasker-flow6.postman_environment.json
- *   node scripts/capture-examples.mjs <collection> <environment> [file-ra]    # mặc định ghi đè <collection>
- *
- * Backend mặc định lấy từ biến baseUrl trong file environment; đổi bằng: TARGET=http://localhost:9090
- * Yêu cầu: Node >= 18; lần đầu cần mạng để `npx` tải newman (hoặc đã `npm i -g newman`).
- */
+// Chay collection qua Newman qua reverse-proxy local de ghi response vao muc Example.
+// Dung: node scripts/capture-examples.mjs <collection.json> <environment.json> [file-ra]
+// Doi backend bang bien TARGET (mac dinh lay baseUrl trong environment).
 import { readFileSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
 import { spawn } from 'node:child_process';
@@ -29,7 +17,7 @@ const environment = JSON.parse(readFileSync(envPath, 'utf8'));
 const envBase = (environment.values.find((v) => v.key === 'baseUrl') || {}).value;
 const target = new URL(process.env.TARGET || envBase || 'http://localhost:8080');
 
-// ───────────── 1. Reverse-proxy ghi lại traffic ─────────────
+// 1. Dung reverse-proxy ghi lai traffic giua Newman va backend
 const captured = []; // { method, path, code, status, headers, body }
 const canon = (k) => k.replace(/(^|-)([a-z])/g, (_, a, b) => a + b.toUpperCase());
 
@@ -38,7 +26,7 @@ const proxy = http.createServer((req, res) => {
   req.on('data', (c) => chunks.push(c));
   req.on('end', () => {
     const headers = { ...req.headers, host: target.host };
-    delete headers['accept-encoding']; // nhận body dạng thường để dễ ghi
+    delete headers['accept-encoding']; // bo nen de doc body dang text
     const up = http.request(
       { hostname: target.hostname, port: target.port || 80, path: req.url, method: req.method, headers },
       (upRes) => {
@@ -73,7 +61,7 @@ await new Promise((r) => proxy.listen(0, '127.0.0.1', r));
 const proxyUrl = `http://127.0.0.1:${proxy.address().port}`;
 console.log(`Proxy ${proxyUrl}  →  ${target.origin}`);
 
-// ───────────── 2. Chạy Newman qua proxy ─────────────
+// 2. Chay Newman qua proxy
 const extra = (process.env.NEWMAN_ARGS || '').split(' ').filter(Boolean);
 const code = await new Promise((resolve) => {
   const p = spawn('npx', ['--yes', 'newman', 'run', colPath, '-e', envPath, '--env-var', `baseUrl=${proxyUrl}`, ...extra], {
@@ -88,7 +76,7 @@ if (code === -1 || captured.length === 0) {
   process.exit(1);
 }
 
-// ───────────── 3. Ghép request chính của từng item (theo thứ tự chạy) ─────────────
+// 3. Ghep request chinh cua tung item theo thu tu chay
 const pathRegex = (url) => new RegExp('^/' + (url.path || []).map((s) => s.replace(/\{\{[^}]+\}\}/g, '[^/]+')).join('/') + '$');
 const prettify = (t) => { try { return JSON.stringify(JSON.parse(t), null, 2); } catch { return t; } };
 const MOCK_TAG = 'mẫu suy từ source code';
@@ -99,7 +87,7 @@ const missing = [];
 for (const folder of collection.item) {
   const isCore = /^0[1-9] /.test(folder.name);
   for (const it of folder.item) {
-    // Mọi item (kể cả Setup/Negative) đều phải đẩy con trỏ để khớp đúng thứ tự chạy.
+    // Day con tro cho moi item (gom Setup/Negative) de khop thu tu chay
     const re = pathRegex(it.request.url);
     let idx = -1;
     for (let i = cursor; i < captured.length; i += 1) {

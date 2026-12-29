@@ -37,13 +37,13 @@ public class SecurityConfig {
     @Value("${app.cors.allowed-origins:http://localhost:3000,http://localhost:5173}")
     private java.util.List<String> allowedOrigins;
 
-    // Phuc An: thêm Bean PasswordEncoder.
-    // Mục đích: Cung cấp công cụ cho AuthServiceImpl mã hóa mật khẩu người dùng lúc Register.
+    // Ma hoa mat khau bang BCrypt khi dang ky va kiem tra dang nhap
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+    // Cau hinh CORS cho cac origin frontend duoc phep goi API
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
@@ -62,6 +62,7 @@ public class SecurityConfig {
         return source;
     }
 
+    // Khai bao chuoi filter bao mat, stateless session va phan quyen route
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http

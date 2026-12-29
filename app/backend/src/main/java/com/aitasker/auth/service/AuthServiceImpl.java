@@ -48,6 +48,7 @@ public class AuthServiceImpl implements AuthService {
 
 
 
+    // Dang ky tai khoan CLIENT hoac EXPERT va tao ho so Expert neu can
     @Override
     public AuthResponse register(RegisterRequest request) {
         if (userRepository.existsByEmail(request.getEmail())) {
@@ -66,11 +67,7 @@ public class AuthServiceImpl implements AuthService {
             throw new IllegalArgumentException("Role không hợp lệ. Phải là CLIENT hoặc EXPERT");
         }
 
-        // Trước đây Role.valueOf(...) cho qua cả "ADMIN" vì Role enum có
-        // giá trị đó -> bất kỳ ai cũng tự đăng ký được tài khoản ADMIN qua
-        // API public. Chặn tường minh: API đăng ký công khai chỉ tạo được
-        // CLIENT hoặc EXPERT. Tài khoản ADMIN phải được tạo bằng cách khác
-        // (seed dữ liệu, migration, hoặc một API admin-only riêng).
+        // Chi cho phep tu dang ky CLIENT hoac EXPERT, chan tu tao ADMIN
         if (requestedRole != Role.CLIENT && requestedRole != Role.EXPERT) {
             throw new IllegalArgumentException("Role không hợp lệ. Phải là CLIENT hoặc EXPERT");
         }
@@ -94,6 +91,7 @@ public class AuthServiceImpl implements AuthService {
                 .build();
     }
 
+    // Xac thuc dang nhap, kiem tra brute-force va cap access/refresh token
     @Override
     public AuthResponse login(LoginRequest request) {
         ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
@@ -109,7 +107,7 @@ public class AuthServiceImpl implements AuthService {
             }
         }
 
-        // 1. Kiểm tra khóa đăng nhập do brute force
+        // Kiem tra khoa dang nhap do sai mat khau nhieu lan
         if (loginAttemptService.isBlocked(request.getEmail())) {
             throw new IllegalArgumentException("Tài khoản này đang bị khóa tạm thời do đăng nhập sai nhiều lần. Vui lòng quay lại sau 15 phút!");
         }
@@ -138,14 +136,14 @@ public class AuthServiceImpl implements AuthService {
             throw new ForbiddenException("Tai khoan cua ban dang bi khoa hoac cam hoat dong!");
         }
 
-        // Đăng nhập thành công -> Reset đếm lỗi
+        // Xoa bo dem dang nhap sai sau khi xac thuc hop le
         loginAttemptService.loginSucceeded(request.getEmail());
         loginAttemptService.loginSucceeded(ipAddress);
 
         com.aitasker.security.userdetails.CustomUserDetails userDetails = new com.aitasker.security.userdetails.CustomUserDetails(user);
         String jwtToken = jwtService.generateToken(userDetails);
 
-        // Tạo & Lưu Refresh Token
+        // Tao va luu refresh token theo tuy chon rememberMe
         boolean rememberMe = request.getRememberMe() != null && request.getRememberMe();
         String refreshToken = createAndSaveRefreshToken(user, rememberMe);
 
@@ -159,6 +157,7 @@ public class AuthServiceImpl implements AuthService {
                 .build();
     }
 
+    // Cap access token moi tu refresh token con han va chua bi thu hoi
     @Override
     public AuthResponse refresh(String refreshTokenStr) {
         RefreshToken refreshToken = refreshTokenRepository.findByToken(refreshTokenStr)
@@ -189,27 +188,30 @@ public class AuthServiceImpl implements AuthService {
                 .build();
     }
 
+    // Dang xuat va xoa refresh token trong database
     @Override
     @org.springframework.transaction.annotation.Transactional
     public void logout(String refreshTokenStr) {
         refreshTokenRepository.deleteByToken(refreshTokenStr);
     }
 
+    // Gui yeu cau dat lai mat khau qua email
     @Override
     public void forgotPassword(com.aitasker.auth.dto.ForgotPasswordRequest request) {
         passwordResetService.forgotPassword(request.getEmail());
     }
 
+    // Cap nhat mat khau moi bang reset token
     @Override
     public void resetPassword(com.aitasker.auth.dto.ResetPasswordRequest request) {
         passwordResetService.resetPassword(request.getToken(), request.getNewPassword());
     }
 
+    // Tao refresh token moi va xoa token cu cua cung tai khoan
     private String createAndSaveRefreshToken(com.aitasker.user.entity.User user, boolean rememberMe) {
-        // Thu hồi token cũ nếu có
         refreshTokenRepository.findByUser(user).ifPresent(refreshTokenRepository::delete);
 
-        // rememberMe = 30 ngày, ngược lại = 24 giờ
+        // rememberMe = 30 ngay, mac dinh = 24 gio
         long expirationMs = rememberMe ? 2592000000L : 86400000L;
         RefreshToken refreshToken = RefreshToken.builder()
                 .user(user)

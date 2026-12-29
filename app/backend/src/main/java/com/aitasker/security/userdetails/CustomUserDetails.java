@@ -10,22 +10,21 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.List;
 
-// Phuc An bổ sung logic Wrapper: Bọc Entity User thành UserDetails cho Spring Security
+// Boc entity User thanh UserDetails cho Spring Security
 public class CustomUserDetails implements UserDetails {
 
     private final User user;
 
-    // Hàm khởi tạo nhận vào User từ Database
     public CustomUserDetails(User user) {
         this.user = user;
     }
 
-    // Hàm để lấy lại thông tin User gốc khi cần
+    // Lay lai entity User goc tu security context
     public User getUser() {
         return user;
     }
 
-
+    // Map vai tro thanh quyen ROLE_CLIENT/EXPERT/ADMIN
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()));
@@ -38,7 +37,7 @@ public class CustomUserDetails implements UserDetails {
 
     @Override
     public String getUsername() {
-        return user.getEmail(); // Hệ thống dùng Email để đăng nhập
+        return user.getEmail(); // Dung email lam username dang nhap
     }
 
     @Override

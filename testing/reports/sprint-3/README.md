@@ -23,7 +23,7 @@ Tài liệu 1 trang giúp 6 thành viên bắt tay làm ngay **Sprint 3** đúng
 
 ---
 
-## 2. Lệnh Git Dùng Xuyên Suốt Tuần
+## 2. Lệnh Git Dùng Trong Tuần
 
 **Bước 1 — Tách 01 nhánh cá nhân từ nhánh tuần (chỉ làm 1 lần đầu tuần):**
 ```powershell

@@ -23,11 +23,11 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private static final long WINDOW_MILLIS = 60_000;
     private final ConcurrentHashMap<String, RequestCounter> limitCache = new ConcurrentHashMap<>();
 
-    // Chỉ tin header X-Forwarded-For khi ứng dụng thực sự chạy sau reverse proxy đáng tin cậy
-    // (Nginx/Load Balancer); nếu không, client có thể tự set header này để giả IP và né rate limit.
+    // Chi doc X-Forwarded-For khi bat cau hinh tin cay proxy
     @Value("${app.security.trust-forwarded-header:false}")
     private boolean trustForwardedHeader;
 
+    // Dem request theo IP trong cua so 1 phut va tra 429 neu vuot nguong
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
@@ -55,6 +55,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 
+    // Lay IP client theo cau hinh proxy
     private String getClientIp(HttpServletRequest request) {
         if (trustForwardedHeader) {
             String xff = request.getHeader("X-Forwarded-For");
@@ -65,7 +66,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
         return request.getRemoteAddr();
     }
 
-    // Dọn các entry đã hết hạn window để tránh limitCache phình to vô hạn khi server chạy lâu dài
+    // Xoa cac entry het han trong limitCache dinh ky
     @Scheduled(fixedRate = 5 * WINDOW_MILLIS)
     void cleanupExpiredEntries() {
         long now = System.currentTimeMillis();

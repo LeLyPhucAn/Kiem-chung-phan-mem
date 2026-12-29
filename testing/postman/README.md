@@ -2,7 +2,7 @@
 
 Thư mục này chứa bộ Postman Collection tổng hợp, Environment dùng chung và các tệp Flow chi tiết của dự án **AITasker**.
 
-## 1. Tệp chuẩn dùng chung (Import 2 tệp này vào Postman)
+## 1. Tệp dùng chung (Import 2 tệp này vào Postman)
 
 | Tệp | Vai trò | Quy mô |
 | :--- | :--- | :--- |

@@ -32,6 +32,7 @@ public class RefreshTokenController {
     private final UserRepository userRepository;
     private final JwtService jwtService;
 
+    // Cap access token moi tu refresh token hop le
     @PostMapping("/refresh")
     @Operation(summary = "Refresh access token", description = "Generate a new access token using a valid refresh token")
     public ResponseEntity<ApiResponse> refreshToken(@RequestBody Map<String, String> request) {
@@ -67,6 +68,7 @@ public class RefreshTokenController {
         return ResponseEntity.ok(ApiResponse.success(response));
     }
 
+    // Thu hoi refresh token (chi chu so huu hoac ADMIN)
     @PostMapping("/revoke")
     @PreAuthorize("isAuthenticated()")
     @Operation(summary = "Revoke refresh token")
@@ -100,6 +102,7 @@ public class RefreshTokenController {
         return ResponseEntity.ok(ApiResponse.fail("Token not found"));
     }
 
+    // Kiem tra trang thai hop le va han dung cua refresh token
     @PostMapping("/verify")
     @Operation(summary = "Verify refresh token validity")
     public ResponseEntity<ApiResponse> verifyToken(@RequestBody Map<String, String> request) {
