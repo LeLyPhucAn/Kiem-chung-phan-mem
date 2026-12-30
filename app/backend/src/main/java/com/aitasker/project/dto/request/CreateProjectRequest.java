@@ -30,5 +30,6 @@ public class CreateProjectRequest {
     /**
      * Ngày kết thúc dự kiến.
      */
+    @NotNull(message = "Ngày kết thúc không được để trống.")
     private LocalDate endDate;
 }

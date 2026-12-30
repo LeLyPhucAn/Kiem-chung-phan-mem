@@ -35,7 +35,7 @@ public class RecommendationController {
     @GetMapping("/recommendations/history/{jobId}")
     public ApiResponse<List<RecommendationResponseDTO>> getFeedbackHistoryByJob(@PathVariable Long jobId) {
         List<RecommendationResponseDTO> history = recommendationService.getRecommendationHistory(jobId);
-        return ApiResponse.success("Lấy lịch sử feedback của công việc thành công", history);
+        return ApiResponse.success("Lấy lịch sử đề xuất chuyên gia của công việc thành công", history);
     }
 
     @Operation(summary = "Lấy danh sách toàn bộ lịch sử đề xuất (Phân trang)", description = "Quyền truy cập: ADMIN")
