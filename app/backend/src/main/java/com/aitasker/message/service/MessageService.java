@@ -11,7 +11,9 @@ import com.aitasker.security.ProjectSecurityService;
 import com.aitasker.user.entity.User;
 import com.aitasker.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -34,6 +36,7 @@ public class MessageService {
                 .toList();
     }
 
+    @Transactional
     public MessageResponse saveMessage(ChatMessageRequest request, User sender) {
         projectSecurityService.checkCanAccessProject(request.getProjectId(), sender);
 
@@ -42,6 +45,11 @@ public class MessageService {
 
         User receiver = userRepository.findById(request.getReceiverId())
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy người nhận"));
+
+        if (!receiver.getId().equals(project.getClient().getId())
+                && !receiver.getId().equals(project.getExpert().getId())) {
+            throw new AccessDeniedException("Người nhận không thuộc Project này");
+        }
 
         Message message = Message.builder()
                 .project(project)

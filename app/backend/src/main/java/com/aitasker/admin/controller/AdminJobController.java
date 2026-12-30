@@ -1,11 +1,14 @@
 package com.aitasker.admin.controller;
 
 import com.aitasker.admin.service.AdminJobService;
+import com.aitasker.audit.service.AuditLogService;
 import com.aitasker.common.response.ApiResponse;
 import com.aitasker.common.response.PageResponse;
 import com.aitasker.job.dto.JobPostResponse;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -14,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 public class AdminJobController {
 
     private final AdminJobService adminJobService;
+    private final AuditLogService auditLogService;
 
     @GetMapping
     @PreAuthorize("hasRole('ADMIN')")
@@ -25,8 +29,12 @@ public class AdminJobController {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    public ApiResponse<String> deleteJob(@PathVariable Long id){
+    public ApiResponse<String> deleteJob(@PathVariable Long id,
+            Authentication authentication,
+            HttpServletRequest httpRequest){
         adminJobService.deleteJob(id);
+        auditLogService.logAdminAction("DELETE_JOB", "Xóa công việc jobId=" + id,
+                authentication, httpRequest);
 
         return ApiResponse.success("Delete job successfully");
     }

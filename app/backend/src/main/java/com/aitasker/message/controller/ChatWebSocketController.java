@@ -6,11 +6,14 @@ import com.aitasker.message.service.MessageService;
 import com.aitasker.security.userdetails.CustomUserDetails;
 import com.aitasker.user.entity.User;
 import com.aitasker.user.repository.UserRepository;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.messaging.handler.annotation.MessageMapping;
+import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
-import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 
 import java.security.Principal;
@@ -25,7 +28,7 @@ public class ChatWebSocketController {
     private final UserRepository userRepository;
 
     @MessageMapping("/chat.send")
-    public void sendMessage(ChatMessageRequest request, Principal principal) {
+    public void sendMessage(@Payload @Valid ChatMessageRequest request, Principal principal) {
         User sender = getCurrentUser(principal);
 
         MessageResponse savedMessage = messageService.saveMessage(request, sender);
@@ -48,14 +51,11 @@ public class ChatWebSocketController {
     }
 
     private User getCurrentUser(Principal principal) {
-        Object authPrincipal = SecurityContextHolder.getContext()
-                .getAuthentication()
-                .getPrincipal();
-
-        if (authPrincipal instanceof CustomUserDetails customUserDetails) {
+        if (principal instanceof Authentication authentication
+                && authentication.getPrincipal() instanceof CustomUserDetails customUserDetails) {
             return customUserDetails.getUser();
         }
 
-        return (User) authPrincipal;
+        throw new AccessDeniedException("Unauthenticated WebSocket session");
     }
 }
