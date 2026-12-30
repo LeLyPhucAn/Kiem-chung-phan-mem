@@ -7,18 +7,25 @@ import com.aitasker.expert.entity.ExpertProfile;
 import com.aitasker.expert.mapper.ExpertMapper;
 import com.aitasker.expert.repository.ExpertProfileRepository;
 import com.aitasker.expert.service.ExpertService;
+import com.aitasker.review.repository.ReviewRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @Service
 public class ExpertServiceImpl implements ExpertService {
 
     private final ExpertProfileRepository expertRepository;
     private final ExpertMapper expertMapper;
+    private final ReviewRepository reviewRepository;
 
     // Dependency Injection qua Constructor chuẩn dự án
-    public ExpertServiceImpl(ExpertProfileRepository expertRepository, ExpertMapper expertMapper) {
+    public ExpertServiceImpl(ExpertProfileRepository expertRepository, ExpertMapper expertMapper,
+                             ReviewRepository reviewRepository) {
         this.expertRepository = expertRepository;
         this.expertMapper = expertMapper;
+        this.reviewRepository = reviewRepository;
     }
 
     @Override
@@ -48,10 +55,19 @@ public class ExpertServiceImpl implements ExpertService {
     public java.util.List<ExpertProfileResponse> searchExpertsAdvanced(String skill, Double minRating, Integer minExperience) {
         java.util.List<com.aitasker.expert.entity.ExpertProfile> experts = expertRepository.findAll();
 
+        Map<Long, Double> ratingsByUserId = new HashMap<>();
+        if (minRating != null) {
+            for (Object[] row : reviewRepository.getAverageRatingsForExperts()) {
+                ratingsByUserId.put((Long) row[0], (Double) row[1]);
+            }
+        }
+
         return experts.stream()
                 .filter(expert -> skill == null || skill.isBlank() ||
                         (expert.getSkills() != null && expert.getSkills().toLowerCase().contains(skill.toLowerCase())))
                 .filter(expert -> minExperience == null || expert.getExperienceYears() >= minExperience)
+                .filter(expert -> minRating == null ||
+                        ratingsByUserId.getOrDefault(expert.getUser().getId(), 0.0) >= minRating)
                 .map(expertMapper::toDto)
                 .collect(java.util.stream.Collectors.toList());
     }

@@ -3,6 +3,8 @@ package com.aitasker.review.service;
 import com.aitasker.analytics.enums.AnalyticsEventType;
 import com.aitasker.analytics.service.AnalyticsService;
 import com.aitasker.common.enums.ProjectStatus;
+import com.aitasker.common.enums.ReviewType;
+import com.aitasker.exception.BadRequestException;
 import com.aitasker.exception.ResourceNotFoundException;
 import com.aitasker.project.entity.Project;
 import com.aitasker.project.repository.ProjectRepository;
@@ -117,6 +119,13 @@ public class ReviewService {
             throw new com.aitasker.exception.ForbiddenException(
                     "Reviewee không phải thành viên của Project này"
             );
+        }
+
+        ReviewType expectedType = project.getClient().getId().equals(reviewer.getId())
+                ? ReviewType.CLIENT_TO_EXPERT
+                : ReviewType.EXPERT_TO_CLIENT;
+        if (request.getType() != expectedType) {
+            throw new BadRequestException("Chiều đánh giá không khớp với vai trò trong Project");
         }
 
         Review review = new Review();
