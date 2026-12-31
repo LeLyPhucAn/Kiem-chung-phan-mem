@@ -66,7 +66,7 @@
 - **Vấn đề chưa xử lý được / đề xuất chuyển Sprint 4:**
   - Không có (`POST /api/projects` trả `422 "Project already exists."` sau khi `PUT /api/proposals/{id}/accept` là hành vi thiết kế vì `accept` tự động tạo `Project`).
 - **Ghi chú review chéo (sáng Thứ 6):**
-  - Đã review PR `#[chờ cập nhật sáng T6]` của **Cảnh Hậu**: `[Chờ review chéo sáng 01/01]`
+  - Đã review PR `#25` của **Cảnh Hậu**: `OK` — đã kiểm tra các file sửa `KI-01, KI-19, KI-20, KI-21` (`PaymentServiceImpl.java`, `Payment.java`, `DisputeServiceImpl.java`), `aitasker-flow5.postman_collection.json`, `flow5-data.json`, `flow5-retest-report.md` và 3 ảnh minh chứng; không xung đột file.
 
 ---
 
