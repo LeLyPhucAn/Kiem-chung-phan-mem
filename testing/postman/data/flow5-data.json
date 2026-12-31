@@ -5,8 +5,9 @@
     "type": "positive",
     "method": "POST",
     "endpoint": "/api/payments/deposit",
+    "tokenVar": "clientToken",
     "input": {
-      "projectId": "REPLACE_WITH_PROJECT_ID",
+      "projectId": 1,
       "amount": 500000
     },
     "expectedStatus": 200,
@@ -18,8 +19,9 @@
     "type": "negative",
     "method": "POST",
     "endpoint": "/api/payments/deposit",
+    "tokenVar": "clientToken",
     "input": {
-      "projectId": "REPLACE_WITH_OTHER_PROJECT_ID",
+      "projectId": 2,
       "amount": 500000
     },
     "expectedStatus": 403,
@@ -31,9 +33,14 @@
     "type": "negative",
     "method": "PUT",
     "endpoint": "/api/disputes/{id}/resolve",
+    "tokenVar": "adminToken",
     "input": {
-      "disputeId": "REPLACE_WITH_DISPUTE_ID",
-      "paymentId": "REPLACE_WITH_OTHER_PROJECT_PAYMENT_ID"
+      "disputeId": "AUTO",
+      "projectId": 1,
+      "paymentId": 26,
+      "refundAmount": 1000,
+      "status": "RESOLVED",
+      "resolution": "Thử hoàn nhầm tiền của Project khác"
     },
     "expectedStatus": 422,
     "expectedField": ""

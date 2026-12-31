@@ -111,7 +111,7 @@
                 }
               },
               "status": "",
-              "code": 500,
+              "code": 200,
               "_postman_previewlanguage": "json",
               "header": [
                 {
@@ -160,15 +160,19 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:48:51 GMT"
+                  "value": "Thu, 31 Dec 2026 06:25:21 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
                 },
                 {
                   "key": "Connection",
-                  "value": "close"
+                  "value": "keep-alive"
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": false,\n  \"message\": \"Internal Server Error\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {\n    \"id\": 24,\n    \"createdAt\": \"2026-12-31T13:25:21.039052\",\n    \"updatedAt\": \"2026-12-31T13:25:21.039052\",\n    \"project\": {\n      \"id\": 1,\n      \"createdAt\": \"2026-12-17T17:04:42.876872\",\n      \"updatedAt\": \"2026-12-17T17:04:42.876872\",\n      \"client\": {\n        \"id\": 2,\n        \"createdAt\": \"2026-12-17T17:04:41.263578\",\n        \"updatedAt\": \"2026-12-17T17:04:41.263578\",\n        \"name\": \"Client Hau Test\",\n        \"email\": \"client.hau@test.com\",\n        \"role\": \"CLIENT\",\n        \"status\": \"ACTIVE\",\n        \"failedLoginAttempts\": 0,\n        \"accountLocked\": false,\n        \"lockedUntil\": null,\n        \"rememberMeToken\": null,\n        \"rememberMeExpires\": null,\n        \"lastLogin\": null\n      },\n      \"expert\": {\n        \"id\": 4,\n        \"createdAt\": \"2026-12-17T17:04:41.674681\",\n        \"updatedAt\": \"2026-12-17T17:04:41.674681\",\n        \"name\": \"Expert Hau Test\",\n        \"email\": \"expert.hau@test.com\",\n        \"role\": \"EXPERT\",\n        \"status\": \"ACTIVE\",\n        \"failedLoginAttempts\": 0,\n        \"accountLocked\": false,\n        \"lockedUntil\": null,\n        \"rememberMeToken\": null,\n        \"rememberMeExpires\": null,\n        \"lastLogin\": null\n      },\n      \"job\": {\n        \"id\": 1,\n        \"createdAt\": \"2026-12-17T17:04:42.536344\",\n        \"updatedAt\": \"2026-12-17T17:04:42.862888\",\n        \"title\": \"Job test Flow 5\",\n        \"description\": \"Job ph?c v? test thanh toán Escrow và Dispute\",\n        \"budget\": 5000,\n        \"deadline\": \"2027-03-31\",\n        \"requiredSkills\": \"Python, NLP\",\n        \"status\": \"IN_PROGRESS\"\n      },\n      \"startDate\": \"2026-12-17\",\n      \"endDate\": \"2027-03-31\",\n      \"status\": \"ACTIVE\"\n    },\n    \"milestone\": null,\n    \"amount\": 1000,\n    \"remainingAmount\": 1000,\n    \"status\": \"HELD\",\n    \"transactionRef\": \"TXN-1798698321036\",\n    \"version\": 0\n  },\n  \"timestamp\": \"2026-12-31T13:25:21.0682461\"\n}"
             }
           ]
         },
@@ -259,9 +263,9 @@
                   ]
                 }
               },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": null,
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
                   "key": "Vary",
@@ -309,15 +313,19 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:57:33 GMT"
+                  "value": "Thu, 31 Dec 2026 06:26:23 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
                 },
                 {
                   "key": "Connection",
-                  "value": "close"
+                  "value": "keep-alive"
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"paymentId\": \"paymentId không được để trống\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {\n    \"id\": 24,\n    \"createdAt\": \"2026-12-31T13:25:21.039052\",\n    \"updatedAt\": \"2026-12-31T13:26:23.4035058\",\n    \"project\": {\n      \"id\": 1,\n      \"createdAt\": \"2026-12-17T17:04:42.876872\",\n      \"updatedAt\": \"2026-12-17T17:04:42.876872\",\n      \"client\": {\n        \"id\": 2,\n        \"createdAt\": \"2026-12-17T17:04:41.263578\",\n        \"updatedAt\": \"2026-12-17T17:04:41.263578\",\n        \"name\": \"Client Hau Test\",\n        \"email\": \"client.hau@test.com\",\n        \"role\": \"CLIENT\",\n        \"status\": \"ACTIVE\",\n        \"failedLoginAttempts\": 0,\n        \"accountLocked\": false,\n        \"lockedUntil\": null,\n        \"rememberMeToken\": null,\n        \"rememberMeExpires\": null,\n        \"lastLogin\": null\n      },\n      \"expert\": {\n        \"id\": 4,\n        \"createdAt\": \"2026-12-17T17:04:41.674681\",\n        \"updatedAt\": \"2026-12-17T17:04:41.674681\",\n        \"name\": \"Expert Hau Test\",\n        \"email\": \"expert.hau@test.com\",\n        \"role\": \"EXPERT\",\n        \"status\": \"ACTIVE\",\n        \"failedLoginAttempts\": 0,\n        \"accountLocked\": false,\n        \"lockedUntil\": null,\n        \"rememberMeToken\": null,\n        \"rememberMeExpires\": null,\n        \"lastLogin\": null\n      },\n      \"job\": {\n        \"id\": 1,\n        \"createdAt\": \"2026-12-17T17:04:42.536344\",\n        \"updatedAt\": \"2026-12-17T17:04:42.862888\",\n        \"title\": \"Job test Flow 5\",\n        \"description\": \"Job ph?c v? test thanh toán Escrow và Dispute\",\n        \"budget\": 5000,\n        \"deadline\": \"2027-03-31\",\n        \"requiredSkills\": \"Python, NLP\",\n        \"status\": \"IN_PROGRESS\"\n      },\n      \"startDate\": \"2026-12-17\",\n      \"endDate\": \"2027-03-31\",\n      \"status\": \"ACTIVE\"\n    },\n    \"milestone\": null,\n    \"amount\": 1000,\n    \"remainingAmount\": 1000,\n    \"status\": \"RELEASED\",\n    \"transactionRef\": \"TXN-1798698321036\",\n    \"version\": 1\n  },\n  \"timestamp\": \"2026-12-31T13:26:23.4151112\"\n}"
             }
           ]
         },
@@ -419,17 +427,57 @@
                   ]
                 }
               },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": null,
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
-                  "key": "Content-Length",
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "X-XSS-Protection",
                   "value": "0"
                 },
                 {
+                  "key": "Cache-Control",
+                  "value": "no-cache, no-store, max-age=0, must-revalidate"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Expires",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "DENY"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:58:19 GMT"
+                  "value": "Thu, 31 Dec 2026 06:31:03 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -441,7 +489,7 @@
                 }
               ],
               "cookie": [],
-              "body": null
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {\n    \"id\": 25,\n    \"createdAt\": \"2026-12-31T13:31:03.033867\",\n    \"updatedAt\": \"2026-12-31T13:31:03.7179969\",\n    \"project\": {\n      \"id\": 1,\n      \"createdAt\": \"2026-12-17T17:04:42.876872\",\n      \"updatedAt\": \"2026-12-17T17:04:42.876872\",\n      \"client\": {\n        \"id\": 2,\n        \"createdAt\": \"2026-12-17T17:04:41.263578\",\n        \"updatedAt\": \"2026-12-17T17:04:41.263578\",\n        \"name\": \"Client Hau Test\",\n        \"email\": \"client.hau@test.com\",\n        \"role\": \"CLIENT\",\n        \"status\": \"ACTIVE\",\n        \"failedLoginAttempts\": 0,\n        \"accountLocked\": false,\n        \"lockedUntil\": null,\n        \"rememberMeToken\": null,\n        \"rememberMeExpires\": null,\n        \"lastLogin\": null\n      },\n      \"expert\": {\n        \"id\": 4,\n        \"createdAt\": \"2026-12-17T17:04:41.674681\",\n        \"updatedAt\": \"2026-12-17T17:04:41.674681\",\n        \"name\": \"Expert Hau Test\",\n        \"email\": \"expert.hau@test.com\",\n        \"role\": \"EXPERT\",\n        \"status\": \"ACTIVE\",\n        \"failedLoginAttempts\": 0,\n        \"accountLocked\": false,\n        \"lockedUntil\": null,\n        \"rememberMeToken\": null,\n        \"rememberMeExpires\": null,\n        \"lastLogin\": null\n      },\n      \"job\": {\n        \"id\": 1,\n        \"createdAt\": \"2026-12-17T17:04:42.536344\",\n        \"updatedAt\": \"2026-12-17T17:04:42.862888\",\n        \"title\": \"Job test Flow 5\",\n        \"description\": \"Job ph?c v? test thanh toán Escrow và Dispute\",\n        \"budget\": 5000,\n        \"deadline\": \"2027-03-31\",\n        \"requiredSkills\": \"Python, NLP\",\n        \"status\": \"IN_PROGRESS\"\n      },\n      \"startDate\": \"2026-12-17\",\n      \"endDate\": \"2027-03-31\",\n      \"status\": \"ACTIVE\"\n    },\n    \"milestone\": null,\n    \"amount\": 1000,\n    \"remainingAmount\": 1000,\n    \"status\": \"REFUNDED\",\n    \"transactionRef\": \"TXN-1798698663033\",\n    \"version\": 1\n  },\n  \"timestamp\": \"2026-12-31T13:31:03.7282433\"\n}"
             }
           ]
         },
@@ -504,9 +552,9 @@
                   ]
                 }
               },
-              "status": "Internal Server Error",
-              "code": 500,
-              "_postman_previewlanguage": null,
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
                   "key": "Vary",
@@ -554,15 +602,19 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:58:28 GMT"
+                  "value": "Thu, 31 Dec 2026 06:29:56 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
                 },
                 {
                   "key": "Connection",
-                  "value": "close"
+                  "value": "keep-alive"
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": false,\n    \"message\": \"Internal Server Error\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": [\n    {\n      \"id\": 2,\n      \"createdAt\": \"2026-12-31T13:26:23.395573\",\n      \"updatedAt\": \"2026-12-31T13:26:23.395573\",\n      \"payment\": {\n        \"id\": 24,\n        \"createdAt\": \"2026-12-31T13:25:21.039052\",\n        \"updatedAt\": \"2026-12-31T13:26:23.403506\",\n        \"project\": {\n          \"id\": 1,\n          \"createdAt\": \"2026-12-17T17:04:42.876872\",\n          \"updatedAt\": \"2026-12-17T17:04:42.876872\",\n          \"client\": {\n            \"id\": 2,\n            \"createdAt\": \"2026-12-17T17:04:41.263578\",\n            \"updatedAt\": \"2026-12-17T17:04:41.263578\",\n            \"name\": \"Client Hau Test\",\n            \"email\": \"client.hau@test.com\",\n            \"role\": \"CLIENT\",\n            \"status\": \"ACTIVE\",\n            \"failedLoginAttempts\": 0,\n            \"accountLocked\": false,\n            \"lockedUntil\": null,\n            \"rememberMeToken\": null,\n            \"rememberMeExpires\": null,\n            \"lastLogin\": null\n          },\n          \"expert\": {\n            \"id\": 4,\n            \"createdAt\": \"2026-12-17T17:04:41.674681\",\n            \"updatedAt\": \"2026-12-17T17:04:41.674681\",\n            \"name\": \"Expert Hau Test\",\n            \"email\": \"expert.hau@test.com\",\n            \"role\": \"EXPERT\",\n            \"status\": \"ACTIVE\",\n            \"failedLoginAttempts\": 0,\n            \"accountLocked\": false,\n            \"lockedUntil\": null,\n            \"rememberMeToken\": null,\n            \"rememberMeExpires\": null,\n            \"lastLogin\": null\n          },\n          \"job\": {\n            \"id\": 1,\n            \"createdAt\": \"2026-12-17T17:04:42.536344\",\n            \"updatedAt\": \"2026-12-17T17:04:42.862888\",\n            \"title\": \"Job test Flow 5\",\n            \"description\": \"Job ph?c v? test thanh toán Escrow và Dispute\",\n            \"budget\": 5000,\n            \"deadline\": \"2027-03-31\",\n            \"requiredSkills\": \"Python, NLP\",\n            \"status\": \"IN_PROGRESS\"\n          },\n          \"startDate\": \"2026-12-17\",\n          \"endDate\": \"2027-03-31\",\n          \"status\": \"ACTIVE\"\n        },\n        \"milestone\": null,\n        \"amount\": 1000,\n        \"remainingAmount\": 1000,\n        \"status\": \"RELEASED\",\n        \"transactionRef\": \"TXN-1798698321036\",\n        \"version\": 1\n      },\n      \"type\": \"RELEASE\",\n      \"amount\": 1000,\n      \"description\": \"Release Escrow cho Expert — Payment #24\"\n    },\n    {\n      \"id\": 1,\n      \"createdAt\": \"2026-12-31T13:25:21.048158\",\n      \"updatedAt\": \"2026-12-31T13:25:21.048158\",\n      \"payment\": {\n        \"id\": 24,\n        \"createdAt\": \"2026-12-31T13:25:21.039052\",\n        \"updatedAt\": \"2026-12-31T13:26:23.403506\",\n        \"project\": {\n          \"id\": 1,\n          \"createdAt\": \"2026-12-17T17:04:42.876872\",\n          \"updatedAt\": \"2026-12-17T17:04:42.876872\",\n          \"client\": {\n            \"id\": 2,\n            \"createdAt\": \"2026-12-17T17:04:41.263578\",\n            \"updatedAt\": \"2026-12-17T17:04:41.263578\",\n            \"name\": \"Client Hau Test\",\n            \"email\": \"client.hau@test.com\",\n            \"role\": \"CLIENT\",\n            \"status\": \"ACTIVE\",\n            \"failedLoginAttempts\": 0,\n            \"accountLocked\": false,\n            \"lockedUntil\": null,\n            \"rememberMeToken\": null,\n            \"rememberMeExpires\": null,\n            \"lastLogin\": null\n          },\n          \"expert\": {\n            \"id\": 4,\n            \"createdAt\": \"2026-12-17T17:04:41.674681\",\n            \"updatedAt\": \"2026-12-17T17:04:41.674681\",\n            \"name\": \"Expert Hau Test\",\n            \"email\": \"expert.hau@test.com\",\n            \"role\": \"EXPERT\",\n            \"status\": \"ACTIVE\",\n            \"failedLoginAttempts\": 0,\n            \"accountLocked\": false,\n            \"lockedUntil\": null,\n            \"rememberMeToken\": null,\n            \"rememberMeExpires\": null,\n            \"lastLogin\": null\n          },\n          \"job\": {\n            \"id\": 1,\n            \"createdAt\": \"2026-12-17T17:04:42.536344\",\n            \"updatedAt\": \"2026-12-17T17:04:42.862888\",\n            \"title\": \"Job test Flow 5\",\n            \"description\": \"Job ph?c v? test thanh toán Escrow và Dispute\",\n            \"budget\": 5000,\n            \"deadline\": \"2027-03-31\",\n            \"requiredSkills\": \"Python, NLP\",\n            \"status\": \"IN_PROGRESS\"\n          },\n          \"startDate\": \"2026-12-17\",\n          \"endDate\": \"2027-03-31\",\n          \"status\": \"ACTIVE\"\n        },\n        \"milestone\": null,\n        \"amount\": 1000,\n        \"remainingAmount\": 1000,\n        \"status\": \"RELEASED\",\n        \"transactionRef\": \"TXN-1798698321036\",\n        \"version\": 1\n      },\n      \"type\": \"DEPOSIT\",\n      \"amount\": 1000,\n      \"description\": \"Deposit vào Escrow cho Project #1\"\n    }\n  ],\n  \"timestamp\": \"2026-12-31T13:29:56.8477382\"\n}"
             }
           ]
         },
@@ -625,9 +677,9 @@
                   ]
                 }
               },
-              "status": "OK",
+              "status": "",
               "code": 200,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
                   "key": "Vary",
@@ -675,7 +727,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:58:32 GMT"
+                  "value": "Thu, 31 Dec 2026 06:30:22 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -687,7 +739,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": true,\n    \"message\": \"Success\",\n    \"data\": [],\n    \"timestamp\": \"2026-12-18T20:58:32.943244\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": [\n    {\n      \"id\": 2,\n      \"createdAt\": \"2026-12-31T13:26:23.395573\",\n      \"updatedAt\": \"2026-12-31T13:26:23.395573\",\n      \"payment\": {\n        \"id\": 24,\n        \"createdAt\": \"2026-12-31T13:25:21.039052\",\n        \"updatedAt\": \"2026-12-31T13:26:23.403506\",\n        \"project\": {\n          \"id\": 1,\n          \"createdAt\": \"2026-12-17T17:04:42.876872\",\n          \"updatedAt\": \"2026-12-17T17:04:42.876872\",\n          \"client\": {\n            \"id\": 2,\n            \"createdAt\": \"2026-12-17T17:04:41.263578\",\n            \"updatedAt\": \"2026-12-17T17:04:41.263578\",\n            \"name\": \"Client Hau Test\",\n            \"email\": \"client.hau@test.com\",\n            \"role\": \"CLIENT\",\n            \"status\": \"ACTIVE\",\n            \"failedLoginAttempts\": 0,\n            \"accountLocked\": false,\n            \"lockedUntil\": null,\n            \"rememberMeToken\": null,\n            \"rememberMeExpires\": null,\n            \"lastLogin\": null\n          },\n          \"expert\": {\n            \"id\": 4,\n            \"createdAt\": \"2026-12-17T17:04:41.674681\",\n            \"updatedAt\": \"2026-12-17T17:04:41.674681\",\n            \"name\": \"Expert Hau Test\",\n            \"email\": \"expert.hau@test.com\",\n            \"role\": \"EXPERT\",\n            \"status\": \"ACTIVE\",\n            \"failedLoginAttempts\": 0,\n            \"accountLocked\": false,\n            \"lockedUntil\": null,\n            \"rememberMeToken\": null,\n            \"rememberMeExpires\": null,\n            \"lastLogin\": null\n          },\n          \"job\": {\n            \"id\": 1,\n            \"createdAt\": \"2026-12-17T17:04:42.536344\",\n            \"updatedAt\": \"2026-12-17T17:04:42.862888\",\n            \"title\": \"Job test Flow 5\",\n            \"description\": \"Job ph?c v? test thanh toán Escrow và Dispute\",\n            \"budget\": 5000,\n            \"deadline\": \"2027-03-31\",\n            \"requiredSkills\": \"Python, NLP\",\n            \"status\": \"IN_PROGRESS\"\n          },\n          \"startDate\": \"2026-12-17\",\n          \"endDate\": \"2027-03-31\",\n          \"status\": \"ACTIVE\"\n        },\n        \"milestone\": null,\n        \"amount\": 1000,\n        \"remainingAmount\": 1000,\n        \"status\": \"RELEASED\",\n        \"transactionRef\": \"TXN-1798698321036\",\n        \"version\": 1\n      },\n      \"type\": \"RELEASE\",\n      \"amount\": 1000,\n      \"description\": \"Release Escrow cho Expert — Payment #24\"\n    },\n    {\n      \"id\": 1,\n      \"createdAt\": \"2026-12-31T13:25:21.048158\",\n      \"updatedAt\": \"2026-12-31T13:25:21.048158\",\n      \"payment\": {\n        \"id\": 24,\n        \"createdAt\": \"2026-12-31T13:25:21.039052\",\n        \"updatedAt\": \"2026-12-31T13:26:23.403506\",\n        \"project\": {\n          \"id\": 1,\n          \"createdAt\": \"2026-12-17T17:04:42.876872\",\n          \"updatedAt\": \"2026-12-17T17:04:42.876872\",\n          \"client\": {\n            \"id\": 2,\n            \"createdAt\": \"2026-12-17T17:04:41.263578\",\n            \"updatedAt\": \"2026-12-17T17:04:41.263578\",\n            \"name\": \"Client Hau Test\",\n            \"email\": \"client.hau@test.com\",\n            \"role\": \"CLIENT\",\n            \"status\": \"ACTIVE\",\n            \"failedLoginAttempts\": 0,\n            \"accountLocked\": false,\n            \"lockedUntil\": null,\n            \"rememberMeToken\": null,\n            \"rememberMeExpires\": null,\n            \"lastLogin\": null\n          },\n          \"expert\": {\n            \"id\": 4,\n            \"createdAt\": \"2026-12-17T17:04:41.674681\",\n            \"updatedAt\": \"2026-12-17T17:04:41.674681\",\n            \"name\": \"Expert Hau Test\",\n            \"email\": \"expert.hau@test.com\",\n            \"role\": \"EXPERT\",\n            \"status\": \"ACTIVE\",\n            \"failedLoginAttempts\": 0,\n            \"accountLocked\": false,\n            \"lockedUntil\": null,\n            \"rememberMeToken\": null,\n            \"rememberMeExpires\": null,\n            \"lastLogin\": null\n          },\n          \"job\": {\n            \"id\": 1,\n            \"createdAt\": \"2026-12-17T17:04:42.536344\",\n            \"updatedAt\": \"2026-12-17T17:04:42.862888\",\n            \"title\": \"Job test Flow 5\",\n            \"description\": \"Job ph?c v? test thanh toán Escrow và Dispute\",\n            \"budget\": 5000,\n            \"deadline\": \"2027-03-31\",\n            \"requiredSkills\": \"Python, NLP\",\n            \"status\": \"IN_PROGRESS\"\n          },\n          \"startDate\": \"2026-12-17\",\n          \"endDate\": \"2027-03-31\",\n          \"status\": \"ACTIVE\"\n        },\n        \"milestone\": null,\n        \"amount\": 1000,\n        \"remainingAmount\": 1000,\n        \"status\": \"RELEASED\",\n        \"transactionRef\": \"TXN-1798698321036\",\n        \"version\": 1\n      },\n      \"type\": \"DEPOSIT\",\n      \"amount\": 1000,\n      \"description\": \"Deposit vào Escrow cho Project #1\"\n    }\n  ],\n  \"timestamp\": \"2026-12-31T13:30:22.1016638\"\n}"
             }
           ]
         }
@@ -782,9 +834,9 @@
                   ]
                 }
               },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": null,
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
                   "key": "Vary",
@@ -832,15 +884,19 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:58:41 GMT"
+                  "value": "Thu, 31 Dec 2026 06:31:39 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
                 },
                 {
                   "key": "Connection",
-                  "value": "close"
+                  "value": "keep-alive"
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": false,\n    \"message\": \"Số tiền rút vượt quá số dư khả dụng. Số dư hiện tại: 0.00\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {\n    \"id\": 1,\n    \"createdAt\": \"2026-12-31T13:31:39.3196941\",\n    \"updatedAt\": \"2026-12-31T13:31:39.3196941\",\n    \"expert\": {\n      \"id\": 4,\n      \"createdAt\": \"2026-12-17T17:04:41.674681\",\n      \"updatedAt\": \"2026-12-17T17:04:41.674681\",\n      \"name\": \"Expert Hau Test\",\n      \"email\": \"expert.hau@test.com\",\n      \"role\": \"EXPERT\",\n      \"status\": \"ACTIVE\",\n      \"failedLoginAttempts\": 0,\n      \"accountLocked\": false,\n      \"lockedUntil\": null,\n      \"rememberMeToken\": null,\n      \"rememberMeExpires\": null,\n      \"lastLogin\": null\n    },\n    \"amount\": 300,\n    \"status\": \"PENDING\",\n    \"requestedAt\": \"2026-12-31T13:31:39.3196941\",\n    \"processedAt\": null\n  },\n  \"timestamp\": \"2026-12-31T13:31:39.3262025\"\n}"
             }
           ]
         },
@@ -901,9 +957,9 @@
                   ]
                 }
               },
-              "status": "OK",
+              "status": "",
               "code": 200,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
                   "key": "Vary",
@@ -951,7 +1007,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:58:47 GMT"
+                  "value": "Thu, 31 Dec 2026 06:33:43 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -963,7 +1019,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": true,\n    \"message\": \"Success\",\n    \"data\": [],\n    \"timestamp\": \"2026-12-18T20:58:47.8262189\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"createdAt\": \"2026-12-31T13:31:39.319694\",\n      \"updatedAt\": \"2026-12-31T13:32:03.301576\",\n      \"expert\": {\n        \"id\": 4,\n        \"createdAt\": \"2026-12-17T17:04:41.674681\",\n        \"updatedAt\": \"2026-12-17T17:04:41.674681\",\n        \"name\": \"Expert Hau Test\",\n        \"email\": \"expert.hau@test.com\",\n        \"role\": \"EXPERT\",\n        \"status\": \"ACTIVE\",\n        \"failedLoginAttempts\": 0,\n        \"accountLocked\": false,\n        \"lockedUntil\": null,\n        \"rememberMeToken\": null,\n        \"rememberMeExpires\": null,\n        \"lastLogin\": null\n      },\n      \"amount\": 300,\n      \"status\": \"APPROVED\",\n      \"requestedAt\": \"2026-12-31T13:31:39.319694\",\n      \"processedAt\": \"2026-12-31T13:32:03.295563\"\n    }\n  ],\n  \"timestamp\": \"2026-12-31T13:33:43.7036758\"\n}"
             }
           ]
         }
@@ -1031,9 +1087,9 @@
                   ]
                 }
               },
-              "status": "OK",
+              "status": "",
               "code": 200,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
                   "key": "Vary",
@@ -1081,7 +1137,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:58:53 GMT"
+                  "value": "Thu, 31 Dec 2026 06:34:08 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -1093,7 +1149,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": true,\n    \"message\": \"Success\",\n    \"data\": [],\n    \"timestamp\": \"2026-12-18T20:58:53.9382477\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"createdAt\": \"2026-12-31T13:25:21.048158\",\n      \"updatedAt\": \"2026-12-31T13:25:21.048158\",\n      \"payment\": {\n        \"id\": 24,\n        \"createdAt\": \"2026-12-31T13:25:21.039052\",\n        \"updatedAt\": \"2026-12-31T13:26:23.403506\",\n        \"project\": {\n          \"id\": 1,\n          \"createdAt\": \"2026-12-17T17:04:42.876872\",\n          \"updatedAt\": \"2026-12-17T17:04:42.876872\",\n          \"client\": {\n            \"id\": 2,\n            \"createdAt\": \"2026-12-17T17:04:41.263578\",\n            \"updatedAt\": \"2026-12-17T17:04:41.263578\",\n            \"name\": \"Client Hau Test\",\n            \"email\": \"client.hau@test.com\",\n            \"role\": \"CLIENT\",\n            \"status\": \"ACTIVE\",\n            \"failedLoginAttempts\": 0,\n            \"accountLocked\": false,\n            \"lockedUntil\": null,\n            \"rememberMeToken\": null,\n            \"rememberMeExpires\": null,\n            \"lastLogin\": null\n          },\n          \"expert\": {\n            \"id\": 4,\n            \"createdAt\": \"2026-12-17T17:04:41.674681\",\n            \"updatedAt\": \"2026-12-17T17:04:41.674681\",\n            \"name\": \"Expert Hau Test\",\n            \"email\": \"expert.hau@test.com\",\n            \"role\": \"EXPERT\",\n            \"status\": \"ACTIVE\",\n            \"failedLoginAttempts\": 0,\n            \"accountLocked\": false,\n            \"lockedUntil\": null,\n            \"rememberMeToken\": null,\n            \"rememberMeExpires\": null,\n            \"lastLogin\": null\n          },\n          \"job\": {\n            \"id\": 1,\n            \"createdAt\": \"2026-12-17T17:04:42.536344\",\n            \"updatedAt\": \"2026-12-17T17:04:42.862888\",\n            \"title\": \"Job test Flow 5\",\n            \"description\": \"Job ph?c v? test thanh toán Escrow và Dispute\",\n            \"budget\": 5000,\n            \"deadline\": \"2027-03-31\",\n            \"requiredSkills\": \"Python, NLP\",\n            \"status\": \"IN_PROGRESS\"\n          },\n          \"startDate\": \"2026-12-17\",\n          \"endDate\": \"2027-03-31\",\n          \"status\": \"ACTIVE\"\n        },\n        \"milestone\": null,\n        \"amount\": 1000,\n        \"remainingAmount\": 1000,\n        \"status\": \"RELEASED\",\n        \"transactionRef\": \"TXN-1798698321036\",\n        \"version\": 1\n      },\n      \"type\": \"DEPOSIT\",\n      \"amount\": 1000,\n      \"description\": \"Deposit vào Escrow cho Project #1\"\n    },\n    {\n      \"id\": 2,\n      \"createdAt\": \"2026-12-31T13:26:23.395573\",\n      \"updatedAt\": \"2026-12-31T13:26:23.395573\",\n      \"payment\": {\n        \"id\": 24,\n        \"createdAt\": \"2026-12-31T13:25:21.039052\",\n        \"updatedAt\": \"2026-12-31T13:26:23.403506\",\n        \"project\": {\n          \"id\": 1,\n          \"createdAt\": \"2026-12-17T17:04:42.876872\",\n          \"updatedAt\": \"2026-12-17T17:04:42.876872\",\n          \"client\": {\n            \"id\": 2,\n            \"createdAt\": \"2026-12-17T17:04:41.263578\",\n            \"updatedAt\": \"2026-12-17T17:04:41.263578\",\n            \"name\": \"Client Hau Test\",\n            \"email\": \"client.hau@test.com\",\n            \"role\": \"CLIENT\",\n            \"status\": \"ACTIVE\",\n            \"failedLoginAttempts\": 0,\n            \"accountLocked\": false,\n            \"lockedUntil\": null,\n            \"rememberMeToken\": null,\n            \"rememberMeExpires\": null,\n            \"lastLogin\": null\n          },\n          \"expert\": {\n            \"id\": 4,\n            \"createdAt\": \"2026-12-17T17:04:41.674681\",\n            \"updatedAt\": \"2026-12-17T17:04:41.674681\",\n            \"name\": \"Expert Hau Test\",\n            \"email\": \"expert.hau@test.com\",\n            \"role\": \"EXPERT\",\n            \"status\": \"ACTIVE\",\n            \"failedLoginAttempts\": 0,\n            \"accountLocked\": false,\n            \"lockedUntil\": null,\n            \"rememberMeToken\": null,\n            \"rememberMeExpires\": null,\n            \"lastLogin\": null\n          },\n          \"job\": {\n            \"id\": 1,\n            \"createdAt\": \"2026-12-17T17:04:42.536344\",\n            \"updatedAt\": \"2026-12-17T17:04:42.862888\",\n            \"title\": \"Job test Flow 5\",\n            \"description\": \"Job ph?c v? test thanh toán Escrow và Dispute\",\n            \"budget\": 5000,\n            \"deadline\": \"2027-03-31\",\n            \"requiredSkills\": \"Python, NLP\",\n            \"status\": \"IN_PROGRESS\"\n          },\n          \"startDate\": \"2026-12-17\",\n          \"endDate\": \"2027-03-31\",\n          \"status\": \"ACTIVE\"\n        },\n        \"milestone\": null,\n        \"amount\": 1000,\n        \"remainingAmount\": 1000,\n        \"status\": \"RELEASED\",\n        \"transactionRef\": \"TXN-1798698321036\",\n        \"version\": 1\n      },\n      \"type\": \"RELEASE\",\n      \"amount\": 1000,\n      \"description\": \"Release Escrow cho Expert — Payment #24\"\n    },\n    {\n      \"id\": 3,\n      \"createdAt\": \"2026-12-31T13:31:03.037866\",\n      \"updatedAt\": \"2026-12-31T13:31:03.037866\",\n      \"payment\": {\n        \"id\": 25,\n        \"createdAt\": \"2026-12-31T13:31:03.033867\",\n        \"updatedAt\": \"2026-12-31T13:31:03.717997\",\n        \"project\": {\n          \"id\": 1,\n          \"createdAt\": \"2026-12-17T17:04:42.876872\",\n          \"updatedAt\": \"2026-12-17T17:04:42.876872\",\n          \"client\": {\n            \"id\": 2,\n            \"createdAt\": \"2026-12-17T17:04:41.263578\",\n            \"updatedAt\": \"2026-12-17T17:04:41.263578\",\n            \"name\": \"Client Hau Test\",\n            \"email\": \"client.hau@test.com\",\n            \"role\": \"CLIENT\",\n            \"status\": \"ACTIVE\",\n            \"failedLoginAttempts\": 0,\n            \"accountLocked\": false,\n            \"lockedUntil\": null,\n            \"rememberMeToken\": null,\n            \"rememberMeExpires\": null,\n            \"lastLogin\": null\n          },\n          \"expert\": {\n            \"id\": 4,\n            \"createdAt\": \"2026-12-17T17:04:41.674681\",\n            \"updatedAt\": \"2026-12-17T17:04:41.674681\",\n            \"name\": \"Expert Hau Test\",\n            \"email\": \"expert.hau@test.com\",\n            \"role\": \"EXPERT\",\n            \"status\": \"ACTIVE\",\n            \"failedLoginAttempts\": 0,\n            \"accountLocked\": false,\n            \"lockedUntil\": null,\n            \"rememberMeToken\": null,\n            \"rememberMeExpires\": null,\n            \"lastLogin\": null\n          },\n          \"job\": {\n            \"id\": 1,\n            \"createdAt\": \"2026-12-17T17:04:42.536344\",\n            \"updatedAt\": \"2026-12-17T17:04:42.862888\",\n            \"title\": \"Job test Flow 5\",\n            \"description\": \"Job ph?c v? test thanh toán Escrow và Dispute\",\n            \"budget\": 5000,\n            \"deadline\": \"2027-03-31\",\n            \"requiredSkills\": \"Python, NLP\",\n            \"status\": \"IN_PROGRESS\"\n          },\n          \"startDate\": \"2026-12-17\",\n          \"endDate\": \"2027-03-31\",\n          \"status\": \"ACTIVE\"\n        },\n        \"milestone\": null,\n        \"amount\": 1000,\n        \"remainingAmount\": 1000,\n        \"status\": \"REFUNDED\",\n        \"transactionRef\": \"TXN-1798698663033\",\n        \"version\": 1\n      },\n      \"type\": \"DEPOSIT\",\n      \"amount\": 1000,\n      \"description\": \"Deposit vào Escrow cho Project #1\"\n    },\n    {\n      \"id\": 4,\n      \"createdAt\": \"2026-12-31T13:31:03.715494\",\n      \"updatedAt\": \"2026-12-31T13:31:03.715494\",\n      \"payment\": {\n        \"id\": 25,\n        \"createdAt\": \"2026-12-31T13:31:03.033867\",\n        \"updatedAt\": \"2026-12-31T13:31:03.717997\",\n        \"project\": {\n          \"id\": 1,\n          \"createdAt\": \"2026-12-17T17:04:42.876872\",\n          \"updatedAt\": \"2026-12-17T17:04:42.876872\",\n          \"client\": {\n            \"id\": 2,\n            \"createdAt\": \"2026-12-17T17:04:41.263578\",\n            \"updatedAt\": \"2026-12-17T17:04:41.263578\",\n            \"name\": \"Client Hau Test\",\n            \"email\": \"client.hau@test.com\",\n            \"role\": \"CLIENT\",\n            \"status\": \"ACTIVE\",\n            \"failedLoginAttempts\": 0,\n            \"accountLocked\": false,\n            \"lockedUntil\": null,\n            \"rememberMeToken\": null,\n            \"rememberMeExpires\": null,\n            \"lastLogin\": null\n          },\n          \"expert\": {\n            \"id\": 4,\n            \"createdAt\": \"2026-12-17T17:04:41.674681\",\n            \"updatedAt\": \"2026-12-17T17:04:41.674681\",\n            \"name\": \"Expert Hau Test\",\n            \"email\": \"expert.hau@test.com\",\n            \"role\": \"EXPERT\",\n            \"status\": \"ACTIVE\",\n            \"failedLoginAttempts\": 0,\n            \"accountLocked\": false,\n            \"lockedUntil\": null,\n            \"rememberMeToken\": null,\n            \"rememberMeExpires\": null,\n            \"lastLogin\": null\n          },\n          \"job\": {\n            \"id\": 1,\n            \"createdAt\": \"2026-12-17T17:04:42.536344\",\n            \"updatedAt\": \"2026-12-17T17:04:42.862888\",\n            \"title\": \"Job test Flow 5\",\n            \"description\": \"Job ph?c v? test thanh toán Escrow và Dispute\",\n            \"budget\": 5000,\n            \"deadline\": \"2027-03-31\",\n            \"requiredSkills\": \"Python, NLP\",\n            \"status\": \"IN_PROGRESS\"\n          },\n          \"startDate\": \"2026-12-17\",\n          \"endDate\": \"2027-03-31\",\n          \"status\": \"ACTIVE\"\n        },\n        \"milestone\": null,\n        \"amount\": 1000,\n        \"remainingAmount\": 1000,\n        \"status\": \"REFUNDED\",\n        \"transactionRef\": \"TXN-1798698663033\",\n        \"version\": 1\n      },\n      \"type\": \"REFUND\",\n      \"amount\": 1000,\n      \"description\": \"Admin hoàn ti?n th? nghi?m Flow 5\"\n    },\n    {\n      \"id\": 5,\n      \"createdAt\": \"2026-12-31T13:32:03.295563\",\n      \"updatedAt\": \"2026-12-31T13:32:03.295563\",\n      \"payment\": null,\n      \"type\": \"WITHDRAWAL\",\n      \"amount\": 300,\n      \"description\": \"Withdrawal #1 du?c duy?t — Expert #4\"\n    }\n  ],\n  \"timestamp\": \"2026-12-31T13:34:08.0657694\"\n}"
             }
           ]
         },
@@ -1168,9 +1224,9 @@
                   ]
                 }
               },
-              "status": "OK",
+              "status": "",
               "code": 200,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
                   "key": "Vary",
@@ -1218,7 +1274,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:58:58 GMT"
+                  "value": "Thu, 31 Dec 2026 06:34:26 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -1230,7 +1286,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": true,\n    \"message\": \"Success\",\n    \"data\": [],\n    \"timestamp\": \"2026-12-18T20:58:58.9129815\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": [],\n  \"timestamp\": \"2026-12-31T13:34:26.4322253\"\n}"
             }
           ]
         },
@@ -1291,9 +1347,9 @@
                   ]
                 }
               },
-              "status": "OK",
+              "status": "",
               "code": 200,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
                   "key": "Vary",
@@ -1341,7 +1397,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:59:04 GMT"
+                  "value": "Thu, 31 Dec 2026 06:34:56 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -1353,7 +1409,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": true,\n    \"message\": \"Success\",\n    \"data\": [],\n    \"timestamp\": \"2026-12-18T20:59:04.4739113\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": [\n    {\n      \"id\": 24,\n      \"createdAt\": \"2026-12-31T13:25:21.039052\",\n      \"updatedAt\": \"2026-12-31T13:26:23.403506\",\n      \"project\": {\n        \"id\": 1,\n        \"createdAt\": \"2026-12-17T17:04:42.876872\",\n        \"updatedAt\": \"2026-12-17T17:04:42.876872\",\n        \"client\": {\n          \"id\": 2,\n          \"createdAt\": \"2026-12-17T17:04:41.263578\",\n          \"updatedAt\": \"2026-12-17T17:04:41.263578\",\n          \"name\": \"Client Hau Test\",\n          \"email\": \"client.hau@test.com\",\n          \"role\": \"CLIENT\",\n          \"status\": \"ACTIVE\",\n          \"failedLoginAttempts\": 0,\n          \"accountLocked\": false,\n          \"lockedUntil\": null,\n          \"rememberMeToken\": null,\n          \"rememberMeExpires\": null,\n          \"lastLogin\": null\n        },\n        \"expert\": {\n          \"id\": 4,\n          \"createdAt\": \"2026-12-17T17:04:41.674681\",\n          \"updatedAt\": \"2026-12-17T17:04:41.674681\",\n          \"name\": \"Expert Hau Test\",\n          \"email\": \"expert.hau@test.com\",\n          \"role\": \"EXPERT\",\n          \"status\": \"ACTIVE\",\n          \"failedLoginAttempts\": 0,\n          \"accountLocked\": false,\n          \"lockedUntil\": null,\n          \"rememberMeToken\": null,\n          \"rememberMeExpires\": null,\n          \"lastLogin\": null\n        },\n        \"job\": {\n          \"id\": 1,\n          \"createdAt\": \"2026-12-17T17:04:42.536344\",\n          \"updatedAt\": \"2026-12-17T17:04:42.862888\",\n          \"title\": \"Job test Flow 5\",\n          \"description\": \"Job ph?c v? test thanh toán Escrow và Dispute\",\n          \"budget\": 5000,\n          \"deadline\": \"2027-03-31\",\n          \"requiredSkills\": \"Python, NLP\",\n          \"status\": \"IN_PROGRESS\"\n        },\n        \"startDate\": \"2026-12-17\",\n        \"endDate\": \"2027-03-31\",\n        \"status\": \"ACTIVE\"\n      },\n      \"milestone\": null,\n      \"amount\": 1000,\n      \"remainingAmount\": 1000,\n      \"status\": \"RELEASED\",\n      \"transactionRef\": \"TXN-1798698321036\",\n      \"version\": 1\n    },\n    {\n      \"id\": 25,\n      \"createdAt\": \"2026-12-31T13:31:03.033867\",\n      \"updatedAt\": \"2026-12-31T13:31:03.717997\",\n      \"project\": {\n        \"id\": 1,\n        \"createdAt\": \"2026-12-17T17:04:42.876872\",\n        \"updatedAt\": \"2026-12-17T17:04:42.876872\",\n        \"client\": {\n          \"id\": 2,\n          \"createdAt\": \"2026-12-17T17:04:41.263578\",\n          \"updatedAt\": \"2026-12-17T17:04:41.263578\",\n          \"name\": \"Client Hau Test\",\n          \"email\": \"client.hau@test.com\",\n          \"role\": \"CLIENT\",\n          \"status\": \"ACTIVE\",\n          \"failedLoginAttempts\": 0,\n          \"accountLocked\": false,\n          \"lockedUntil\": null,\n          \"rememberMeToken\": null,\n          \"rememberMeExpires\": null,\n          \"lastLogin\": null\n        },\n        \"expert\": {\n          \"id\": 4,\n          \"createdAt\": \"2026-12-17T17:04:41.674681\",\n          \"updatedAt\": \"2026-12-17T17:04:41.674681\",\n          \"name\": \"Expert Hau Test\",\n          \"email\": \"expert.hau@test.com\",\n          \"role\": \"EXPERT\",\n          \"status\": \"ACTIVE\",\n          \"failedLoginAttempts\": 0,\n          \"accountLocked\": false,\n          \"lockedUntil\": null,\n          \"rememberMeToken\": null,\n          \"rememberMeExpires\": null,\n          \"lastLogin\": null\n        },\n        \"job\": {\n          \"id\": 1,\n          \"createdAt\": \"2026-12-17T17:04:42.536344\",\n          \"updatedAt\": \"2026-12-17T17:04:42.862888\",\n          \"title\": \"Job test Flow 5\",\n          \"description\": \"Job ph?c v? test thanh toán Escrow và Dispute\",\n          \"budget\": 5000,\n          \"deadline\": \"2027-03-31\",\n          \"requiredSkills\": \"Python, NLP\",\n          \"status\": \"IN_PROGRESS\"\n        },\n        \"startDate\": \"2026-12-17\",\n        \"endDate\": \"2027-03-31\",\n        \"status\": \"ACTIVE\"\n      },\n      \"milestone\": null,\n      \"amount\": 1000,\n      \"remainingAmount\": 1000,\n      \"status\": \"REFUNDED\",\n      \"transactionRef\": \"TXN-1798698663033\",\n      \"version\": 1\n    }\n  ],\n  \"timestamp\": \"2026-12-31T13:34:56.8999418\"\n}"
             }
           ]
         },
@@ -1431,9 +1487,9 @@
                   ]
                 }
               },
-              "status": "Internal Server Error",
-              "code": 500,
-              "_postman_previewlanguage": null,
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
                   "key": "Vary",
@@ -1481,15 +1537,19 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:59:09 GMT"
+                  "value": "Thu, 31 Dec 2026 06:32:03 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
                 },
                 {
                   "key": "Connection",
-                  "value": "close"
+                  "value": "keep-alive"
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": false,\n    \"message\": \"Internal Server Error\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {\n    \"id\": 1,\n    \"createdAt\": \"2026-12-31T13:31:39.319694\",\n    \"updatedAt\": \"2026-12-31T13:32:03.3015763\",\n    \"expert\": {\n      \"id\": 4,\n      \"createdAt\": \"2026-12-17T17:04:41.674681\",\n      \"updatedAt\": \"2026-12-17T17:04:41.674681\",\n      \"name\": \"Expert Hau Test\",\n      \"email\": \"expert.hau@test.com\",\n      \"role\": \"EXPERT\",\n      \"status\": \"ACTIVE\",\n      \"failedLoginAttempts\": 0,\n      \"accountLocked\": false,\n      \"lockedUntil\": null,\n      \"rememberMeToken\": null,\n      \"rememberMeExpires\": null,\n      \"lastLogin\": null\n    },\n    \"amount\": 300,\n    \"status\": \"APPROVED\",\n    \"requestedAt\": \"2026-12-31T13:31:39.319694\",\n    \"processedAt\": \"2026-12-31T13:32:03.2955631\"\n  },\n  \"timestamp\": \"2026-12-31T13:32:03.305597\"\n}"
             }
           ]
         }
@@ -1595,9 +1655,9 @@
                   ]
                 }
               },
-              "status": "Created",
+              "status": "",
               "code": 201,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
                   "key": "Vary",
@@ -1645,7 +1705,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Thu, 24 Dec 2026 15:07:49 GMT"
+                  "value": "Thu, 31 Dec 2026 06:35:16 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -1657,7 +1717,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": true,\n    \"message\": \"Dispute created successfully\",\n    \"data\": {\n        \"id\": 2,\n        \"projectId\": 1,\n        \"projectTitle\": \"Job test Flow 5\",\n        \"createdById\": 2,\n        \"createdByName\": \"Client Hau Test\",\n        \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n        \"status\": \"OPEN\",\n        \"resolution\": null,\n        \"resolvedAt\": null,\n        \"evidences\": [],\n        \"messages\": [],\n        \"createdAt\": \"2026-12-24T22:07:49.9493008\"\n    },\n    \"timestamp\": \"2026-12-24T22:07:49.9879257\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Dispute created successfully\",\n  \"data\": {\n    \"id\": 3,\n    \"projectId\": 1,\n    \"projectTitle\": \"Job test Flow 5\",\n    \"createdById\": 2,\n    \"createdByName\": \"Client Hau Test\",\n    \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n    \"status\": \"OPEN\",\n    \"resolution\": null,\n    \"resolvedAt\": null,\n    \"evidences\": [],\n    \"messages\": [],\n    \"createdAt\": \"2026-12-31T13:35:16.4114325\"\n  },\n  \"timestamp\": \"2026-12-31T13:35:16.4314928\"\n}"
             }
           ]
         },
@@ -1736,9 +1796,9 @@
                   ]
                 }
               },
-              "status": "OK",
+              "status": "",
               "code": 200,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
                   "key": "Vary",
@@ -1786,7 +1846,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:59:24 GMT"
+                  "value": "Thu, 31 Dec 2026 06:35:32 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -1798,7 +1858,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": true,\n    \"message\": \"Disputes retrieved successfully\",\n    \"data\": {\n        \"content\": [\n            {\n                \"id\": 1,\n                \"projectId\": 1,\n                \"projectTitle\": \"Job test Flow 5\",\n                \"createdById\": 2,\n                \"createdByName\": \"Client Hau Test\",\n                \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n                \"status\": \"OPEN\",\n                \"resolution\": null,\n                \"resolvedAt\": null,\n                \"evidences\": [\n                    {\n                        \"id\": 1,\n                        \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n                        \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\",\n                        \"createdAt\": \"2026-12-17T17:04:44.791183\"\n                    },\n                    {\n                        \"id\": 2,\n                        \"fileUrl\": \"https://example.com/late.png\",\n                        \"description\": \"Nộp muộn\",\n                        \"createdAt\": \"2026-12-17T17:04:45.924048\"\n                    }\n                ],\n                \"messages\": [\n                    {\n                        \"id\": 1,\n                        \"senderId\": 4,\n                        \"senderName\": \"Expert Hau Test\",\n                        \"message\": \"Expert xác nhận đã nhận thông tin và sẽ chỉnh sửa theo yêu cầu\",\n                        \"createdAt\": \"2026-12-17T17:04:44.909625\"\n                    }\n                ],\n                \"createdAt\": \"2026-12-17T17:04:44.453862\"\n            }\n        ],\n        \"currentPage\": 0,\n        \"pageSize\": 10,\n        \"totalElements\": 1,\n        \"totalPages\": 1,\n        \"first\": true,\n        \"last\": true\n    },\n    \"timestamp\": \"2026-12-18T20:59:24.2159526\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Disputes retrieved successfully\",\n  \"data\": {\n    \"content\": [\n      {\n        \"id\": 3,\n        \"projectId\": 1,\n        \"projectTitle\": \"Job test Flow 5\",\n        \"createdById\": 2,\n        \"createdByName\": \"Client Hau Test\",\n        \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n        \"status\": \"OPEN\",\n        \"resolution\": null,\n        \"resolvedAt\": null,\n        \"evidences\": [],\n        \"messages\": [],\n        \"createdAt\": \"2026-12-31T13:35:16.411433\"\n      },\n      {\n        \"id\": 2,\n        \"projectId\": 1,\n        \"projectTitle\": \"Job test Flow 5\",\n        \"createdById\": 2,\n        \"createdByName\": \"Client Hau Test\",\n        \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n        \"status\": \"RESOLVED\",\n        \"resolution\": \"Đã xem xét bằng chứng và xử lý tranh chấp\",\n        \"resolvedAt\": \"2026-12-24T22:14:13.335078\",\n        \"evidences\": [\n          {\n            \"id\": 3,\n            \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n            \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\",\n            \"createdAt\": \"2026-12-24T22:10:45.455428\"\n          }\n        ],\n        \"messages\": [\n          {\n            \"id\": 2,\n            \"senderId\": 4,\n            \"senderName\": \"Expert Hau Test\",\n            \"message\": \"Expert xác nhận đã nhận thông tin và sẽ chỉnh sửa theo yêu cầu\",\n            \"createdAt\": \"2026-12-24T22:11:37.263495\"\n          }\n        ],\n        \"createdAt\": \"2026-12-24T22:07:49.949301\"\n      },\n      {\n        \"id\": 1,\n        \"projectId\": 1,\n        \"projectTitle\": \"Job test Flow 5\",\n        \"createdById\": 2,\n        \"createdByName\": \"Client Hau Test\",\n        \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n        \"status\": \"RESOLVED\",\n        \"resolution\": \"Đã xem xét bằng chứng và xử lý tranh chấp\",\n        \"resolvedAt\": \"2026-12-24T22:03:49.458207\",\n        \"evidences\": [\n          {\n            \"id\": 1,\n            \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n            \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\",\n            \"createdAt\": \"2026-12-17T17:04:44.791183\"\n          },\n          {\n            \"id\": 2,\n            \"fileUrl\": \"https://example.com/late.png\",\n            \"description\": \"Nộp muộn\",\n            \"createdAt\": \"2026-12-17T17:04:45.924048\"\n          }\n        ],\n        \"messages\": [\n          {\n            \"id\": 1,\n            \"senderId\": 4,\n            \"senderName\": \"Expert Hau Test\",\n            \"message\": \"Expert xác nhận đã nhận thông tin và sẽ chỉnh sửa theo yêu cầu\",\n            \"createdAt\": \"2026-12-17T17:04:44.909625\"\n          }\n        ],\n        \"createdAt\": \"2026-12-17T17:04:44.453862\"\n      }\n    ],\n    \"currentPage\": 0,\n    \"pageSize\": 10,\n    \"totalElements\": 3,\n    \"totalPages\": 1,\n    \"first\": true,\n    \"last\": true\n  },\n  \"timestamp\": \"2026-12-31T13:35:32.1445277\"\n}"
             }
           ]
         },
@@ -1859,9 +1919,9 @@
                   ]
                 }
               },
-              "status": "OK",
+              "status": "",
               "code": 200,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
                   "key": "Vary",
@@ -1909,7 +1969,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Thu, 24 Dec 2026 15:10:05 GMT"
+                  "value": "Thu, 31 Dec 2026 06:35:48 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -1921,7 +1981,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": true,\n    \"message\": \"Dispute retrieved successfully\",\n    \"data\": {\n        \"id\": 2,\n        \"projectId\": 1,\n        \"projectTitle\": \"Job test Flow 5\",\n        \"createdById\": 2,\n        \"createdByName\": \"Client Hau Test\",\n        \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n        \"status\": \"OPEN\",\n        \"resolution\": null,\n        \"resolvedAt\": null,\n        \"evidences\": [],\n        \"messages\": [],\n        \"createdAt\": \"2026-12-24T22:07:49.949301\"\n    },\n    \"timestamp\": \"2026-12-24T22:10:05.6683331\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Dispute retrieved successfully\",\n  \"data\": {\n    \"id\": 3,\n    \"projectId\": 1,\n    \"projectTitle\": \"Job test Flow 5\",\n    \"createdById\": 2,\n    \"createdByName\": \"Client Hau Test\",\n    \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n    \"status\": \"OPEN\",\n    \"resolution\": null,\n    \"resolvedAt\": null,\n    \"evidences\": [],\n    \"messages\": [],\n    \"createdAt\": \"2026-12-31T13:35:16.411433\"\n  },\n  \"timestamp\": \"2026-12-31T13:35:48.9957901\"\n}"
             }
           ]
         },
@@ -2012,9 +2072,9 @@
                   ]
                 }
               },
-              "status": "OK",
+              "status": "",
               "code": 200,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
                   "key": "Vary",
@@ -2062,7 +2122,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Thu, 24 Dec 2026 15:10:45 GMT"
+                  "value": "Thu, 31 Dec 2026 06:36:09 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -2074,7 +2134,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": true,\n    \"message\": \"Evidence added successfully\",\n    \"data\": {\n        \"id\": 2,\n        \"projectId\": 1,\n        \"projectTitle\": \"Job test Flow 5\",\n        \"createdById\": 2,\n        \"createdByName\": \"Client Hau Test\",\n        \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n        \"status\": \"OPEN\",\n        \"resolution\": null,\n        \"resolvedAt\": null,\n        \"evidences\": [\n            {\n                \"id\": 3,\n                \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n                \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\",\n                \"createdAt\": \"2026-12-24T22:10:45.455428\"\n            }\n        ],\n        \"messages\": [],\n        \"createdAt\": \"2026-12-24T22:07:49.949301\"\n    },\n    \"timestamp\": \"2026-12-24T22:10:45.4921045\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Evidence added successfully\",\n  \"data\": {\n    \"id\": 3,\n    \"projectId\": 1,\n    \"projectTitle\": \"Job test Flow 5\",\n    \"createdById\": 2,\n    \"createdByName\": \"Client Hau Test\",\n    \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n    \"status\": \"OPEN\",\n    \"resolution\": null,\n    \"resolvedAt\": null,\n    \"evidences\": [\n      {\n        \"id\": 4,\n        \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n        \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\",\n        \"createdAt\": \"2026-12-31T13:36:09.7135984\"\n      }\n    ],\n    \"messages\": [],\n    \"createdAt\": \"2026-12-31T13:35:16.411433\"\n  },\n  \"timestamp\": \"2026-12-31T13:36:09.7256014\"\n}"
             }
           ]
         },
@@ -2167,9 +2227,9 @@
                   ]
                 }
               },
-              "status": "OK",
+              "status": "",
               "code": 200,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
                   "key": "Vary",
@@ -2217,7 +2277,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Thu, 24 Dec 2026 15:11:37 GMT"
+                  "value": "Thu, 31 Dec 2026 06:36:34 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -2229,7 +2289,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": true,\n    \"message\": \"Message sent successfully\",\n    \"data\": {\n        \"id\": 2,\n        \"projectId\": 1,\n        \"projectTitle\": \"Job test Flow 5\",\n        \"createdById\": 2,\n        \"createdByName\": \"Client Hau Test\",\n        \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n        \"status\": \"OPEN\",\n        \"resolution\": null,\n        \"resolvedAt\": null,\n        \"evidences\": [\n            {\n                \"id\": 3,\n                \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n                \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\",\n                \"createdAt\": \"2026-12-24T22:10:45.455428\"\n            }\n        ],\n        \"messages\": [\n            {\n                \"id\": 2,\n                \"senderId\": 4,\n                \"senderName\": \"Expert Hau Test\",\n                \"message\": \"Expert xác nhận đã nhận thông tin và sẽ chỉnh sửa theo yêu cầu\",\n                \"createdAt\": \"2026-12-24T22:11:37.2634947\"\n            }\n        ],\n        \"createdAt\": \"2026-12-24T22:07:49.949301\"\n    },\n    \"timestamp\": \"2026-12-24T22:11:37.2805181\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Message sent successfully\",\n  \"data\": {\n    \"id\": 3,\n    \"projectId\": 1,\n    \"projectTitle\": \"Job test Flow 5\",\n    \"createdById\": 2,\n    \"createdByName\": \"Client Hau Test\",\n    \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n    \"status\": \"OPEN\",\n    \"resolution\": null,\n    \"resolvedAt\": null,\n    \"evidences\": [\n      {\n        \"id\": 4,\n        \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n        \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\",\n        \"createdAt\": \"2026-12-31T13:36:09.713598\"\n      }\n    ],\n    \"messages\": [\n      {\n        \"id\": 3,\n        \"senderId\": 4,\n        \"senderName\": \"Expert Hau Test\",\n        \"message\": \"Expert xác nhận đã nhận thông tin và sẽ chỉnh sửa theo yêu cầu\",\n        \"createdAt\": \"2026-12-31T13:36:34.3641237\"\n      }\n    ],\n    \"createdAt\": \"2026-12-31T13:35:16.411433\"\n  },\n  \"timestamp\": \"2026-12-31T13:36:34.3841013\"\n}"
             }
           ]
         },
@@ -2322,9 +2382,9 @@
                   ]
                 }
               },
-              "status": "OK",
+              "status": "",
               "code": 200,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
                   "key": "Vary",
@@ -2372,7 +2432,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Thu, 24 Dec 2026 15:14:13 GMT"
+                  "value": "Thu, 31 Dec 2026 06:36:51 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -2384,7 +2444,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": true,\n    \"message\": \"Dispute resolved successfully\",\n    \"data\": {\n        \"id\": 2,\n        \"projectId\": 1,\n        \"projectTitle\": \"Job test Flow 5\",\n        \"createdById\": 2,\n        \"createdByName\": \"Client Hau Test\",\n        \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n        \"status\": \"RESOLVED\",\n        \"resolution\": \"Đã xem xét bằng chứng và xử lý tranh chấp\",\n        \"resolvedAt\": \"2026-12-24T22:14:13.3350784\",\n        \"evidences\": [\n            {\n                \"id\": 3,\n                \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n                \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\",\n                \"createdAt\": \"2026-12-24T22:10:45.455428\"\n            }\n        ],\n        \"messages\": [\n            {\n                \"id\": 2,\n                \"senderId\": 4,\n                \"senderName\": \"Expert Hau Test\",\n                \"message\": \"Expert xác nhận đã nhận thông tin và sẽ chỉnh sửa theo yêu cầu\",\n                \"createdAt\": \"2026-12-24T22:11:37.263495\"\n            }\n        ],\n        \"createdAt\": \"2026-12-24T22:07:49.949301\"\n    },\n    \"timestamp\": \"2026-12-24T22:14:13.3683128\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Dispute resolved successfully\",\n  \"data\": {\n    \"id\": 3,\n    \"projectId\": 1,\n    \"projectTitle\": \"Job test Flow 5\",\n    \"createdById\": 2,\n    \"createdByName\": \"Client Hau Test\",\n    \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n    \"status\": \"RESOLVED\",\n    \"resolution\": \"Đã xem xét bằng chứng và xử lý tranh chấp\",\n    \"resolvedAt\": \"2026-12-31T13:36:51.3386645\",\n    \"evidences\": [\n      {\n        \"id\": 4,\n        \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n        \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\",\n        \"createdAt\": \"2026-12-31T13:36:09.713598\"\n      }\n    ],\n    \"messages\": [\n      {\n        \"id\": 3,\n        \"senderId\": 4,\n        \"senderName\": \"Expert Hau Test\",\n        \"message\": \"Expert xác nhận đã nhận thông tin và sẽ chỉnh sửa theo yêu cầu\",\n        \"createdAt\": \"2026-12-31T13:36:34.364124\"\n      }\n    ],\n    \"createdAt\": \"2026-12-31T13:35:16.411433\"\n  },\n  \"timestamp\": \"2026-12-31T13:36:51.3598653\"\n}"
             }
           ]
         }
@@ -2470,9 +2530,9 @@
                   ]
                 }
               },
-              "status": "OK",
+              "status": "",
               "code": 200,
-              "_postman_previewlanguage": null,
+              "_postman_previewlanguage": "json",
               "header": [
                 {
                   "key": "Vary",
@@ -2520,7 +2580,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Fri, 18 Dec 2026 13:59:55 GMT"
+                  "value": "Thu, 31 Dec 2026 06:37:10 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -2532,11 +2592,602 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n    \"success\": true,\n    \"message\": \"Success\",\n    \"data\": {\n        \"content\": [\n            {\n                \"id\": 1,\n                \"projectId\": 1,\n                \"projectTitle\": \"Job test Flow 5\",\n                \"createdById\": 2,\n                \"createdByName\": \"Client Hau Test\",\n                \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n                \"status\": \"OPEN\",\n                \"resolution\": null,\n                \"resolvedAt\": null,\n                \"evidences\": [\n                    {\n                        \"id\": 1,\n                        \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n                        \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\",\n                        \"createdAt\": \"2026-12-17T17:04:44.791183\"\n                    },\n                    {\n                        \"id\": 2,\n                        \"fileUrl\": \"https://example.com/late.png\",\n                        \"description\": \"Nộp muộn\",\n                        \"createdAt\": \"2026-12-17T17:04:45.924048\"\n                    }\n                ],\n                \"messages\": [\n                    {\n                        \"id\": 1,\n                        \"senderId\": 4,\n                        \"senderName\": \"Expert Hau Test\",\n                        \"message\": \"Expert xác nhận đã nhận thông tin và sẽ chỉnh sửa theo yêu cầu\",\n                        \"createdAt\": \"2026-12-17T17:04:44.909625\"\n                    }\n                ],\n                \"createdAt\": \"2026-12-17T17:04:44.453862\"\n            }\n        ],\n        \"currentPage\": 0,\n        \"pageSize\": 10,\n        \"totalElements\": 1,\n        \"totalPages\": 1,\n        \"first\": true,\n        \"last\": true\n    },\n    \"timestamp\": \"2026-12-18T20:59:55.300801\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": {\n    \"content\": [\n      {\n        \"id\": 3,\n        \"projectId\": 1,\n        \"projectTitle\": \"Job test Flow 5\",\n        \"createdById\": 2,\n        \"createdByName\": \"Client Hau Test\",\n        \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n        \"status\": \"RESOLVED\",\n        \"resolution\": \"Đã xem xét bằng chứng và xử lý tranh chấp\",\n        \"resolvedAt\": \"2026-12-31T13:36:51.338665\",\n        \"evidences\": [\n          {\n            \"id\": 4,\n            \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n            \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\",\n            \"createdAt\": \"2026-12-31T13:36:09.713598\"\n          }\n        ],\n        \"messages\": [\n          {\n            \"id\": 3,\n            \"senderId\": 4,\n            \"senderName\": \"Expert Hau Test\",\n            \"message\": \"Expert xác nhận đã nhận thông tin và sẽ chỉnh sửa theo yêu cầu\",\n            \"createdAt\": \"2026-12-31T13:36:34.364124\"\n          }\n        ],\n        \"createdAt\": \"2026-12-31T13:35:16.411433\"\n      },\n      {\n        \"id\": 2,\n        \"projectId\": 1,\n        \"projectTitle\": \"Job test Flow 5\",\n        \"createdById\": 2,\n        \"createdByName\": \"Client Hau Test\",\n        \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n        \"status\": \"RESOLVED\",\n        \"resolution\": \"Đã xem xét bằng chứng và xử lý tranh chấp\",\n        \"resolvedAt\": \"2026-12-24T22:14:13.335078\",\n        \"evidences\": [\n          {\n            \"id\": 3,\n            \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n            \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\",\n            \"createdAt\": \"2026-12-24T22:10:45.455428\"\n          }\n        ],\n        \"messages\": [\n          {\n            \"id\": 2,\n            \"senderId\": 4,\n            \"senderName\": \"Expert Hau Test\",\n            \"message\": \"Expert xác nhận đã nhận thông tin và sẽ chỉnh sửa theo yêu cầu\",\n            \"createdAt\": \"2026-12-24T22:11:37.263495\"\n          }\n        ],\n        \"createdAt\": \"2026-12-24T22:07:49.949301\"\n      },\n      {\n        \"id\": 1,\n        \"projectId\": 1,\n        \"projectTitle\": \"Job test Flow 5\",\n        \"createdById\": 2,\n        \"createdByName\": \"Client Hau Test\",\n        \"reason\": \"Sản phẩm bàn giao không đúng yêu cầu ban đầu\",\n        \"status\": \"RESOLVED\",\n        \"resolution\": \"Đã xem xét bằng chứng và xử lý tranh chấp\",\n        \"resolvedAt\": \"2026-12-24T22:03:49.458207\",\n        \"evidences\": [\n          {\n            \"id\": 1,\n            \"fileUrl\": \"https://example.com/evidence/bien-ban-ban-giao.png\",\n            \"description\": \"Ảnh chụp sản phẩm bàn giao sai yêu cầu\",\n            \"createdAt\": \"2026-12-17T17:04:44.791183\"\n          },\n          {\n            \"id\": 2,\n            \"fileUrl\": \"https://example.com/late.png\",\n            \"description\": \"Nộp muộn\",\n            \"createdAt\": \"2026-12-17T17:04:45.924048\"\n          }\n        ],\n        \"messages\": [\n          {\n            \"id\": 1,\n            \"senderId\": 4,\n            \"senderName\": \"Expert Hau Test\",\n            \"message\": \"Expert xác nhận đã nhận thông tin và sẽ chỉnh sửa theo yêu cầu\",\n            \"createdAt\": \"2026-12-17T17:04:44.909625\"\n          }\n        ],\n        \"createdAt\": \"2026-12-17T17:04:44.453862\"\n      }\n    ],\n    \"currentPage\": 0,\n    \"pageSize\": 10,\n    \"totalElements\": 3,\n    \"totalPages\": 1,\n    \"first\": true,\n    \"last\": true\n  },\n  \"timestamp\": \"2026-12-31T13:37:10.8717579\"\n}"
             }
           ]
         }
       ]
+    },
+    {
+      "name": "6. Negative - Sprint 3",
+      "item": [
+        {
+          "name": "F5-N01 POST /api/payments/deposit - Client khác nạp tiền (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 403', function () { pm.response.to.have.status(403); });",
+                  "pm.test('Response success = false', function () { pm.expect(pm.response.json().success).to.eql(false); });"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/projects/client',method:'GET',header:{'Authorization':'Bearer '+pm.environment.get('clientToken')}},function(e,r){if(!e){var j=r.json();var d=(j&&j.data)?j.data:j;var a=Array.isArray(d)?d:[];var m=0;a.forEach(function(x){if(x.id>m){m=x.id;}});if(m>0){pm.variables.set('projectId',m);}}});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{client2Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"amount\": 1000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/deposit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "deposit"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "F5-N01 POST /api/payments/deposit - Client khác nạp tiền (403)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"amount\": 1000\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/payments/deposit",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "payments",
+                    "deposit"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "0"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, no-store, max-age=0, must-revalidate"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Expires",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "DENY"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 31 Dec 2026 06:53:20 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Bạn không phải chủ Project này nên không thể nạp tiền hoặc giải ngân\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "F5-N02 PUT /api/payments/release - Client khác giải ngân (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 403', function () { pm.response.to.have.status(403); });",
+                  "pm.test('Response success = false', function () { pm.expect(pm.response.json().success).to.eql(false); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{client2Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"{{paymentId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/release",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "release"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "F5-N02 PUT /api/payments/release - Client khác giải ngân (403)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"paymentId\": \"{{paymentId}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/payments/release",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "payments",
+                    "release"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "0"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, no-store, max-age=0, must-revalidate"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Expires",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "DENY"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 31 Dec 2026 06:53:59 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Bạn không phải chủ Project này nên không thể nạp tiền hoặc giải ngân\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "F5-N03 PUT /api/disputes/{id}/resolve - Hoàn nhầm Payment Project khác (422)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 422', function () { pm.response.to.have.status(422); });",
+                  "pm.test('Đúng lý do: Payment không thuộc Project', function () { pm.expect(pm.response.json().message).to.include('không thuộc Project'); });",
+                  "pm.sendRequest({ url: pm.environment.get('baseUrl') + '/api/disputes/' + pm.variables.get('disputeId') + '/resolve', method: 'PUT',",
+                  "  header: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + pm.environment.get('adminToken') },",
+                  "  body: { mode: 'raw', raw: JSON.stringify({ status: 'RESOLVED', resolution: 'Đóng Dispute sau khi thử KI-21' }) } }, function () {});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const base = pm.environment.get('baseUrl');",
+                  "const auth = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + pm.environment.get('clientToken') };",
+                  "pm.sendRequest({ url: base + '/api/projects/client', method: 'GET', header: auth }, function (e, r) {",
+                  "  const pid = Math.max.apply(null, r.json().data.map(function (p) { return p.id; }));",
+                  "  pm.sendRequest({ url: base + '/api/disputes', method: 'POST', header: auth,",
+                  "    body: { mode: 'raw', raw: JSON.stringify({ projectId: pid, reason: 'Dispute để thử KI-21' }) } }, function (e2, r2) {",
+                  "    pm.variables.set('disputeId', r2.json().data.id);",
+                  "  });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"RESOLVED\",\n  \"resolution\": \"Thử hoàn nhầm tiền của Project khác\",\n  \"refundAmount\": 1000,\n  \"paymentId\": {{otherPaymentId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/disputes/{{disputeId}}/resolve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "disputes",
+                "{{disputeId}}",
+                "resolve"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "F5-N03 PUT /api/disputes/{id}/resolve - Hoàn nhầm Payment Project khác (422)",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"RESOLVED\",\n  \"resolution\": \"Thử hoàn nhầm tiền của Project khác\",\n  \"refundAmount\": 1000,\n  \"paymentId\": {{otherPaymentId}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/disputes/{{disputeId}}/resolve",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "disputes",
+                    "{{disputeId}}",
+                    "resolve"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "0"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, no-store, max-age=0, must-revalidate"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Expires",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "DENY"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Thu, 31 Dec 2026 07:10:52 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Payment không thuộc Project đang tranh chấp\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Data-driven - Sprint 3",
+      "item": [
+        {
+          "name": "F5-DD Chạy theo flow5-data.json",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const row = pm.iterationData.toObject();",
+                  "if (!row.caseId) { pm.execution.skipRequest(); }",
+                  "const input = Object.assign({}, row.input);",
+                  "const base = pm.environment.get('baseUrl');",
+                  "pm.request.method = row.method;",
+                  "pm.variables.set('ddToken', pm.environment.get(row.tokenVar));",
+                  "function chuanBi(id) {",
+                  "  delete input.disputeId;",
+                  "  pm.variables.set('ddPath', row.endpoint.replace('{id}', id));",
+                  "  pm.variables.set('ddBody', JSON.stringify(input));",
+                  "}",
+                  "if (input.disputeId === 'AUTO') {",
+                  "  pm.sendRequest({ url: base + '/api/disputes', method: 'POST',",
+                  "    header: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + pm.environment.get('clientToken') },",
+                  "    body: { mode: 'raw', raw: JSON.stringify({ projectId: input.projectId, reason: 'Dispute cho ' + row.caseId }) } },",
+                  "    function (e, r) {",
+                  "      const id = r.json().data.id;",
+                  "      pm.variables.set('ddDisputeId', id);",
+                  "      delete input.projectId;",
+                  "      chuanBi(id);",
+                  "    });",
+                  "} else { chuanBi(''); }"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const row = pm.iterationData.toObject();",
+                  "pm.test('[' + row.caseId + '] Status = ' + row.expectedStatus, function () { pm.response.to.have.status(row.expectedStatus); });",
+                  "if (row.expectedField) {",
+                  "  pm.test('[' + row.caseId + '] Có trường ' + row.expectedField, function () { pm.expect(pm.response.json()).to.have.nested.property(row.expectedField); });",
+                  "}",
+                  "if (pm.variables.get('ddDisputeId')) {",
+                  "  pm.sendRequest({ url: pm.environment.get('baseUrl') + '/api/disputes/' + pm.variables.get('ddDisputeId') + '/resolve', method: 'PUT',",
+                  "    header: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + pm.environment.get('adminToken') },",
+                  "    body: { mode: 'raw', raw: JSON.stringify({ status: 'RESOLVED', resolution: 'Đóng Dispute sau khi thử ' + row.caseId }) } }, function () {});",
+                  "  pm.variables.unset('ddDisputeId');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ddToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{{ddBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{ddPath}}",
+              "host": [
+                "{{baseUrl}}{{ddPath}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "exec": [
+          "pm.test('Thời gian phản hồi < 2000ms', function () {",
+          "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+          "});"
+        ],
+        "type": "text/javascript"
+      }
     }
   ]
 }
