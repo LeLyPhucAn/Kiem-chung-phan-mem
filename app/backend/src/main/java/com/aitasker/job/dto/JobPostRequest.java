@@ -4,8 +4,9 @@ import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.Setter;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -14,6 +15,7 @@ import java.time.LocalDate;
 @Setter
 public class JobPostRequest {
     @NotBlank(message = "Tiêu đề không được để trống")
+    @Size(max = 255, message = "Tiêu đề không được vượt quá 255 ký tự")
     private String title;
 
     @NotBlank(message = "Mô tả không được để trống")
@@ -30,5 +32,6 @@ public class JobPostRequest {
     private LocalDate deadline;
 
     @NotBlank(message = "Kỹ năng yêu cầu không được để trống")
+    @Size(max = 255, message = "Kỹ năng yêu cầu không được vượt quá 255 ký tự")
     private String requiredSkills;
 }

@@ -5,11 +5,13 @@ import com.aitasker.common.response.PageResponse;
 import com.aitasker.proposal.dto.request.ProposalRequestDTO;
 import com.aitasker.proposal.dto.response.ProposalResponseDTO;
 import com.aitasker.proposal.service.ProposalService;
+import com.aitasker.security.userdetails.CustomUserDetails;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
-import com.aitasker.security.userdetails.CustomUserDetails;
+
 import java.util.List;
 
 @RestController
@@ -24,8 +26,9 @@ public class ProposalController {
         return userDetails.getUser().getId();
     }
 
-    // API 1: Nộp đề xuất mới
+    // API 1: Nộp đề xuất mới (KI-09: chỉ EXPERT)
     @PostMapping
+    @PreAuthorize("hasRole('EXPERT')")
     public ApiResponse<ProposalResponseDTO> createProposal(
             @Valid @RequestBody ProposalRequestDTO request,
             Authentication authentication) {
@@ -34,25 +37,33 @@ public class ProposalController {
         return ApiResponse.success("Nộp đề xuất thành công", response);
     }
 
-    // API 2: Xem danh sách đề xuất của một công việc
+    // API 2: Xem danh sách đề xuất của một công việc (KI-08: chỉ chủ Job hoặc ADMIN)
     @GetMapping("/job/{jobId}")
     public ApiResponse<PageResponse<ProposalResponseDTO>> getProposalsByJob(
             @PathVariable Long jobId,
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-        PageResponse<ProposalResponseDTO> response = proposalService.getProposalsByJob(jobId, page, size);
+            @RequestParam(defaultValue = "10") int size,
+            Authentication authentication) {
+        Long currentUserId = getCurrentUserId(authentication);
+        PageResponse<ProposalResponseDTO> response = proposalService.getProposalsByJob(jobId, page, size, currentUserId);
         return ApiResponse.success("Lấy danh sách đề xuất thành công", response);
     }
 
+    // KI-09: Chỉ EXPERT xem danh sách đề xuất của chính mình
     @GetMapping("/me")
+    @PreAuthorize("hasRole('EXPERT')")
     public ApiResponse<List<ProposalResponseDTO>> getMyProposals(Authentication authentication) {
         Long expertId = getCurrentUserId(authentication);
         return ApiResponse.success("Lấy danh sách đề xuất của chuyên gia", proposalService.getMyProposals(expertId));
     }
 
+    // KI-08: Chỉ chủ Job, chuyên gia nộp đề xuất hoặc ADMIN được xem chi tiết
     @GetMapping("/{id}")
-    public ApiResponse<ProposalResponseDTO> getById(@PathVariable Long id) {
-        return ApiResponse.success("Lấy chi tiết đề xuất thành công", proposalService.getById(id));
+    public ApiResponse<ProposalResponseDTO> getById(
+            @PathVariable Long id,
+            Authentication authentication) {
+        Long currentUserId = getCurrentUserId(authentication);
+        return ApiResponse.success("Lấy chi tiết đề xuất thành công", proposalService.getById(id, currentUserId));
     }
 
     // API 3: Client chấp nhận đề xuất

@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -21,6 +22,7 @@ public class ProposalRequestDTO {
     private BigDecimal bidAmount;
 
     @NotBlank(message = "Thư giới thiệu không được để trống")
+    @Size(max = 5000, message = "Thư giới thiệu không được vượt quá 5000 ký tự")
     private String coverLetter;
 
     @NotNull(message = "Thời gian hoàn thành không được để trống")
