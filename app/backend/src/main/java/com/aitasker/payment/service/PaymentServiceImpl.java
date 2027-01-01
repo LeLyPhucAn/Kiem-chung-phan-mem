@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.aitasker.exception.BadRequestException;
+import com.aitasker.exception.ForbiddenException;
 import com.aitasker.exception.ResourceNotFoundException;
 import com.aitasker.milestone.entity.Milestone;
 import com.aitasker.milestone.repository.MilestoneRepository;
@@ -40,6 +41,7 @@ public class PaymentServiceImpl implements PaymentService {
         // 1. Kiểm tra project tồn tại
         Project project = projectRepository.findById(request.getProjectId())
                 .orElseThrow(() -> new ResourceNotFoundException("Project không tìm thấy"));
+                        checkProjectOwner(project, clientId);
 
         // 2. Kiểm tra Milestone nếu có
         Milestone milestone = null;
@@ -53,6 +55,7 @@ public class PaymentServiceImpl implements PaymentService {
                 .project(project)
                 .milestone(milestone)
                 .amount(request.getAmount())
+                .remainingAmount(request.getAmount())
                 .status(PaymentStatus.HELD)
                 .transactionRef("TXN-" + System.currentTimeMillis())
                 .build();
@@ -78,6 +81,7 @@ public class PaymentServiceImpl implements PaymentService {
         // 1. Tìm Payment
         Payment payment = paymentRepository.findById(request.getPaymentId())
                 .orElseThrow(() -> new ResourceNotFoundException("Payment không tìm thấy"));
+                        checkProjectOwner(payment.getProject(), clientId);
 
         // 2. Chỉ release khi đang HELD
         if (payment.getStatus() != PaymentStatus.HELD) {
@@ -154,5 +158,12 @@ public class PaymentServiceImpl implements PaymentService {
     @Transactional(readOnly = true)
     public List<Transaction> getAllTransactions() {
         return transactionRepository.findAll();
+    }
+
+        // Chỉ Client chủ Project mới được nạp tiền / giải ngân (BR-17)
+    private void checkProjectOwner(Project project, Long clientId) {
+        if (!project.getClient().getId().equals(clientId)) {
+            throw new ForbiddenException("Bạn không phải chủ Project này nên không thể nạp tiền hoặc giải ngân");
+        }
     }
 }
