@@ -2,12 +2,14 @@ package com.aitasker.audit.service;
 
 import com.aitasker.audit.entity.AuditLog;
 import com.aitasker.audit.repository.AuditLogRepository;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.security.Principal;
 import java.time.LocalDateTime;
 
 @Service
@@ -25,6 +27,11 @@ public class AuditLogService {
                 .ipAddress(ipAddress != null ? ipAddress : "UNKNOWN")
                 .build();
         auditLogRepository.save(auditLog);
+    }
+
+    @Transactional
+    public void logAdminAction(String action, String details, Principal actor, HttpServletRequest request) {
+        log(action, details, actor.getName(), request.getRemoteAddr());
     }
 
     public Page<AuditLog> getLogs(String searchEmail, String searchAction, Pageable pageable) {

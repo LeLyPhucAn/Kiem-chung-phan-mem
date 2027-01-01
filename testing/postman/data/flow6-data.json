@@ -7,30 +7,186 @@
     "endpoint": "/api/notifications",
     "input": {},
     "expectedStatus": 200,
-    "expectedField": "data"
+    "expectedField": "isRead"
   },
   {
     "caseId": "F6-DATA-02",
-    "description": "KI-24: Gửi tin nhắn với nội dung rỗng",
+    "description": "KI-24: Gửi tin nhắn nội dung rỗng, không broadcast và không lưu",
     "type": "negative",
-    "method": "POST",
-    "endpoint": "/api/messages",
+    "method": "STOMP SEND",
+    "endpoint": "/app/chat.send",
     "input": {
-      "projectId": "REPLACE_WITH_PROJECT_ID",
-      "receiverId": "REPLACE_WITH_RECEIVER_ID",
+      "projectId": "{{projectId}}",
+      "receiverId": "{{expertId}}",
       "content": ""
     },
-    "expectedStatus": 400,
+    "expectedStatus": null,
     "expectedField": ""
   },
   {
     "caseId": "F6-DATA-03",
-    "description": "RBAC: Tài khoản CLIENT gọi API quản trị người dùng",
+    "description": "RBAC: CLIENT gọi API quản trị người dùng",
     "type": "negative",
     "method": "GET",
     "endpoint": "/api/admin/users",
     "input": {},
     "expectedStatus": 403,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F6-DATA-04",
+    "description": "RBAC: EXPERT gọi API dashboard quản trị",
+    "type": "negative",
+    "method": "GET",
+    "endpoint": "/api/admin/dashboard",
+    "input": {},
+    "expectedStatus": 403,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F6-DATA-05",
+    "description": "RBAC: CLIENT gọi API audit logs",
+    "type": "negative",
+    "method": "GET",
+    "endpoint": "/api/admin/audit-logs",
+    "input": {},
+    "expectedStatus": 403,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F6-DATA-06",
+    "description": "RBAC: CLIENT khóa tài khoản người dùng",
+    "type": "negative",
+    "method": "PUT",
+    "endpoint": "/api/admin/users/{victimId}/ban",
+    "input": {
+      "victimId": "{{victimId}}"
+    },
+    "expectedStatus": 403,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F6-DATA-07",
+    "description": "RBAC: CLIENT xóa Job bằng API quản trị",
+    "type": "negative",
+    "method": "DELETE",
+    "endpoint": "/api/admin/jobs/{jobId}",
+    "input": {
+      "jobId": "{{jobId}}"
+    },
+    "expectedStatus": 403,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F6-DATA-08",
+    "description": "RBAC: CLIENT gọi API gửi email test",
+    "type": "negative",
+    "method": "POST",
+    "endpoint": "/api/email/test",
+    "input": {
+      "to": "{{emailTo}}",
+      "subject": "[Flow6] RBAC",
+      "body": "RBAC"
+    },
+    "expectedStatus": 403,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F6-DATA-09",
+    "description": "Không gửi token khi gọi API quản trị",
+    "type": "negative",
+    "method": "GET",
+    "endpoint": "/api/admin/users",
+    "input": {},
+    "expectedStatus": 401,
+    "expectedField": ""
+  },
+  {
+    "caseId": "F6-DATA-10",
+    "description": "Gửi email test với body rỗng",
+    "type": "negative",
+    "method": "POST",
+    "endpoint": "/api/email/test",
+    "input": {
+      "to": "{{emailTo}}",
+      "subject": "[Flow6] RBAC",
+      "body": ""
+    },
+    "expectedStatus": 400,
+    "expectedField": "body"
+  },
+  {
+    "caseId": "F6-DATA-11",
+    "description": "BR-27: Người ngoài Project xem lịch sử chat",
+    "type": "negative",
+    "method": "GET",
+    "endpoint": "/api/messages/project/{projectId}",
+    "input": {
+      "projectId": "{{projectId}}"
+    },
+    "expectedStatus": 403,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F6-DATA-12",
+    "description": "Đánh dấu đã đọc thông báo của người khác",
+    "type": "negative",
+    "method": "PUT",
+    "endpoint": "/api/notifications/{id}/read",
+    "input": {
+      "id": "{{notificationId}}"
+    },
+    "expectedStatus": 403,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F6-DATA-13",
+    "description": "BR-27: Người ngoài Project gửi tin nhắn, không broadcast và không lưu",
+    "type": "negative",
+    "method": "STOMP SEND",
+    "endpoint": "/app/chat.send",
+    "input": {
+      "projectId": "{{projectId}}",
+      "receiverId": "{{expertId}}",
+      "content": "outsider"
+    },
+    "expectedStatus": null,
+    "expectedField": ""
+  },
+  {
+    "caseId": "F6-DATA-14",
+    "description": "KI-24: receiverId ngoài Project, không broadcast và không lưu",
+    "type": "negative",
+    "method": "STOMP SEND",
+    "endpoint": "/app/chat.send",
+    "input": {
+      "projectId": "{{projectId}}",
+      "receiverId": "{{victimId}}",
+      "content": "wrong receiver"
+    },
+    "expectedStatus": null,
+    "expectedField": ""
+  },
+  {
+    "caseId": "F6-DATA-15",
+    "description": "KI-22: Người ngoài Project subscribe kênh Project bị từ chối",
+    "type": "negative",
+    "method": "STOMP SUBSCRIBE",
+    "endpoint": "/topic/projects/{projectId}",
+    "input": {
+      "projectId": "{{projectId}}"
+    },
+    "expectedStatus": null,
+    "expectedField": ""
+  },
+  {
+    "caseId": "F6-DATA-16",
+    "description": "KI-22: Subscribe wildcard bị từ chối",
+    "type": "negative",
+    "method": "STOMP SUBSCRIBE",
+    "endpoint": "/topic/**",
+    "input": {},
+    "expectedStatus": null,
     "expectedField": ""
   }
 ]
