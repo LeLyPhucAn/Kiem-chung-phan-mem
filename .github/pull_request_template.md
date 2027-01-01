@@ -4,7 +4,7 @@
 - **Thuộc Sprint:**
   - [ ] Sprint 1 – Setup, SRS v1.0 & Postman 98 API (`v0.1.0`)
   - [ ] Sprint 2 – CI, Postman 106/106 & FTR SRS v1.1 (`v0.2.0`)
-  - [ ] Sprint 3 – Kiểm thử tĩnh bằng công cụ / API Automation (`v0.3.0`)
+  - [ ] Sprint 3 – Fix API theo SRS v1.1, Retest Postman + Data File .json, Screen Flow, SonarQube & CodeceptJS (`v0.3.0`)
   - [ ] Sprint 4 – Thiết kế & Thực thi Test Case Hộp đen & Bug Report (`v0.4.0`)
   - [ ] Sprint 5 – Kiểm thử Hộp trắng (JUnit 5 & JaCoCo) (`v0.5.0`)
   - [ ] Sprint 6 – Kiểm thử Frontend UI Manual & Bug Report (`v0.6.0`)

@@ -6,11 +6,14 @@ import com.aitasker.auth.dto.AuthResponse;
 import com.aitasker.auth.dto.LoginRequest;
 import com.aitasker.auth.dto.RegisterRequest;
 import com.aitasker.common.enums.Role;
+import com.aitasker.common.enums.UserStatus;
+import com.aitasker.exception.ForbiddenException;
 import com.aitasker.expert.repository.ExpertProfileRepository;
 import com.aitasker.security.jwt.JwtService;
 import com.aitasker.user.entity.User;
 import com.aitasker.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.aitasker.audit.service.AuditLogService;
@@ -39,8 +42,13 @@ public class AuthServiceImpl implements AuthService {
     private final AnalyticsService analyticsService;
     private final PasswordResetService passwordResetService;
 
+    // KI-05: mac dinh khong tin header X-Forwarded-For de tranh gia mao IP ne khoa brute-force
+    @Value("${app.security.trust-forwarded-header:false}")
+    private boolean trustForwardedHeader;
 
 
+
+    // Dang ky tai khoan CLIENT hoac EXPERT va tao ho so Expert neu can
     @Override
     public AuthResponse register(RegisterRequest request) {
         if (userRepository.existsByEmail(request.getEmail())) {
@@ -59,11 +67,7 @@ public class AuthServiceImpl implements AuthService {
             throw new IllegalArgumentException("Role không hợp lệ. Phải là CLIENT hoặc EXPERT");
         }
 
-        // Trước đây Role.valueOf(...) cho qua cả "ADMIN" vì Role enum có
-        // giá trị đó -> bất kỳ ai cũng tự đăng ký được tài khoản ADMIN qua
-        // API public. Chặn tường minh: API đăng ký công khai chỉ tạo được
-        // CLIENT hoặc EXPERT. Tài khoản ADMIN phải được tạo bằng cách khác
-        // (seed dữ liệu, migration, hoặc một API admin-only riêng).
+        // Chi cho phep tu dang ky CLIENT hoac EXPERT, chan tu tao ADMIN
         if (requestedRole != Role.CLIENT && requestedRole != Role.EXPERT) {
             throw new IllegalArgumentException("Role không hợp lệ. Phải là CLIENT hoặc EXPERT");
         }
@@ -87,21 +91,23 @@ public class AuthServiceImpl implements AuthService {
                 .build();
     }
 
+    // Xac thuc dang nhap, kiem tra brute-force va cap access/refresh token
     @Override
     public AuthResponse login(LoginRequest request) {
         ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         String ipAddress = "UNKNOWN";
         if (attributes != null) {
             HttpServletRequest req = attributes.getRequest();
-            String xff = req.getHeader("X-Forwarded-For");
-            if (xff != null && !xff.isEmpty()) {
-                ipAddress = xff.split(",")[0].trim();
+            // KI-05: chi doc X-Forwarded-For khi bat cau hinh tin cay proxy
+            if (trustForwardedHeader) {
+                String xff = req.getHeader("X-Forwarded-For");
+                ipAddress = (xff != null && !xff.isEmpty()) ? xff.split(",")[0].trim() : req.getRemoteAddr();
             } else {
                 ipAddress = req.getRemoteAddr();
             }
         }
 
-        // 1. Kiểm tra khóa đăng nhập do brute force
+        // Kiem tra khoa dang nhap do sai mat khau nhieu lan
         if (loginAttemptService.isBlocked(request.getEmail())) {
             throw new IllegalArgumentException("Tài khoản này đang bị khóa tạm thời do đăng nhập sai nhiều lần. Vui lòng quay lại sau 15 phút!");
         }
@@ -124,14 +130,20 @@ public class AuthServiceImpl implements AuthService {
             throw new IllegalArgumentException("Email hoặc mật khẩu không đúng!");
         }
 
-        // Đăng nhập thành công -> Reset đếm lỗi
+        // KI-03: chan tai khoan BANNED/SUSPENDED/INACTIVE dang nhap (tra ve 403 Forbidden)
+        if (user.getStatus() != UserStatus.ACTIVE) {
+            auditLogService.log("LOGIN_FAILED", "Tai khoan khong hoat dong: " + user.getStatus(), user.getEmail(), ipAddress);
+            throw new ForbiddenException("Tai khoan cua ban dang bi khoa hoac cam hoat dong!");
+        }
+
+        // Xoa bo dem dang nhap sai sau khi xac thuc hop le
         loginAttemptService.loginSucceeded(request.getEmail());
         loginAttemptService.loginSucceeded(ipAddress);
 
         com.aitasker.security.userdetails.CustomUserDetails userDetails = new com.aitasker.security.userdetails.CustomUserDetails(user);
         String jwtToken = jwtService.generateToken(userDetails);
 
-        // Tạo & Lưu Refresh Token
+        // Tao va luu refresh token theo tuy chon rememberMe
         boolean rememberMe = request.getRememberMe() != null && request.getRememberMe();
         String refreshToken = createAndSaveRefreshToken(user, rememberMe);
 
@@ -145,6 +157,7 @@ public class AuthServiceImpl implements AuthService {
                 .build();
     }
 
+    // Cap access token moi tu refresh token con han va chua bi thu hoi
     @Override
     public AuthResponse refresh(String refreshTokenStr) {
         RefreshToken refreshToken = refreshTokenRepository.findByToken(refreshTokenStr)
@@ -155,7 +168,16 @@ public class AuthServiceImpl implements AuthService {
             throw new IllegalArgumentException("Refresh token đã hết hạn! Vui lòng đăng nhập lại.");
         }
 
+        // KI-36: chan refresh token da bi thu hoi (revoked) sinh JWT moi
+        if (Boolean.TRUE.equals(refreshToken.getRevoked())) {
+            throw new IllegalArgumentException("Refresh token da bi thu hoi! Vui long dang nhap lai.");
+        }
+
         com.aitasker.user.entity.User user = refreshToken.getUser();
+        // KI-03: chan lam moi token neu tai khoan khong con trang thai ACTIVE
+        if (user.getStatus() != UserStatus.ACTIVE) {
+            throw new ForbiddenException("Tai khoan cua ban dang bi khoa hoac cam hoat dong!");
+        }
         com.aitasker.security.userdetails.CustomUserDetails userDetails = new com.aitasker.security.userdetails.CustomUserDetails(user);
         String newAccessToken = jwtService.generateToken(userDetails);
 
@@ -166,27 +188,30 @@ public class AuthServiceImpl implements AuthService {
                 .build();
     }
 
+    // Dang xuat va xoa refresh token trong database
     @Override
     @org.springframework.transaction.annotation.Transactional
     public void logout(String refreshTokenStr) {
         refreshTokenRepository.deleteByToken(refreshTokenStr);
     }
 
+    // Gui yeu cau dat lai mat khau qua email
     @Override
     public void forgotPassword(com.aitasker.auth.dto.ForgotPasswordRequest request) {
         passwordResetService.forgotPassword(request.getEmail());
     }
 
+    // Cap nhat mat khau moi bang reset token
     @Override
     public void resetPassword(com.aitasker.auth.dto.ResetPasswordRequest request) {
         passwordResetService.resetPassword(request.getToken(), request.getNewPassword());
     }
 
+    // Tao refresh token moi va xoa token cu cua cung tai khoan
     private String createAndSaveRefreshToken(com.aitasker.user.entity.User user, boolean rememberMe) {
-        // Thu hồi token cũ nếu có
         refreshTokenRepository.findByUser(user).ifPresent(refreshTokenRepository::delete);
 
-        // rememberMe = 30 ngày, ngược lại = 24 giờ
+        // rememberMe = 30 ngay, mac dinh = 24 gio
         long expirationMs = rememberMe ? 2592000000L : 86400000L;
         RefreshToken refreshToken = RefreshToken.builder()
                 .user(user)

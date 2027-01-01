@@ -17,15 +17,17 @@ import java.util.concurrent.atomic.AtomicInteger;
 @Component
 public class RateLimitFilter extends OncePerRequestFilter {
 
-    private static final int MAX_REQUESTS_PER_MINUTE = 100;
+    // KI-35: cho phep cau hinh gioi han request/phut (mac dinh 100) de khong chan 429 khi chay Newman 106+ API local
+    @Value("${app.security.rate-limit-per-minute:100}")
+    private int maxRequestsPerMinute = 100;
     private static final long WINDOW_MILLIS = 60_000;
     private final ConcurrentHashMap<String, RequestCounter> limitCache = new ConcurrentHashMap<>();
 
-    // Chỉ tin header X-Forwarded-For khi ứng dụng thực sự chạy sau reverse proxy đáng tin cậy
-    // (Nginx/Load Balancer); nếu không, client có thể tự set header này để giả IP và né rate limit.
+    // Chi doc X-Forwarded-For khi bat cau hinh tin cay proxy
     @Value("${app.security.trust-forwarded-header:false}")
     private boolean trustForwardedHeader;
 
+    // Dem request theo IP trong cua so 1 phut va tra 429 neu vuot nguong
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
@@ -42,7 +44,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
             }
         });
 
-        if (counter.count.get() > MAX_REQUESTS_PER_MINUTE) {
+        if (counter.count.get() > maxRequestsPerMinute) {
             log.warn("Rate limit exceeded for IP: {}", ip);
             response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
             response.setContentType("application/json;charset=UTF-8");
@@ -53,6 +55,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 
+    // Lay IP client theo cau hinh proxy
     private String getClientIp(HttpServletRequest request) {
         if (trustForwardedHeader) {
             String xff = request.getHeader("X-Forwarded-For");
@@ -63,7 +66,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
         return request.getRemoteAddr();
     }
 
-    // Dọn các entry đã hết hạn window để tránh limitCache phình to vô hạn khi server chạy lâu dài
+    // Xoa cac entry het han trong limitCache dinh ky
     @Scheduled(fixedRate = 5 * WINDOW_MILLIS)
     void cleanupExpiredEntries() {
         long now = System.currentTimeMillis();

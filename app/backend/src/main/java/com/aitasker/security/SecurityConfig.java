@@ -37,13 +37,13 @@ public class SecurityConfig {
     @Value("${app.cors.allowed-origins:http://localhost:3000,http://localhost:5173}")
     private java.util.List<String> allowedOrigins;
 
-    // Phuc An: thêm Bean PasswordEncoder.
-    // Mục đích: Cung cấp công cụ cho AuthServiceImpl mã hóa mật khẩu người dùng lúc Register.
+    // Ma hoa mat khau bang BCrypt khi dang ky va kiem tra dang nhap
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+    // Cau hinh CORS cho cac origin frontend duoc phep goi API
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
@@ -55,11 +55,14 @@ public class SecurityConfig {
         configuration.addAllowedMethod("PUT");
         configuration.addAllowedMethod("DELETE");
         configuration.addAllowedMethod("PATCH");
+        // KI-06: bo sung phuong thuc OPTIONS cho CORS preflight request
+        configuration.addAllowedMethod("OPTIONS");
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }
 
+    // Khai bao chuoi filter bao mat, stateless session va phan quyen route
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
@@ -75,8 +78,7 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/actuator/health").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/api/expert/**").hasAnyRole("EXPERT", "ADMIN")
-                        .requestMatchers("/api/client/**").hasAnyRole("CLIENT", "ADMIN")
+                        // KI-07: da go 2 rule sai duong dan /api/expert/** va /api/client/** (phan quyen /api/experts/** dung @PreAuthorize)
 
                         .requestMatchers("/api/users/**")
                         .authenticated()
