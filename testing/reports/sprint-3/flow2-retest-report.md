@@ -33,8 +33,8 @@
 | Positive đạt | 12/12 | 15/15 | |
 | Negative đạt | 0 | 6/6 | 400, 403, 404 |
 | Assertion đạt / lỗi | 12 / 0 | 63 / 0 | HTTP, JSON, dưới 3 giây |
-| Dòng dữ liệu | 0 | 21 | Newman đọc JSON, Desktop dùng dữ liệu tương ứng trong từng request |
-| Phản hồi trung bình | 91 ms | 60 ms | Postman Runner, 02/01/2027 |
+| Dòng dữ liệu | 0 | 21 | Newman chạy đủ 21 dòng |
+| Phản hồi trung bình | 91 ms | 27,9 ms | Newman với JSON, 02/01/2027 |
 
 ## 3. Chi tiết Test Case Positive & Negative đã chạy
 
@@ -64,7 +64,8 @@
 
 ## 4. Minh chứng & Tồn đọng
 
-- [Postman Desktop 63/63](../../evidence/sprint-3/flow2-retest-01.jpg) · [Bảng 21 ca](../../evidence/sprint-3/flow2-retest-02.jpg)
+- Bản khôi phục 12 request gốc tại 95736ae đạt 63/63 với Newman ở cả hai lượt, không dùng file (Project 6) và dùng JSON (Project 7). [Log kiểm thử](../../evidence/sprint-3/flow2-retest.json)
+- Ảnh trước khi khôi phục request gốc · [Postman Desktop 63/63](../../evidence/sprint-3/flow2-retest-01.jpg) · [Bảng 21 ca](../../evidence/sprint-3/flow2-retest-02.jpg)
 - Project 5 COMPLETED, Client 2 và Expert 3. Bản Desktop chuyển tiếp qua localhost:18056 tới backend 8080 để gắn token thử. SQL Server test riêng, không sao chép khóa ngoại và chỉ mục.
 - Đã sửa TC17–18 đọc nhầm projectId của môi trường cũ. Khi chạy lại, dùng project chưa có review và token mới.
 - Review tĩnh [PR #27 của Duy Thái](https://github.com/LeLyPhucAn/Kiem-chung-phan-mem/pull/27) đã merge. Đề xuất kiểm tra role bắt buộc thay vì mặc định CLIENT.
@@ -73,7 +74,7 @@
 
 - 0/12 chuyển từ FAIL sang PASS vì 12 ca gốc đã đạt ở Sprint 2.
 - Kiểm tra lọc điểm và chiều đánh giá theo vai trò. Ba file sửa tại mục 1.
-- TC15–16 từ chối sai chiều, TC17–18 lưu đúng chiều. TC19–21 xác nhận hồ sơ 4 sao đạt ngưỡng 4 và bị loại ở 4,5.
+- TC15–16 từ chối sai chiều, TC17–18 lưu đúng chiều. TC19 xác nhận đánh giá gốc 5 sao. TC20–21 yêu cầu điểm trung bình sau đánh giá từ 4 đến dưới 4,5 (Project 7 đạt 4,4).
 
 ## 6. Checklist tự kiểm tra trước khi mở PR (bắt buộc)
 
@@ -81,5 +82,5 @@
 - [x] Chỉ sửa đúng các file Java được phân công (`git diff --name-only origin/sprint-3-fix-api-postman-tools`).
 - [x] Đã điền đủ 5 mục trong báo cáo này.
 - [x] File `testing/postman/data/flow2-data.json` hợp lệ JSON, có đủ dòng `positive` và `negative`.
-- [x] File `testing/postman/aitasker-flow2.postman_collection.json` đã cập nhật `pm.test` và Example sau khi retest.
+- [x] File `testing/postman/aitasker-flow2.postman_collection.json` giữ nguyên 12 request và Example gốc, bổ sung kiểm tra và 9 ca riêng.
 - [x] Đã lưu ảnh minh chứng tại `testing/evidence/sprint-3/` và dán link vào Mục 4.

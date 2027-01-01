@@ -182,7 +182,11 @@
     "method": "POST",
     "endpoint": "/api/reviews",
     "input": {
-      "direction": "CLIENT_TO_EXPERT"
+      "revieweeId": "{{expertId}}",
+      "projectId": "{{projectId}}",
+      "rating": 5,
+      "comment": "Ban giao dung han, chat luong tot.",
+      "type": "CLIENT_TO_EXPERT"
     },
     "expectedStatus": 200,
     "expectedField": "type"
