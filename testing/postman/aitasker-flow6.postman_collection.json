@@ -601,6 +601,23 @@
                   "pm.test(\"Thông điệp chứa 'BanUser successfully'\", () => pm.expect(msgText).to.include(\"BanUser successfully\"));"
                 ]
               }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// KI-25: ghi lại id audit log mới nhất trước khi Ban/Unban",
+                  "pm.sendRequest({",
+                  "    url: pm.variables.replaceIn(\"{{baseUrl}}/api/admin/audit-logs?page=0&size=1\"),",
+                  "    method: \"GET\",",
+                  "    header: { Authorization: \"Bearer \" + pm.variables.get(\"adminToken\") }",
+                  "}, (e, res) => {",
+                  "    const first = !e && res.code === 200 ? res.json().data.content[0] : null;",
+                  "    pm.environment.set(\"auditBeforeId\", first ? first.id : 0);",
+                  "});"
+                ]
+              }
             }
           ]
         },
@@ -3835,12 +3852,10 @@
                   "pm.test(\"Response là mảng JSON thuần (không bọc ApiResponse)\", () => pm.expect(json).to.be.an(\"array\").that.is.not.empty);",
                   "pm.test(\"Có notification PROPOSAL_CREATED (sinh ở bước Setup)\", () => pm.expect(json.map(n => n.type)).to.include(\"PROPOSAL_CREATED\"));",
                   "pm.test(\"Mỗi item có id, title, content, type, createdAt\", () => json.forEach(n => [\"id\", \"title\", \"content\", \"type\", \"createdAt\"].forEach(k => pm.expect(n).to.have.property(k))));",
-                  "pm.test(\"Cờ đã-đọc là boolean (JSON key: read)\", () => json.forEach(n => pm.expect(typeof (n.read !== undefined ? n.read : n.isRead)).to.eql(\"boolean\")));",
+                  "pm.test(\"[KI-27] Cờ đã đọc là isRead (boolean), không còn khóa read\", () => json.forEach(n => { pm.expect(n.isRead).to.be.a(\"boolean\"); pm.expect(n).to.not.have.property(\"read\"); }));",
                   "pm.test(\"Sắp xếp mới nhất trước\", () => { const t = json.map(n => n.createdAt); pm.expect(t).to.eql([...t].sort().reverse()); });",
-                  "pm.test(\"[Security] Nếu có recipient thì là chính user này và không lộ password\", () => json.forEach(n => {",
-                  "    if (n.recipient) { pm.expect(n.recipient).to.not.have.property(\"password\"); pm.expect(String(n.recipient.email).toLowerCase()).to.eql(String(pm.variables.get(\"clientEmail\")).toLowerCase()); }",
-                  "}));",
-                  "const unread = json.find(n => (n.read !== undefined ? n.read : n.isRead) === false) || json[0];",
+                  "pm.test(\"[KI-27] Trả DTO: không có recipient/password\", () => json.forEach(n => { pm.expect(n).to.not.have.property(\"recipient\"); pm.expect(n).to.not.have.property(\"password\"); }));",
+                  "const unread = json.find(n => n.isRead === false) || json[0];",
                   "const setVar = (k, v) => { pm.collectionVariables.set(k, v); if (pm.environment.name) { pm.environment.set(k, v); } };",
                   "if (unread) { setVar(\"notificationId\", unread.id); }"
                 ]
@@ -4079,7 +4094,8 @@
                   "const json = pm.response.json();",
                   "",
                   "pm.test(\"Trả đúng notification vừa đánh dấu\", () => pm.expect(json.id).to.eql(Number(pm.variables.get(\"notificationId\"))));",
-                  "pm.test(\"Cờ đã-đọc = true\", () => pm.expect(json.read !== undefined ? json.read : json.isRead).to.eql(true));",
+                  "pm.test(\"Cờ đã-đọc = true\", () => pm.expect(json.isRead).to.eql(true));",
+                  "pm.test(\"[KI-27] Trả DTO: không có recipient, không có khóa read\", () => { pm.expect(json).to.not.have.property(\"recipient\"); pm.expect(json).to.not.have.property(\"read\"); });",
                   "pm.sendRequest({",
                   "    url: pm.variables.replaceIn(\"{{baseUrl}}/api/notifications\"),",
                   "    method: \"GET\",",
@@ -4089,7 +4105,7 @@
                   "        pm.expect(e).to.be.null;",
                   "        const n = res.json().find(x => x.id === Number(pm.variables.get(\"notificationId\")));",
                   "        pm.expect(n, \"không thấy notification\").to.be.an(\"object\");",
-                  "        pm.expect(n.read !== undefined ? n.read : n.isRead).to.eql(true);",
+                  "        pm.expect(n.isRead).to.eql(true);",
                   "    });",
                   "});"
                 ]
@@ -4393,6 +4409,513 @@
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "10 Negative & RBAC",
+      "item": [
+        {
+          "name": "F6-N01 401 không token - GET admin/users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Thời gian phản hồi < 5000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(5000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/users",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F6-N02 403 CLIENT - GET admin/users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Thời gian phản hồi < 5000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+                  "pm.test(\"Content-Type là application/json\", () => pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.include(\"application/json\"));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success = false\", () => pm.expect(json.success).to.eql(false));",
+                  "pm.test(\"message = Forbidden\", () => pm.expect(json.message).to.eql(\"Forbidden\"));",
+                  "pm.test(\"Không trả dữ liệu nghiệp vụ\", () => pm.expect(json.data).to.not.be.ok);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/users",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F6-N03 403 EXPERT - GET admin/dashboard",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Thời gian phản hồi < 5000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+                  "pm.test(\"Content-Type là application/json\", () => pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.include(\"application/json\"));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success = false\", () => pm.expect(json.success).to.eql(false));",
+                  "pm.test(\"message = Forbidden\", () => pm.expect(json.message).to.eql(\"Forbidden\"));",
+                  "pm.test(\"Không trả dữ liệu nghiệp vụ\", () => pm.expect(json.data).to.not.be.ok);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/dashboard",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{expertToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F6-N04 403 CLIENT - GET admin/audit-logs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Thời gian phản hồi < 5000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+                  "pm.test(\"Content-Type là application/json\", () => pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.include(\"application/json\"));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success = false\", () => pm.expect(json.success).to.eql(false));",
+                  "pm.test(\"message = Forbidden\", () => pm.expect(json.message).to.eql(\"Forbidden\"));",
+                  "pm.test(\"Không trả dữ liệu nghiệp vụ\", () => pm.expect(json.data).to.not.be.ok);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/audit-logs",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F6-N05 403 CLIENT - PUT ban user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Thời gian phản hồi < 5000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+                  "pm.test(\"Content-Type là application/json\", () => pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.include(\"application/json\"));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success = false\", () => pm.expect(json.success).to.eql(false));",
+                  "pm.test(\"message = Forbidden\", () => pm.expect(json.message).to.eql(\"Forbidden\"));",
+                  "pm.test(\"Không trả dữ liệu nghiệp vụ\", () => pm.expect(json.data).to.not.be.ok);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/users/999999999/ban",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F6-N06 403 CLIENT - DELETE admin job",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Thời gian phản hồi < 5000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+                  "pm.test(\"Content-Type là application/json\", () => pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.include(\"application/json\"));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success = false\", () => pm.expect(json.success).to.eql(false));",
+                  "pm.test(\"message = Forbidden\", () => pm.expect(json.message).to.eql(\"Forbidden\"));",
+                  "pm.test(\"Không trả dữ liệu nghiệp vụ\", () => pm.expect(json.data).to.not.be.ok);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/jobs/999999999",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F6-N07 403 CLIENT - POST email test",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Thời gian phản hồi < 5000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+                  "pm.test(\"Content-Type là application/json\", () => pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.include(\"application/json\"));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success = false\", () => pm.expect(json.success).to.eql(false));",
+                  "pm.test(\"message = Access Denied\", () => pm.expect(json.message).to.eql(\"Access Denied\"));",
+                  "pm.test(\"Không trả dữ liệu nghiệp vụ\", () => pm.expect(json.data).to.not.be.ok);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/email/test",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"to\": \"{{emailTo}}\",\n  \"subject\": \"[Flow6] RBAC\",\n  \"body\": \"RBAC\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F6-N08 400 email body rỗng",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Thời gian phản hồi < 5000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+                  "pm.test(\"Content-Type là application/json\", () => pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.include(\"application/json\"));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"Báo lỗi đúng trường body\", () => pm.expect(json).to.have.property(\"body\"));",
+                  "pm.test(\"Không báo lỗi trường to/subject\", () => { pm.expect(json).to.not.have.property(\"to\"); pm.expect(json).to.not.have.property(\"subject\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/email/test",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"to\": \"{{emailTo}}\",\n  \"subject\": \"[Flow6] RBAC\",\n  \"body\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F6-N09 403 ngoài Project - GET messages",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Đăng nhập VICTIM (CLIENT không thuộc project), đã được unban ở F6-03",
+                  "pm.sendRequest({",
+                  "    url: pm.variables.replaceIn(\"{{baseUrl}}/api/auth/login\"),",
+                  "    method: \"POST\",",
+                  "    header: { \"Content-Type\": \"application/json\" },",
+                  "    body: { mode: \"raw\", raw: JSON.stringify({ email: pm.variables.get(\"victimEmail\"), password: pm.variables.get(\"victimPassword\") }) }",
+                  "}, (e, res) => {",
+                  "    if (e || res.code !== 200) { throw new Error(\"Không đăng nhập được outsider\"); }",
+                  "    pm.environment.set(\"outsiderToken\", res.json().token);",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Thời gian phản hồi < 5000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+                  "pm.test(\"Content-Type là application/json\", () => pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.include(\"application/json\"));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success = false\", () => pm.expect(json.success).to.eql(false));",
+                  "pm.test(\"message = You cannot access this project\", () => pm.expect(json.message).to.eql(\"You cannot access this project\"));",
+                  "pm.test(\"Không trả dữ liệu nghiệp vụ\", () => pm.expect(json.data).to.not.be.ok);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/messages/project/{{projectId}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{outsiderToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F6-N10 403 đọc thông báo người khác",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Đăng nhập VICTIM (CLIENT không thuộc project), đã được unban ở F6-03",
+                  "pm.sendRequest({",
+                  "    url: pm.variables.replaceIn(\"{{baseUrl}}/api/auth/login\"),",
+                  "    method: \"POST\",",
+                  "    header: { \"Content-Type\": \"application/json\" },",
+                  "    body: { mode: \"raw\", raw: JSON.stringify({ email: pm.variables.get(\"victimEmail\"), password: pm.variables.get(\"victimPassword\") }) }",
+                  "}, (e, res) => {",
+                  "    if (e || res.code !== 200) { throw new Error(\"Không đăng nhập được outsider\"); }",
+                  "    pm.environment.set(\"outsiderToken\", res.json().token);",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Thời gian phản hồi < 5000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+                  "pm.test(\"Content-Type là application/json\", () => pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.include(\"application/json\"));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success = false\", () => pm.expect(json.success).to.eql(false));",
+                  "pm.test(\"message = You cannot access this notification\", () => pm.expect(json.message).to.eql(\"You cannot access this notification\"));",
+                  "pm.test(\"Không trả dữ liệu nghiệp vụ\", () => pm.expect(json.data).to.not.be.ok);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/notifications/{{notificationId}}/read",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{outsiderToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F6-P20 KI-25 audit log Ban/Unban",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Thời gian phản hồi < 5000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+                  "pm.test(\"Content-Type là application/json\", () => pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.include(\"application/json\"));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"success = true\", () => pm.expect(json.success).to.eql(true));",
+                  "const since = Number(pm.environment.get(\"auditBeforeId\"));",
+                  "const fresh = json.data.content.filter(l => l.id > since && l.actorEmail === pm.variables.get(\"adminEmail\"));",
+                  "pm.test(\"[KI-25] Có log BAN mới của ADMIN\", () => pm.expect(fresh.some(l => /BAN/i.test(l.action) && !/UNBAN/i.test(l.action))).to.eql(true));",
+                  "pm.test(\"[KI-25] Có log UNBAN mới của ADMIN\", () => pm.expect(fresh.some(l => /UNBAN/i.test(l.action))).to.eql(true));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/audit-logs?page=0&size=100",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
         }
       ]
     }
