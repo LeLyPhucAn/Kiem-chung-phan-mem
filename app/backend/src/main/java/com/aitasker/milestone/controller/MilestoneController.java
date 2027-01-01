@@ -95,6 +95,7 @@ public class MilestoneController {
     }
 
     @GetMapping("/project/{projectId}")
+    @PreAuthorize("hasAnyRole('CLIENT','EXPERT','ADMIN')")
     @Operation(summary = "Get milestones for a project")
     public ApiResponse<List<MilestoneResponse>> getMilestonesByProject(@PathVariable Long projectId) {
         return ApiResponse.success("Lấy danh sách milestone thành công",

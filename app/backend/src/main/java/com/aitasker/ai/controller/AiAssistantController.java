@@ -7,17 +7,16 @@ import com.aitasker.ai.assistant.JobAssistantService;
 import com.aitasker.ai.assistant.ServiceGeneratorService;
 import com.aitasker.ai.dto.response.JobAssistantResponse;
 import com.aitasker.ai.dto.response.ServiceGeneratorResponse;
+import com.aitasker.exception.BadRequestException;
 import com.aitasker.security.userdetails.CustomUserDetails;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.constraints.NotBlank;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/ai")
-@Validated
 @Tag(name = "AI Assistant Module", description = "Các tính năng tự động hóa và hỗ trợ hệ sinh thái bằng Generative AI")
 public class AiAssistantController {
 
@@ -34,21 +33,29 @@ public class AiAssistantController {
     }
 
     @PostMapping("/job-assistant")
+    @PreAuthorize("hasRole('CLIENT')")
     @Operation(summary = "Tự động sinh tiêu đề, mô tả, kỹ năng và ngân sách công việc cho khách hàng bằng AI")
     public ApiResponse<JobAssistantResponse> assistJob(
-            @RequestParam @NotBlank(message = "Prompt không được để trống") String prompt,
+            @RequestParam(required = false) String prompt,
             @AuthenticationPrincipal CustomUserDetails principal) {
-        JobAssistantResponse response = jobAssistantService.generateJobDescription(prompt);
+        if (prompt == null || prompt.isBlank()) {
+            throw new BadRequestException("Prompt không được để trống");
+        }
+        JobAssistantResponse response = jobAssistantService.generateJobDescription(prompt.trim());
         recordAiPromptUsed(principal, "JOB_ASSISTANT");
         return ApiResponse.success("AI sinh thông tin công việc thành công!", response);
     }
 
     @PostMapping("/service-generator")
+    @PreAuthorize("hasRole('EXPERT')")
     @Operation(summary = "Tự động thiết kế gói bài viết dịch vụ, thẻ tags và gợi ý giá bán cho Chuyên gia bằng AI")
     public ApiResponse<ServiceGeneratorResponse> generateService(
-            @RequestParam @NotBlank(message = "Prompt không được để trống") String prompt,
+            @RequestParam(required = false) String prompt,
             @AuthenticationPrincipal CustomUserDetails principal) {
-        ServiceGeneratorResponse response = serviceGeneratorService.generateServicePackage(prompt);
+        if (prompt == null || prompt.isBlank()) {
+            throw new BadRequestException("Prompt không được để trống");
+        }
+        ServiceGeneratorResponse response = serviceGeneratorService.generateServicePackage(prompt.trim());
         recordAiPromptUsed(principal, "SERVICE_GENERATOR");
         return ApiResponse.success("AI sinh gói dịch vụ chuyên gia thành công!", response);
     }

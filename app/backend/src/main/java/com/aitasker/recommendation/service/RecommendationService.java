@@ -2,6 +2,7 @@ package com.aitasker.recommendation.service;
 
 import com.aitasker.analytics.enums.AnalyticsEventType;
 import com.aitasker.analytics.service.AnalyticsService;
+import com.aitasker.exception.BadRequestException;
 import com.aitasker.exception.ForbiddenException;
 import com.aitasker.exception.ResourceNotFoundException;
 import com.aitasker.common.enums.Role;
@@ -131,6 +132,11 @@ public class RecommendationService {
                 .collect(Collectors.toList());
     }
 
+    private static final Set<String> ALLOWED_SORT_FIELDS = Set.of(
+            "id", "matchScore", "skillScore", "ratingScore",
+            "successRateScore", "experienceScore", "portfolioScore", "createdAt", "accepted"
+    );
+
     // 3. XEM LỊCH SỬ GỢI Ý CỦA MỘT JOB
     @Transactional(readOnly = true)
     public List<RecommendationResponseDTO> getRecommendationHistory(Long jobId) {
@@ -140,6 +146,7 @@ public class RecommendationService {
         checkJobOwnership(job);
 
         return recommendationRepository.findByJobId(jobId).stream()
+                .sorted(Comparator.comparing(Recommendation::getMatchScore).reversed())
                 .map(this::mapToDTO)
                 .collect(Collectors.toList());
     }
@@ -147,6 +154,15 @@ public class RecommendationService {
     // 4. LẤY DANH SÁCH PHÂN TRANG (ADMIN)
     @Transactional(readOnly = true)
     public PageResponse<RecommendationResponseDTO> getAllRecommendations(int page, int size, String sortBy, String sortDir) {
+        if (page < 0 || size <= 0) {
+            throw new BadRequestException("Tham số phân trang không hợp lệ (page >= 0, size > 0).");
+        }
+        if (sortBy == null || !ALLOWED_SORT_FIELDS.contains(sortBy)) {
+            throw new BadRequestException("Trường sắp xếp sortBy không hợp lệ: " + sortBy);
+        }
+        if (sortDir == null || (!sortDir.equalsIgnoreCase("asc") && !sortDir.equalsIgnoreCase("desc"))) {
+            throw new BadRequestException("Hướng sắp xếp sortDir chỉ nhận 'asc' hoặc 'desc'.");
+        }
         Sort sort = sortDir.equalsIgnoreCase("desc") ? Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
         Pageable pageable = PageRequest.of(page, size, sort);
         Page<Recommendation> recPage = recommendationRepository.findAllWithJobAndExpert(pageable);
@@ -181,7 +197,7 @@ public class RecommendationService {
         Double avgOverall = recommendationRepository.getAverageMatchScoreOverall();
         Double avgAccepted = recommendationRepository.getAverageMatchScoreOfAccepted();
 
-        // Độ chính xác khuyến nghị (Đo bằng độ lệch điểm trung bình được chấp nhận so với thang điểm 100)
+        // Độ chính xác khuyến nghị (recommendationAccuracy): điểm matchScore trung bình (thang 0–100) của các gợi ý đã được Client chấp nhận thuê
         double recAccuracy = avgAccepted != null ? avgAccepted : 0.0;
 
         return RecommendationAnalyticsResponse.builder()
@@ -315,6 +331,10 @@ public class RecommendationService {
 
         User expert = userRepository.findById(request.getExpertId())
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy Expert ID: " + request.getExpertId()));
+
+        if (expert.getRole() != Role.EXPERT) {
+            throw new BadRequestException("Người dùng ID " + request.getExpertId() + " không phải là chuyên gia (EXPERT).");
+        }
 
         checkJobOwnership(job);
 
