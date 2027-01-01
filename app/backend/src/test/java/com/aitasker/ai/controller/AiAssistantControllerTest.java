@@ -47,6 +47,15 @@ class AiAssistantControllerTest {
         return new CustomUserDetails(u);
     }
 
+    // Tao user role EXPERT khop phan quyen KI-28 cho /service-generator
+    private CustomUserDetails expertPrincipal() {
+        User u = new User();
+        u.setId(2L);
+        u.setEmail("expert@example.com");
+        u.setRole(Role.EXPERT);
+        return new CustomUserDetails(u);
+    }
+
     @Test
     void assistJob_shouldReturn400_whenPromptBlank() throws Exception {
         mockMvc.perform(post("/api/ai/job-assistant")
@@ -93,7 +102,7 @@ class AiAssistantControllerTest {
     void generateService_shouldReturn400_whenPromptBlank() throws Exception {
         mockMvc.perform(post("/api/ai/service-generator")
                         .param("prompt", "")
-                        .with(user(clientPrincipal())))
+                        .with(user(expertPrincipal())))
                 .andExpect(status().isBadRequest());
 
         verifyNoInteractions(serviceGeneratorService);

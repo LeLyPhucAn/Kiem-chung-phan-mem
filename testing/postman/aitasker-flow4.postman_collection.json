@@ -2321,6 +2321,31 @@
           "name": "N8. [KI-12] Feedback Non-EXPERT Returns 400",
           "event": [
             {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var baseUrl = pm.environment.get('baseUrl') || 'http://localhost:8080';",
+                  "var token = pm.environment.get('clientToken') || '';",
+                  "if (!pm.environment.get('jobId')) {",
+                  "    pm.variables.set('jobId', '10002');",
+                  "}",
+                  "pm.sendRequest({",
+                  "    url: baseUrl + '/api/users/me',",
+                  "    method: 'GET',",
+                  "    header: { Authorization: 'Bearer ' + token }",
+                  "}, function (err, res) {",
+                  "    if (!err && res && res.code === 200) {",
+                  "        var user = res.json();",
+                  "        if (user && user.id) {",
+                  "            pm.variables.set('nonExpertUserId', String(user.id));",
+                  "        }",
+                  "    }",
+                  "});"
+                ]
+              }
+            },
+            {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
@@ -2366,7 +2391,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"jobId\": 10002,\n  \"expertId\": null,\n  \"recommended\": true,\n  \"hired\": false\n}",
+              "raw": "{\n  \"jobId\": {{jobId}},\n  \"expertId\": {{nonExpertUserId}},\n  \"recommended\": true,\n  \"hired\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"

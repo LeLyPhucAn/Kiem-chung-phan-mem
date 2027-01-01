@@ -7,9 +7,14 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.aitasker.common.enums.Role;
 import com.aitasker.exception.BadRequestException;
 import com.aitasker.exception.ForbiddenException;
 import com.aitasker.exception.ResourceNotFoundException;
+import com.aitasker.security.userdetails.CustomUserDetails;
+import com.aitasker.user.entity.User;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import com.aitasker.milestone.entity.Milestone;
 import com.aitasker.milestone.repository.MilestoneRepository;
 import com.aitasker.payment.dto.DepositRequest;
@@ -142,9 +147,22 @@ public class PaymentServiceImpl implements PaymentService {
     return payment;
     }
 
+    // KI-32: chi chu Project (client/expert) hoac ADMIN moi xem duoc lich su giao dich cua Payment
     @Override
     @Transactional(readOnly = true)
     public List<Transaction> getTransactionHistory(Long paymentId) {
+        Payment payment = paymentRepository.findById(paymentId)
+                .orElseThrow(() -> new ResourceNotFoundException("Payment không tìm thấy"));
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.getPrincipal() instanceof CustomUserDetails userDetails) {
+            User currentUser = userDetails.getUser();
+            boolean isAdmin = currentUser.getRole() == Role.ADMIN;
+            boolean isClient = payment.getProject().getClient().getId().equals(currentUser.getId());
+            boolean isExpert = payment.getProject().getExpert().getId().equals(currentUser.getId());
+            if (!isAdmin && !isClient && !isExpert) {
+                throw new ForbiddenException("Ban khong co quyen xem lich su giao dich cua giao dich nay");
+            }
+        }
         return transactionRepository.findByPaymentIdOrderByCreatedAtDesc(paymentId);
     }
 

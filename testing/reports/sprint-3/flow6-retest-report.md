@@ -25,7 +25,7 @@
 | `KI-24` | `message/dto/ChatMessageRequest.java`, `message/service/MessageService.java` | Gắn `@Valid`/`@NotBlank` cho `content` và kiểm tra `receiverId` thuộc cùng Project |  |  | [ ] Chưa test / [x] PASS / [ ] FAIL |
 | `KI-25` | `audit/service/AuditLogService.java`, các `admin/*Controller.java` | Ghi `audit_logs` cho thao tác quản trị (Ban/Unban, xóa Job, duyệt/ẩn/xóa dịch vụ) |  |  | [ ] Chưa test / [ ] PASS / [ ] FAIL *(mới PASS phần Ban/Unban)* |
 | `KI-26` *(Rà soát)* | `analytics/service/AnalyticsService.java` | Kiểm tra sự kiện `JOB_CLOSED` / `PROJECT_CANCELLED`; ghi nhận trạng thái thực tế (không tạo luồng mới) |  |  | [ ] Chưa test / [x] PASS / [ ] FAIL |
-| `KI-27` | `notification/controller/NotificationController.java` | Trả DTO `NotificationResponse` (không trả thẳng Entity JPA) và thống nhất khóa JSON `isRead` |  |  | [ ] Chưa test / [ ] PASS / [x] FAIL |
+| `KI-27` | `notification/dto/NotificationResponse.java`, `notification/controller/NotificationController.java` | Trả DTO `NotificationResponse` (không trả thẳng Entity JPA) và thống nhất khóa JSON `isRead` | Đã bổ sung `NotificationResponse` (không lộ `recipient`, giữ khóa `isRead`) trên nhánh tuần `sprint-3-fix-api-postman-tools` sau PR `#29` | *(bổ sung trên nhánh tuần)* | [ ] Chưa test / [ ] PASS (cần retest runtime) / [ ] FAIL |
 
 ---
 
@@ -91,11 +91,11 @@
 ## 4. Minh chứng & Tồn đọng
 
 - **Ảnh chụp / log Runner hoặc Newman:** Lưu tại `testing/evidence/sprint-3/` và dẫn link dưới đây:
-  - D:\Kiem-chung-phan-mem\testing\evidence\flow6-retest-01.png.png *(kết quả Newman và script WebSocket)*
+  - `testing/evidence/sprint-3/flow6-retest-01.png` *(kết quả Newman và script WebSocket)*
 - **Vấn đề chưa xử lý được / đề xuất chuyển Sprint 4:**
-  - `KI-27`: đang FAIL, API còn trả `recipient` và không có `isRead`
+  - `KI-27`: đã bổ sung `NotificationResponse` trên nhánh tuần `sprint-3-fix-api-postman-tools`; cần chạy lại F6-17/F6-18 để xác nhận runtime PASS.
 - **Ghi chú review chéo (sáng Thứ 6):**
-  - Đã review PR `#[số]` của **Phúc An**: `[OK / Cần sửa nhỏ]`
+  - Chờ cập nhật review chéo trên PR `#28` của **Phúc An**.
 
 ---
 

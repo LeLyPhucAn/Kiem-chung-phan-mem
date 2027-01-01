@@ -134,7 +134,7 @@ public class RecommendationService {
 
     private static final Set<String> ALLOWED_SORT_FIELDS = Set.of(
             "id", "matchScore", "skillScore", "ratingScore",
-            "successRateScore", "experienceScore", "portfolioScore", "createdAt", "accepted"
+            "successRateScore", "experienceScore", "portfolioScore", "createdAt", "isAccepted"
     );
 
     // 3. XEM LỊCH SỬ GỢI Ý CỦA MỘT JOB
