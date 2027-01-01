@@ -1,75 +1,85 @@
-# Flow 2 · Retest API Sprint 3
+# Báo Cáo Sửa Lỗi & Retest API — Flow 2 — Expert, Portfolio, Service & Review (Sprint 3)
 
-Mai Hoàng Danh · SCRUM-55 / SCRUM-56 · sprint-3/danh-flow2-fix-postman · 02/01/2027 (UTC+7)
+| Hạng mục | Thông tin |
+| :--- | :--- |
+| **Thành viên phụ trách** | Mai Hoàng Danh |
+| **Nhánh cá nhân** | `sprint-3/danh-flow2-fix-postman` |
+| **Phạm vi API** | 12 request gốc (12 REST API) |
+| **Collection Postman** | `testing/postman/aitasker-flow2.postman_collection.json` |
+| **Data File `.json`** | `testing/postman/data/flow2-data.json` |
+| **Công cụ chạy test** | `[x] Postman Runner  [x] Newman CLI  [ ] VS Code Extension` |
+| **Mã thẻ Jira (GĐ1 / GĐ2)** | `SCRUM-55 / SCRUM-56` |
+| **Hạn hoàn thành (GĐ1 / GĐ2)** | GĐ1: **`30/12/2026`** *(chỉ commit & push)* · GĐ2: **`31/12/2026`** *(mở 01 PR)* |
+| **Người review chéo PR** | **Duy Thái** |
 
-**21/21 ca đạt, 63/63 assertion đạt.** Bao phủ 12 API gốc. Thời gian trung bình 29,19 ms, cao nhất 52 ms. Kết quả đo trên máy cá nhân.
 
-## 1. Sửa lỗi ở GĐ1
+---
 
-Commit 3bb8016 chỉ sửa ba file Java sau. Backend build thành công với mvnw.cmd -B -ntp -DskipTests package.
+## 1. Kết quả sửa lỗi API (GĐ1)
 
-| Lỗi | Thay đổi | Xác minh |
-|---|---|---|
-| KI-29 | ExpertServiceImpl.searchExpertsAdvanced lọc theo điểm trung bình từ Client | TC20–21 đạt |
-| KI-30 | ReviewType sửa EXPERT_TO_cLIENT thành EXPERT_TO_CLIENT | TC17 đạt |
-| KI-31 | ReviewService.create đối chiếu vai trò với chiều đánh giá | TC15–18 đạt |
+| Issue_ID | File Java đã chỉnh sửa | Nội dung sửa theo đặc tả SRS v1.1 | Tóm tắt thay đổi thực tế | Commit hash | Trạng thái |
+| :-: | :--- | :--- | :--- | :-: | :--- |
+| `KI-29` | `expert/service/impl/ExpertServiceImpl.java` | Bổ sung điều kiện lọc `minRating` trong `GET /api/experts/search` | TC20–21 | 3bb8016 | PASS |
+| `KI-30` | `common/enums/ReviewType.java` | Sửa typo enum `EXPERT_TO_cLIENT` → `EXPERT_TO_CLIENT` | TC17 | 3bb8016 | PASS |
+| `KI-31` | `review/service/ReviewService.java` | Kiểm tra chiều `ReviewType` khớp vai trò người gửi (`CLIENT` / `EXPERT`) | TC15–18 | 3bb8016 | PASS |
 
-## 2. Kết quả Newman 6.2.3
+---
 
-| Chỉ số | [Sprint 2](../ring-2/flow2-local-verify.md) | Sprint 3 |
-|---|---:|---:|
-| Request | 12 | 21 |
-| Positive đạt | 12/12 | 15/15 |
-| Negative đạt | Không chạy | 6/6 |
-| Assertion đạt / lỗi | 12 / 0 | 63 / 0 |
-| Dòng dữ liệu | 0 | 21 |
-| Trung bình | 91 ms | 29,19 ms |
+## 2. Tóm tắt kết quả Retest Postman (GĐ2)
 
-Chạy [collection](../../postman/aitasker-flow2.postman_collection.json) bằng Newman Node API với [iterationData](../../postman/data/flow2-data.json), iterationCount = 21. Trên Postman Runner, chọn file JSON và chạy đủ 21 dòng theo thứ tự. Mỗi vòng chỉ gửi request có caseId tương ứng. Mỗi ca kiểm tra HTTP, JSON và phản hồi dưới 3.000 ms.
+| Chỉ số | Trước fix (Sprint 2) | Sau fix (Sprint 3) | Ghi chú |
+| :--- | :-: | :-: | :--- |
+| Request | 12 | 21 | 12 API gốc và 9 ca bổ sung |
+| Positive đạt | 12/12 | 15/15 | |
+| Negative đạt | 0 | 6/6 | 400, 403, 404 |
+| Assertion đạt / lỗi | 12 / 0 | 63 / 0 | HTTP, JSON, dưới 3 giây |
+| Dòng dữ liệu | 0 | 21 | Newman đọc JSON, Desktop dùng dữ liệu tương ứng trong từng request |
+| Phản hồi trung bình | 91 ms | 60 ms | Postman Runner, 02/01/2027 |
 
-Điều kiện chạy lại trên môi trường test riêng: baseUrl = http://127.0.0.1:8080, clientId = 2, expertId = 3 (ID user), projectId = 3 (COMPLETED, chưa có review), clientToken và expertToken mới. SQL Server Flow2_SCRUM56 dùng bảng sao chép cấu trúc bằng SELECT TOP 0 INTO, không sao chép khóa ngoại và chỉ mục. Dùng tài khoản giả lập, một hồ sơ Expert, một project có sẵn trạng thái COMPLETED. Cần project mới chưa có review khi chạy lại. Không kiểm thử chuyển trạng thái KI-01.
+## 3. Chi tiết Test Case Positive & Negative đã chạy
 
-## 3. Chi tiết 21 ca
+| TC_ID | Endpoint | Loại (`Positive`/`Negative`) | Dữ liệu đầu vào chính | Kỳ vọng (Expected) | Thực tế (Actual) | Kết quả |
+| :-: | :--- | :-: | :--- | :--- | :--- | :-: |
+| F2-TC01 | GET /api/experts/me | positive | Expert profile | 200 | 200 | PASS |
+| F2-TC02 | PUT /api/experts/me | positive | Update skills | 200 | 200 | PASS |
+| F2-TC03 | GET /api/experts/search?skill=Python&minRating=0&minExperience=1 | positive | Search Python | 200 | 200 | PASS |
+| F2-TC04 | POST /api/experts/portfolio | positive | Create portfolio | 200 | 200 | PASS |
+| F2-TC05 | DELETE /api/experts/portfolio/{{portfolioId}} | negative | Client cannot remove portfolio | 403 | 403 | PASS |
+| F2-TC06 | GET /api/experts/portfolio/{{expertId}} | positive | Read portfolio | 200 | 200 | PASS |
+| F2-TC07 | DELETE /api/experts/portfolio/{{portfolioId}} | positive | Delete portfolio | 200 | 200 | PASS |
+| F2-TC08 | DELETE /api/experts/portfolio/99999999 | negative | Missing portfolio | 404 | 404 | PASS |
+| F2-TC09 | POST /api/services | positive | Create service | 200 | 200 | PASS |
+| F2-TC10 | PUT /api/services/{{serviceId}} | negative | Client cannot edit service | 403 | 403 | PASS |
+| F2-TC11 | GET /api/services | positive | List services | 200 | 200 | PASS |
+| F2-TC12 | PUT /api/services/{{serviceId}} | positive | Update price | 200 | 200 | PASS |
+| F2-TC13 | DELETE /api/services/{{serviceId}} | positive | Delete service | 200 | 200 | PASS |
+| F2-TC14 | PUT /api/services/99999999 | negative | Missing service | 404 | 404 | PASS |
+| F2-TC15 | POST /api/reviews | negative | KI-31 wrong client direction | 400 | 400 | PASS |
+| F2-TC16 | POST /api/reviews | negative | KI-31 wrong expert direction | 400 | 400 | PASS |
+| F2-TC17 | POST /api/reviews | positive | KI-30 expert reviews client | 200 | 200 | PASS |
+| F2-TC18 | POST /api/reviews | positive | Client reviews expert | 200 | 200 | PASS |
+| F2-TC19 | GET /api/reviews/user/{{expertId}} | positive | Read expert rating | 200 | 200 | PASS |
+| F2-TC20 | GET /api/experts/search?skill=Python&minRating={{minRating}} | positive | KI-29 minRating 4 | 200 | 200 | PASS |
+| F2-TC21 | GET /api/experts/search?skill=Python&minRating={{minRating}} | positive | KI-29 minRating 4.5 | 200 | 200 | PASS |
 
-| Ca | API | Loại | Điều kiện | HTTP dự kiến | Thực tế | ms | Kết quả |
-|---|---|---|---|---:|---:|---:|---|
-| F2-TC01 | GET /api/experts/me | positive | Expert profile | 200 | 200 | 40 | PASS |
-| F2-TC02 | PUT /api/experts/me | positive | Update skills | 200 | 200 | 48 | PASS |
-| F2-TC03 | GET /api/experts/search?skill=Python&minRating=0&minExperience=1 | positive | Search Python | 200 | 200 | 35 | PASS |
-| F2-TC04 | POST /api/experts/portfolio | positive | Create portfolio | 200 | 200 | 35 | PASS |
-| F2-TC05 | DELETE /api/experts/portfolio/{{portfolioId}} | negative | Client cannot remove portfolio | 403 | 403 | 18 | PASS |
-| F2-TC06 | GET /api/experts/portfolio/{{expertId}} | positive | Read portfolio | 200 | 200 | 23 | PASS |
-| F2-TC07 | DELETE /api/experts/portfolio/{{portfolioId}} | positive | Delete portfolio | 200 | 200 | 29 | PASS |
-| F2-TC08 | DELETE /api/experts/portfolio/99999999 | negative | Missing portfolio | 404 | 404 | 18 | PASS |
-| F2-TC09 | POST /api/services | positive | Create service | 200 | 200 | 41 | PASS |
-| F2-TC10 | PUT /api/services/{{serviceId}} | negative | Client cannot edit service | 403 | 403 | 19 | PASS |
-| F2-TC11 | GET /api/services | positive | List services | 200 | 200 | 15 | PASS |
-| F2-TC12 | PUT /api/services/{{serviceId}} | positive | Update price | 200 | 200 | 23 | PASS |
-| F2-TC13 | DELETE /api/services/{{serviceId}} | positive | Delete service | 200 | 200 | 23 | PASS |
-| F2-TC14 | PUT /api/services/99999999 | negative | Missing service | 404 | 404 | 27 | PASS |
-| F2-TC15 | POST /api/reviews | negative | KI-31 wrong client direction | 400 | 400 | 52 | PASS |
-| F2-TC16 | POST /api/reviews | negative | KI-31 wrong expert direction | 400 | 400 | 23 | PASS |
-| F2-TC17 | POST /api/reviews | positive | KI-30 expert reviews client | 200 | 200 | 31 | PASS |
-| F2-TC18 | POST /api/reviews | positive | Client reviews expert | 200 | 200 | 43 | PASS |
-| F2-TC19 | GET /api/reviews/user/{{expertId}} | positive | Read expert rating | 200 | 200 | 29 | PASS |
-| F2-TC20 | GET /api/experts/search?skill=Python&minRating={{minRating}} | positive | KI-29 minRating 4 | 200 | 200 | 24 | PASS |
-| F2-TC21 | GET /api/experts/search?skill=Python&minRating={{minRating}} | positive | KI-29 minRating 4.5 | 200 | 200 | 17 | PASS |
+## 4. Minh chứng & Tồn đọng
 
-## 4. Minh chứng và tồn đọng
+- [Postman Desktop 63/63](../../evidence/sprint-3/flow2-retest-01.jpg) · [Bảng 21 ca](../../evidence/sprint-3/flow2-retest-02.jpg)
+- Project 5 COMPLETED, Client 2 và Expert 3. Bản Desktop chuyển tiếp qua localhost:18056 tới backend 8080 để gắn token thử. SQL Server test riêng, không sao chép khóa ngoại và chỉ mục.
+- Đã sửa TC17–18 đọc nhầm projectId của môi trường cũ. Khi chạy lại, dùng project chưa có review và token mới.
+- Review tĩnh [PR #27 của Duy Thái](https://github.com/LeLyPhucAn/Kiem-chung-phan-mem/pull/27) đã merge. Đề xuất kiểm tra role bắt buộc thay vì mặc định CLIENT.
 
-[Ảnh tổng hợp từ log Newman](../../evidence/sprint-3/flow2-retest-01.png) · [Phản hồi và assertion từng ca](../../evidence/sprint-3/flow2-newman.json)
+## 5. Tóm tắt nắm việc & số liệu bàn giao cho Báo cáo tổng
 
-Không có ca thất bại. Hoàn tất sau hạn 31/12/2026. Phạm vi kiểm thử chỉ gồm API trên dữ liệu cô lập.
+- 0/12 chuyển từ FAIL sang PASS vì 12 ca gốc đã đạt ở Sprint 2.
+- Kiểm tra lọc điểm và chiều đánh giá theo vai trò. Ba file sửa tại mục 1.
+- TC15–16 từ chối sai chiều, TC17–18 lưu đúng chiều. TC19–21 xác nhận hồ sơ 4 sao đạt ngưỡng 4 và bị loại ở 4,5.
 
-Review tĩnh [PR #27 của Duy Thái](https://github.com/LeLyPhucAn/Kiem-chung-phan-mem/pull/27) tại c68586a: Flow 3 đã lấy expectedStatus theo từng dòng và kiểm tra thời gian dưới 2 giây. Đề xuất báo lỗi ngay khi thiếu role để tránh mặc định CLIENT làm sai ngữ cảnh ca phân quyền. Chưa chạy lại Flow 3.
+## 6. Checklist tự kiểm tra trước khi mở PR (bắt buộc)
 
-## 5. Bàn giao
-
-0/12 API gốc chuyển từ FAIL sang PASS vì cả 12 đã đạt ở Sprint 2. Các ca mới kiểm tra quy tắc lọc điểm và chiều đánh giá. TC15–16 trả 400 đúng thông báo sai chiều trước khi ghi review. TC17–18 lưu được cả hai chiều. TC19 xác nhận 4 sao. TC20 còn hồ sơ ở ngưỡng 4, TC21 loại hồ sơ ở 4,5. API tìm kiếm không trả trường rating nên kiểm tra theo ID hồ sơ.
-
-## 6. Kiểm tra trước PR
-
-- [x] Build backend và kiểm tra phạm vi ba file Java.
-- [x] Hoàn thành năm mục báo cáo, đối chiếu 21 dòng JSON với 21 kết quả.
-- [x] Cập nhật pm.test và Example từ phản hồi thực tế.
-- [x] Đính kèm ảnh tổng hợp và log Newman.
+- [x] Build Backend xanh (`.\mvnw.cmd -B -ntp -DskipTests package` tại `app/backend`).
+- [x] Chỉ sửa đúng các file Java được phân công (`git diff --name-only origin/sprint-3-fix-api-postman-tools`).
+- [x] Đã điền đủ 5 mục trong báo cáo này.
+- [x] File `testing/postman/data/flow2-data.json` hợp lệ JSON, có đủ dòng `positive` và `negative`.
+- [x] File `testing/postman/aitasker-flow2.postman_collection.json` đã cập nhật `pm.test` và Example sau khi retest.
+- [x] Đã lưu ảnh minh chứng tại `testing/evidence/sprint-3/` và dán link vào Mục 4.

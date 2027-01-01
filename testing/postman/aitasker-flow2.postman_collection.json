@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "a17a5ce7-0002-4000-8000-000000000002",
     "name": "AITasker - Flow 2 (Expert, Portfolio, Service & Review)",
-    "description": "Use flow2-data.json in order, one iteration per row. Isolated test DB only. Set clientToken, expertToken, clientId, expertId (user IDs), projectId (COMPLETED, no reviews), baseUrl.",
+    "description": "Run all 21 cases once in Desktop or use flow2-data.json in order, one iteration per row. Test DB only. Set baseUrl, clientToken, expertToken, clientId, expertId (user IDs) and projectId (COMPLETED without reviews).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -38,7 +38,7 @@
           },
           "response": [
             {
-              "name": "200 | Newman 2027-01-02",
+              "name": "200 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -72,7 +72,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Lấy thông tin hồ sơ chuyên gia thành công!\",\n  \"data\": {\n    \"id\": 1,\n    \"fullName\": \"Flow2 Expert\",\n    \"title\": null,\n    \"skills\": null,\n    \"experienceYears\": 5,\n    \"hourlyRate\": null\n  },\n  \"timestamp\": \"2027-01-02T02:11:12.3161456\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Lấy thông tin hồ sơ chuyên gia thành công!\",\n  \"data\": {\n    \"id\": 1,\n    \"fullName\": \"AI Expert\",\n    \"title\": \"Senior AI Engineer\",\n    \"skills\": \"Python, PyTorch, Spring Boot\",\n    \"experienceYears\": 5,\n    \"hourlyRate\": 45\n  },\n  \"timestamp\": \"2027-01-02T02:32:18.5302702\"\n}"
             }
           ],
           "event": [
@@ -81,7 +81,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC01') pm.execution.skipRequest();",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC01') pm.execution.skipRequest();",
                   "const input = pm.iterationData.get('input') || {};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
                 ]
@@ -92,7 +93,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('Expert profile', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -147,7 +148,7 @@
           },
           "response": [
             {
-              "name": "200 | Newman 2027-01-02",
+              "name": "200 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -195,7 +196,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Cập nhật hồ sơ chuyên gia thành công!\",\n  \"data\": {\n    \"id\": 1,\n    \"fullName\": \"AI Expert\",\n    \"title\": \"Senior AI Engineer\",\n    \"skills\": \"Python, PyTorch, Spring Boot\",\n    \"experienceYears\": 5,\n    \"hourlyRate\": 45\n  },\n  \"timestamp\": \"2027-01-02T02:11:13.2772868\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Cập nhật hồ sơ chuyên gia thành công!\",\n  \"data\": {\n    \"id\": 1,\n    \"fullName\": \"AI Expert\",\n    \"title\": \"Senior AI Engineer\",\n    \"skills\": \"Python, PyTorch, Spring Boot\",\n    \"experienceYears\": 5,\n    \"hourlyRate\": 45\n  },\n  \"timestamp\": \"2027-01-02T02:32:18.66963\"\n}"
             }
           ],
           "event": [
@@ -204,7 +205,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC02') pm.execution.skipRequest();",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC02') pm.execution.skipRequest();",
                   "const input = pm.iterationData.get('input') || {};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
                 ]
@@ -215,7 +217,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('Update skills', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -270,7 +272,7 @@
           },
           "response": [
             {
-              "name": "200 | Newman 2027-01-02",
+              "name": "200 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -318,7 +320,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Tìm kiếm danh sách chuyên gia thành công!\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"fullName\": \"AI Expert\",\n      \"title\": \"Senior AI Engineer\",\n      \"skills\": \"Python, PyTorch, Spring Boot\",\n      \"experienceYears\": 5,\n      \"hourlyRate\": 45\n    }\n  ],\n  \"timestamp\": \"2027-01-02T02:11:14.1792202\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Tìm kiếm danh sách chuyên gia thành công!\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"fullName\": \"AI Expert\",\n      \"title\": \"Senior AI Engineer\",\n      \"skills\": \"Python, PyTorch, Spring Boot\",\n      \"experienceYears\": 5,\n      \"hourlyRate\": 45\n    }\n  ],\n  \"timestamp\": \"2027-01-02T02:32:18.8299301\"\n}"
             }
           ],
           "event": [
@@ -327,7 +329,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC03') pm.execution.skipRequest();",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC03') pm.execution.skipRequest();",
                   "const input = pm.iterationData.get('input') || {};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
                 ]
@@ -338,7 +341,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('Search Python', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -393,7 +396,7 @@
           },
           "response": [
             {
-              "name": "200 | Newman 2027-01-02",
+              "name": "200 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -441,7 +444,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Thêm dự án vào portfolio thành công!\",\n  \"data\": {\n    \"id\": 1,\n    \"expertId\": 3,\n    \"projectName\": \"Enterprise RAG Chatbot\",\n    \"description\": \"He thong chatbot RAG cho doanh nghiep.\",\n    \"projectUrl\": \"https://github.com/example/rag-chatbot\"\n  },\n  \"timestamp\": \"2027-01-02T02:11:15.0910293\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Thêm dự án vào portfolio thành công!\",\n  \"data\": {\n    \"id\": 3,\n    \"expertId\": 3,\n    \"projectName\": \"Enterprise RAG Chatbot\",\n    \"description\": \"He thong chatbot RAG cho doanh nghiep.\",\n    \"projectUrl\": \"https://github.com/example/rag-chatbot\"\n  },\n  \"timestamp\": \"2027-01-02T02:32:19.0132317\"\n}"
             }
           ],
           "event": [
@@ -450,7 +453,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC04') pm.execution.skipRequest();",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC04') pm.execution.skipRequest();",
                   "const input = pm.iterationData.get('input') || {};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));",
                   "pm.environment.unset('portfolioId');"
@@ -462,7 +466,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('Create portfolio', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -504,7 +508,7 @@
           },
           "response": [
             {
-              "name": "403 | Newman 2027-01-02",
+              "name": "403 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -548,7 +552,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC05') pm.execution.skipRequest();",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC05') pm.execution.skipRequest();",
                   "const input = pm.iterationData.get('input') || {};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));",
                   "if (!pm.environment.get('portfolioId')) pm.execution.skipRequest();"
@@ -560,7 +565,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 403', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 403));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('Client cannot remove portfolio', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -601,7 +606,7 @@
           },
           "response": [
             {
-              "name": "200 | Newman 2027-01-02",
+              "name": "200 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -636,7 +641,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Lấy danh sách portfolio thành công!\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"expertId\": 3,\n      \"projectName\": \"Enterprise RAG Chatbot\",\n      \"description\": \"He thong chatbot RAG cho doanh nghiep.\",\n      \"projectUrl\": \"https://github.com/example/rag-chatbot\"\n    }\n  ],\n  \"timestamp\": \"2027-01-02T02:11:17.0799733\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Lấy danh sách portfolio thành công!\",\n  \"data\": [\n    {\n      \"id\": 3,\n      \"expertId\": 3,\n      \"projectName\": \"Enterprise RAG Chatbot\",\n      \"description\": \"He thong chatbot RAG cho doanh nghiep.\",\n      \"projectUrl\": \"https://github.com/example/rag-chatbot\"\n    }\n  ],\n  \"timestamp\": \"2027-01-02T02:32:19.2238467\"\n}"
             }
           ],
           "event": [
@@ -645,7 +650,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC06') pm.execution.skipRequest();",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC06') pm.execution.skipRequest();",
                   "const input = pm.iterationData.get('input') || {};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));",
                   "if (!pm.environment.get('portfolioId')) pm.execution.skipRequest();"
@@ -657,7 +663,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('Read portfolio', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -699,7 +705,7 @@
           },
           "response": [
             {
-              "name": "200 | Newman 2027-01-02",
+              "name": "200 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -734,7 +740,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Xóa dự án khỏi portfolio thành công!\",\n  \"data\": null,\n  \"timestamp\": \"2027-01-02T02:11:18.0751945\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Xóa dự án khỏi portfolio thành công!\",\n  \"data\": null,\n  \"timestamp\": \"2027-01-02T02:32:19.3438262\"\n}"
             }
           ],
           "event": [
@@ -743,7 +749,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC07') pm.execution.skipRequest();",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC07') pm.execution.skipRequest();",
                   "const input = pm.iterationData.get('input') || {};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));",
                   "if (!pm.environment.get('portfolioId')) pm.execution.skipRequest();"
@@ -755,7 +762,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('Delete portfolio', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -786,7 +793,7 @@
           },
           "response": [
             {
-              "name": "404 | Newman 2027-01-02",
+              "name": "404 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -819,7 +826,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC08') pm.execution.skipRequest();",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC08') pm.execution.skipRequest();",
                   "const input = pm.iterationData.get('input') || {};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
                 ]
@@ -830,7 +838,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 404', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 404));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('Missing portfolio', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -883,7 +891,7 @@
           },
           "response": [
             {
-              "name": "200 | Newman 2027-01-02",
+              "name": "200 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -930,7 +938,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Đăng ký gói dịch vụ thành công!\",\n  \"data\": {\n    \"id\": 1,\n    \"expertId\": 3,\n    \"packageName\": \"Goi tu van AI Chatbot\",\n    \"price\": 500,\n    \"deliveryDays\": 7\n  },\n  \"timestamp\": \"2027-01-02T02:11:20.1045606\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Đăng ký gói dịch vụ thành công!\",\n  \"data\": {\n    \"id\": 3,\n    \"expertId\": 3,\n    \"packageName\": \"Goi tu van AI Chatbot\",\n    \"price\": 500,\n    \"deliveryDays\": 7\n  },\n  \"timestamp\": \"2027-01-02T02:32:19.6343493\"\n}"
             }
           ],
           "event": [
@@ -939,7 +947,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC09') pm.execution.skipRequest();",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC09') pm.execution.skipRequest();",
                   "const input = pm.iterationData.get('input') || {};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));",
                   "pm.environment.unset('serviceId');"
@@ -951,7 +960,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('Create service', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -1006,7 +1015,7 @@
           },
           "response": [
             {
-              "name": "403 | Newman 2027-01-02",
+              "name": "403 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -1063,7 +1072,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC10') pm.execution.skipRequest();",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC10') pm.execution.skipRequest();",
                   "const input = pm.iterationData.get('input') || {};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));",
                   "if (!pm.environment.get('serviceId')) pm.execution.skipRequest();"
@@ -1075,7 +1085,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 403', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 403));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('Client cannot edit service', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -1114,7 +1124,7 @@
           },
           "response": [
             {
-              "name": "200 | Newman 2027-01-02",
+              "name": "200 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -1147,7 +1157,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Lấy danh sách gói dịch vụ thành công!\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"expertId\": 3,\n      \"packageName\": \"Goi tu van AI Chatbot\",\n      \"price\": 500,\n      \"deliveryDays\": 7\n    }\n  ],\n  \"timestamp\": \"2027-01-02T02:11:22.0886284\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Lấy danh sách gói dịch vụ thành công!\",\n  \"data\": [\n    {\n      \"id\": 3,\n      \"expertId\": 3,\n      \"packageName\": \"Goi tu van AI Chatbot\",\n      \"price\": 500,\n      \"deliveryDays\": 7\n    }\n  ],\n  \"timestamp\": \"2027-01-02T02:32:19.9626331\"\n}"
             }
           ],
           "event": [
@@ -1156,7 +1166,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC11') pm.execution.skipRequest();",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC11') pm.execution.skipRequest();",
                   "const input = pm.iterationData.get('input') || {};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
                 ]
@@ -1167,7 +1178,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('List services', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -1222,7 +1233,7 @@
           },
           "response": [
             {
-              "name": "200 | Newman 2027-01-02",
+              "name": "200 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -1270,7 +1281,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Cập nhật gói dịch vụ thành công!\",\n  \"data\": {\n    \"id\": 1,\n    \"expertId\": 3,\n    \"packageName\": \"Goi trien khai AI Chatbot nang cao\",\n    \"price\": 850,\n    \"deliveryDays\": 10\n  },\n  \"timestamp\": \"2027-01-02T02:11:23.1243575\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Cập nhật gói dịch vụ thành công!\",\n  \"data\": {\n    \"id\": 3,\n    \"expertId\": 3,\n    \"packageName\": \"Goi trien khai AI Chatbot nang cao\",\n    \"price\": 850,\n    \"deliveryDays\": 10\n  },\n  \"timestamp\": \"2027-01-02T02:32:20.1377562\"\n}"
             }
           ],
           "event": [
@@ -1279,7 +1290,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC12') pm.execution.skipRequest();",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC12') pm.execution.skipRequest();",
                   "const input = pm.iterationData.get('input') || {};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));",
                   "if (!pm.environment.get('serviceId')) pm.execution.skipRequest();"
@@ -1291,7 +1303,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('Update price', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -1332,7 +1344,7 @@
           },
           "response": [
             {
-              "name": "200 | Newman 2027-01-02",
+              "name": "200 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -1366,7 +1378,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Xóa gói dịch vụ thành công!\",\n  \"data\": null,\n  \"timestamp\": \"2027-01-02T02:11:24.0043623\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Xóa gói dịch vụ thành công!\",\n  \"data\": null,\n  \"timestamp\": \"2027-01-02T02:32:20.3352593\"\n}"
             }
           ],
           "event": [
@@ -1375,7 +1387,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC13') pm.execution.skipRequest();",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC13') pm.execution.skipRequest();",
                   "const input = pm.iterationData.get('input') || {};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));",
                   "if (!pm.environment.get('serviceId')) pm.execution.skipRequest();"
@@ -1387,7 +1400,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('Delete service', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -1432,7 +1445,7 @@
           },
           "response": [
             {
-              "name": "404 | Newman 2027-01-02",
+              "name": "404 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -1479,7 +1492,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC14') pm.execution.skipRequest();",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC14') pm.execution.skipRequest();",
                   "const input = pm.iterationData.get('input') || {};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
                 ]
@@ -1490,7 +1504,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 404', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 404));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('Missing service', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -1543,7 +1557,7 @@
           },
           "response": [
             {
-              "name": "400 | Newman 2027-01-02",
+              "name": "400 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -1599,8 +1613,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC15') pm.execution.skipRequest();",
-                  "const input = pm.iterationData.get('input') || {};",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC15') pm.execution.skipRequest();",
+                  "const input = pm.iterationData.get('input') || {\"direction\":\"EXPERT_TO_CLIENT\"};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
                 ]
               }
@@ -1610,7 +1625,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 400', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 400));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('KI-31 wrong client direction', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -1663,7 +1678,7 @@
           },
           "response": [
             {
-              "name": "400 | Newman 2027-01-02",
+              "name": "400 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -1719,8 +1734,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC16') pm.execution.skipRequest();",
-                  "const input = pm.iterationData.get('input') || {};",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC16') pm.execution.skipRequest();",
+                  "const input = pm.iterationData.get('input') || {\"direction\":\"CLIENT_TO_EXPERT\"};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
                 ]
               }
@@ -1730,7 +1746,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 400', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 400));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('KI-31 wrong expert direction', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -1783,7 +1799,7 @@
           },
           "response": [
             {
-              "name": "200 | Newman 2027-01-02",
+              "name": "200 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -1830,7 +1846,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 1,\n  \"reviewerId\": 3,\n  \"reviewerName\": \"EXPERT\",\n  \"revieweeId\": 2,\n  \"revieweeName\": \"CLIENT\",\n  \"projectId\": 3,\n  \"rating\": 4,\n  \"comment\": \"Flow 2 retest\",\n  \"type\": \"EXPERT_TO_CLIENT\",\n  \"createdAt\": \"2027-01-02T02:11:28.0203226\"\n}"
+              "body": "{\n  \"id\": 5,\n  \"reviewerId\": 3,\n  \"reviewerName\": \"EXPERT\",\n  \"revieweeId\": 2,\n  \"revieweeName\": \"CLIENT\",\n  \"projectId\": 5,\n  \"rating\": 4,\n  \"comment\": \"Flow 2 retest\",\n  \"type\": \"EXPERT_TO_CLIENT\",\n  \"createdAt\": \"2027-01-02T02:32:20.9797585\"\n}"
             }
           ],
           "event": [
@@ -1839,8 +1855,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC17') pm.execution.skipRequest();",
-                  "const input = pm.iterationData.get('input') || {};",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC17') pm.execution.skipRequest();",
+                  "const input = pm.iterationData.get('input') || {\"direction\":\"EXPERT_TO_CLIENT\"};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
                 ]
               }
@@ -1850,11 +1867,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('KI-30 expert reviews client', () => {",
                   "  const j = pm.response.json(), d = j.data;",
-                  "  pm.expect(j.type).to.equal(pm.iterationData.get('input').direction); pm.expect(j.rating).to.equal(4); pm.expect(j.projectId).to.equal(Number(pm.environment.get('projectId')));",
+                  "  pm.expect(j.type).to.equal(pm.variables.get('direction')); pm.expect(j.rating).to.equal(4); pm.expect(j.projectId).to.equal(Number(pm.variables.get('projectId')));",
                   "});"
                 ]
               }
@@ -1903,7 +1920,7 @@
           },
           "response": [
             {
-              "name": "200 | Newman 2027-01-02",
+              "name": "200 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -1950,7 +1967,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 2,\n  \"reviewerId\": 2,\n  \"reviewerName\": \"CLIENT\",\n  \"revieweeId\": 3,\n  \"revieweeName\": \"EXPERT\",\n  \"projectId\": 3,\n  \"rating\": 4,\n  \"comment\": \"Flow 2 retest\",\n  \"type\": \"CLIENT_TO_EXPERT\",\n  \"createdAt\": \"2027-01-02T02:11:29.0106884\"\n}"
+              "body": "{\n  \"id\": 6,\n  \"reviewerId\": 2,\n  \"reviewerName\": \"CLIENT\",\n  \"revieweeId\": 3,\n  \"revieweeName\": \"EXPERT\",\n  \"projectId\": 5,\n  \"rating\": 4,\n  \"comment\": \"Flow 2 retest\",\n  \"type\": \"CLIENT_TO_EXPERT\",\n  \"createdAt\": \"2027-01-02T02:32:21.1267328\"\n}"
             }
           ],
           "event": [
@@ -1959,8 +1976,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC18') pm.execution.skipRequest();",
-                  "const input = pm.iterationData.get('input') || {};",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC18') pm.execution.skipRequest();",
+                  "const input = pm.iterationData.get('input') || {\"direction\":\"CLIENT_TO_EXPERT\"};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
                 ]
               }
@@ -1970,11 +1988,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('Client reviews expert', () => {",
                   "  const j = pm.response.json(), d = j.data;",
-                  "  pm.expect(j.type).to.equal(pm.iterationData.get('input').direction); pm.expect(j.rating).to.equal(4); pm.expect(j.projectId).to.equal(Number(pm.environment.get('projectId')));",
+                  "  pm.expect(j.type).to.equal(pm.variables.get('direction')); pm.expect(j.rating).to.equal(4); pm.expect(j.projectId).to.equal(Number(pm.variables.get('projectId')));",
                   "});"
                 ]
               }
@@ -2011,7 +2029,7 @@
           },
           "response": [
             {
-              "name": "200 | Newman 2027-01-02",
+              "name": "200 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -2046,7 +2064,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 2,\n    \"reviewerId\": 2,\n    \"reviewerName\": \"CLIENT\",\n    \"revieweeId\": 3,\n    \"revieweeName\": \"EXPERT\",\n    \"projectId\": 3,\n    \"rating\": 4,\n    \"comment\": \"Flow 2 retest\",\n    \"type\": \"CLIENT_TO_EXPERT\",\n    \"createdAt\": \"2027-01-02T02:11:29.010688\"\n  }\n]"
+              "body": "[\n  {\n    \"id\": 2,\n    \"reviewerId\": 2,\n    \"reviewerName\": \"CLIENT\",\n    \"revieweeId\": 3,\n    \"revieweeName\": \"EXPERT\",\n    \"projectId\": 3,\n    \"rating\": 4,\n    \"comment\": \"Flow 2 retest\",\n    \"type\": \"CLIENT_TO_EXPERT\",\n    \"createdAt\": \"2027-01-02T02:11:29.010688\"\n  },\n  {\n    \"id\": 4,\n    \"reviewerId\": 2,\n    \"reviewerName\": \"CLIENT\",\n    \"revieweeId\": 3,\n    \"revieweeName\": \"EXPERT\",\n    \"projectId\": 4,\n    \"rating\": 4,\n    \"comment\": \"Flow 2 retest\",\n    \"type\": \"CLIENT_TO_EXPERT\",\n    \"createdAt\": \"2027-01-02T02:30:04.540375\"\n  },\n  {\n    \"id\": 6,\n    \"reviewerId\": 2,\n    \"reviewerName\": \"CLIENT\",\n    \"revieweeId\": 3,\n    \"revieweeName\": \"EXPERT\",\n    \"projectId\": 5,\n    \"rating\": 4,\n    \"comment\": \"Flow 2 retest\",\n    \"type\": \"CLIENT_TO_EXPERT\",\n    \"createdAt\": \"2027-01-02T02:32:21.126733\"\n  }\n]"
             }
           ],
           "event": [
@@ -2055,7 +2073,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC19') pm.execution.skipRequest();",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC19') pm.execution.skipRequest();",
                   "const input = pm.iterationData.get('input') || {};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
                 ]
@@ -2066,11 +2085,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('Read expert rating', () => {",
                   "  const j = pm.response.json(), d = j.data;",
-                  "  pm.expect(j.find(v => v.projectId == pm.environment.get('projectId')).rating).to.equal(4);",
+                  "  pm.expect(j.find(v => v.projectId == pm.variables.get('projectId')).rating).to.equal(4);",
                   "});"
                 ]
               }
@@ -2096,7 +2115,7 @@
           },
           "response": [
             {
-              "name": "200 | Newman 2027-01-02",
+              "name": "200 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -2120,7 +2139,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Tìm kiếm danh sách chuyên gia thành công!\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"fullName\": \"AI Expert\",\n      \"title\": \"Senior AI Engineer\",\n      \"skills\": \"Python, PyTorch, Spring Boot\",\n      \"experienceYears\": 5,\n      \"hourlyRate\": 45\n    }\n  ],\n  \"timestamp\": \"2027-01-02T02:11:30.9918666\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Tìm kiếm danh sách chuyên gia thành công!\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"fullName\": \"AI Expert\",\n      \"title\": \"Senior AI Engineer\",\n      \"skills\": \"Python, PyTorch, Spring Boot\",\n      \"experienceYears\": 5,\n      \"hourlyRate\": 45\n    }\n  ],\n  \"timestamp\": \"2027-01-02T02:32:21.4555912\"\n}"
             }
           ],
           "event": [
@@ -2129,8 +2148,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC20') pm.execution.skipRequest();",
-                  "const input = pm.iterationData.get('input') || {};",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC20') pm.execution.skipRequest();",
+                  "const input = pm.iterationData.get('input') || {\"minRating\":4};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
                 ]
               }
@@ -2140,7 +2160,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('KI-29 minRating 4', () => {",
                   "  const j = pm.response.json(), d = j.data;",
@@ -2171,7 +2191,7 @@
           },
           "response": [
             {
-              "name": "200 | Newman 2027-01-02",
+              "name": "200 | Postman Desktop 2027-01-02",
               "originalRequest": {
                 "auth": {
                   "type": "bearer",
@@ -2195,7 +2215,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"message\": \"Tìm kiếm danh sách chuyên gia thành công!\",\n  \"data\": [],\n  \"timestamp\": \"2027-01-02T02:11:31.9668598\"\n}"
+              "body": "{\n  \"success\": true,\n  \"message\": \"Tìm kiếm danh sách chuyên gia thành công!\",\n  \"data\": [],\n  \"timestamp\": \"2027-01-02T02:32:21.5693571\"\n}"
             }
           ],
           "event": [
@@ -2204,8 +2224,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.iterationData.get('caseId') !== 'F2-TC21') pm.execution.skipRequest();",
-                  "const input = pm.iterationData.get('input') || {};",
+                  "const caseId = pm.iterationData.get('caseId');",
+                  "if (caseId && caseId !== 'F2-TC21') pm.execution.skipRequest();",
+                  "const input = pm.iterationData.get('input') || {\"minRating\":4.5};",
                   "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
                 ]
               }
@@ -2215,7 +2236,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus')));",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
                   "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
                   "pm.test('KI-29 minRating 4.5', () => {",
                   "  const j = pm.response.json(), d = j.data;",
