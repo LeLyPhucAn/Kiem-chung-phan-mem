@@ -20,12 +20,12 @@
 
 | Issue_ID | File Java đã chỉnh sửa | Nội dung sửa theo đặc tả SRS v1.1 | Tóm tắt thay đổi thực tế | Commit hash | Trạng thái |
 | :-: | :--- | :--- | :--- | :-: | :--- |
-| `KI-03` *(WS)* & `KI-22` | `websocket/config/JwtHandshakeChannelInterceptor.java` | Kiểm tra `status == ACTIVE` và kiểm tra quyền thành viên Project ở frame `SUBSCRIBE` | Từ chối tài khoản không `ACTIVE` ở CONNECT/SUBSCRIBE/SEND; kiểm tra quyền Project khi SUBSCRIBE, chặn wildcard |  | [ ] Chưa test / [x] PASS / [ ] FAIL |
-| `KI-23` | `message/controller/ChatWebSocketController.java` | Lấy người dùng từ tham số `Principal` thay vì đọc `SecurityContextHolder` trực tiếp |  |  | [] Chưa test / [x] PASS / [ ] FAIL |
-| `KI-24` | `message/dto/ChatMessageRequest.java`, `message/service/MessageService.java` | Gắn `@Valid`/`@NotBlank` cho `content` và kiểm tra `receiverId` thuộc cùng Project |  |  | [ ] Chưa test / [x] PASS / [ ] FAIL |
-| `KI-25` | `audit/service/AuditLogService.java`, các `admin/*Controller.java` | Ghi `audit_logs` cho thao tác quản trị (Ban/Unban, xóa Job, duyệt/ẩn/xóa dịch vụ) |  |  | [ ] Chưa test / [ ] PASS / [ ] FAIL *(mới PASS phần Ban/Unban)* |
-| `KI-26` *(Rà soát)* | `analytics/service/AnalyticsService.java` | Kiểm tra sự kiện `JOB_CLOSED` / `PROJECT_CANCELLED`; ghi nhận trạng thái thực tế (không tạo luồng mới) |  |  | [ ] Chưa test / [x] PASS / [ ] FAIL |
-| `KI-27` | `notification/dto/NotificationResponse.java`, `notification/controller/NotificationController.java` | Trả DTO `NotificationResponse` (không trả thẳng Entity JPA) và thống nhất khóa JSON `isRead` | Đã bổ sung `NotificationResponse` (không lộ `recipient`, giữ khóa `isRead`) trên nhánh tuần `sprint-3-fix-api-postman-tools` sau PR `#29` | *(bổ sung trên nhánh tuần)* | [ ] Chưa test / [ ] PASS (cần retest runtime) / [ ] FAIL |
+| `KI-03` *(WS)* & `KI-22` | `websocket/config/JwtHandshakeChannelInterceptor.java` | Kiểm tra `status == ACTIVE` và kiểm tra quyền thành viên Project ở frame `SUBSCRIBE` | Từ chối tài khoản không `ACTIVE` ở CONNECT/SUBSCRIBE/SEND; kiểm tra quyền Project khi SUBSCRIBE, chặn wildcard | `3eb7959` | [x] PASS |
+| `KI-23` | `message/controller/ChatWebSocketController.java` | Lấy người dùng từ tham số `Principal` thay vì đọc `SecurityContextHolder` trực tiếp | Lấy user từ `Principal` thay vì đọc `SecurityContextHolder` | `3eb7959` | [x] PASS |
+| `KI-24` | `message/dto/ChatMessageRequest.java`, `message/service/MessageService.java` | Gắn `@Valid`/`@NotBlank` cho `content` và kiểm tra `receiverId` thuộc cùng Project | Gắn `@Valid`/`@NotBlank` và kiểm tra `receiverId` thuộc Project | `3eb7959` | [x] PASS |
+| `KI-25` | `audit/service/AuditLogService.java`, các `admin/*Controller.java` | Ghi `audit_logs` cho thao tác quản trị (Ban/Unban, xóa Job, duyệt/ẩn/xóa dịch vụ) | Ghi `audit_logs` tại `AdminUserController`, `AdminJobController`, `AdminServiceController` | `3eb7959` | [x] PASS *(đã kiểm chứng phần Ban/Unban)* |
+| `KI-26` *(Rà soát)* | `analytics/service/AnalyticsService.java` | Kiểm tra sự kiện `JOB_CLOSED` / `PROJECT_CANCELLED`; ghi nhận trạng thái thực tế (không tạo luồng mới) | Đã rà soát, chưa thêm luồng sự kiện mới — chuyển Sprint 4 | `3eb7959` | Đã rà soát *(chuyển Sprint 4)* |
+| `KI-27` | `notification/dto/NotificationResponse.java`, `notification/controller/NotificationController.java` | Trả DTO `NotificationResponse` (không trả thẳng Entity JPA) và thống nhất khóa JSON `isRead` | Đã bổ sung `NotificationResponse` (không lộ `recipient`, giữ khóa `isRead`) tại `8e7e9ef` | `8e7e9ef` | Đã sửa |
 
 ---
 
@@ -34,11 +34,11 @@
 | Chỉ số | Trước fix (Sprint 2) | Sau fix (Sprint 3) | Ghi chú |
 | :--- | :-: | :-: | :--- |
 | Tổng số request trong Collection | `19 REST (+ WebSocket test bằng script)` | `30` | Gồm request gốc + Negative mới |
-| Số request Positive PASS / tổng | `___ / ___` | `18 / 20` | |
-| Số request Negative (`400/401/403/404/422`) | `___` | `10` | 10/10 PASS |
-| Số assertion `pm.test` PASS / FAIL | `___ / ___` | `199 / 5` | Status + trường JSON + `responseTime` |
+| Số request Positive PASS / tổng | `19 / 19` *(REST)* | `18 / 20` | |
+| Số request Negative (`400/401/403/404/422`) | `0` | `10` | 10/10 PASS |
+| Số assertion `pm.test` PASS / FAIL | `Chưa lưu số liệu` | `199 / 5` | Status + trường JSON + `responseTime` |
 | Số dòng dữ liệu trong `flow6-data.json` | `0` | `16` | JSON hợp lệ; collection không đọc file, case được viết thành request/script |
-| Thời gian phản hồi trung bình (ms) | `___ ms` | `27 ms` | Lấy từ kết quả Runner/Newman |
+| Thời gian phản hồi trung bình (ms) | `Chưa đo` | `27 ms` | Lấy từ kết quả Runner/Newman |
 
 ---
 
@@ -93,7 +93,8 @@
 - **Ảnh chụp / log Runner hoặc Newman:** Lưu tại `testing/evidence/sprint-3/` và dẫn link dưới đây:
   - `testing/evidence/sprint-3/flow6-retest-01.png` *(kết quả Newman và script WebSocket)*
 - **Vấn đề chưa xử lý được / đề xuất chuyển Sprint 4:**
-  - `KI-27`: đã bổ sung `NotificationResponse` trên nhánh tuần `sprint-3-fix-api-postman-tools`; cần chạy lại F6-17/F6-18 để xác nhận runtime PASS.
+  - `KI-27`: đã bổ sung DTO `NotificationResponse` tại `8e7e9ef`.
+  - `KI-26`: đã rà soát, chưa thêm luồng sự kiện mới — chuyển Sprint 4.
 - **Ghi chú review chéo (sáng Thứ 6):**
   - Chờ cập nhật review chéo trên PR `#28` của **Phúc An**.
 

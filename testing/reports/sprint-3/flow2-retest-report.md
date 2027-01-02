@@ -64,7 +64,7 @@
 
 ## 4. Minh chứng & Tồn đọng
 
-- Bản khôi phục 12 request gốc tại 95736ae đạt 63/63 với Newman ở cả hai lượt, không dùng file (Project 6) và dùng JSON (Project 7). [Log kiểm thử](../../evidence/sprint-3/flow2-retest.json)
+- Bản khôi phục 12 request gốc tại `ba85642` đạt 63/63 với Newman ở cả hai lượt, không dùng file (Project 6) và dùng JSON (Project 7). [Log kiểm thử](../../evidence/sprint-3/flow2-retest.json)
 - Ảnh trước khi khôi phục request gốc · [Postman Desktop 63/63](../../evidence/sprint-3/flow2-retest-01.jpg) · [Bảng 21 ca](../../evidence/sprint-3/flow2-retest-02.jpg)
 - Project 5 COMPLETED, Client 2 và Expert 3. Bản Desktop chuyển tiếp qua localhost:18056 tới backend 8080 để gắn token thử. SQL Server test riêng, không sao chép khóa ngoại và chỉ mục.
 - Đã sửa TC17–18 đọc nhầm projectId của môi trường cũ. Khi chạy lại, dùng project chưa có review và token mới.

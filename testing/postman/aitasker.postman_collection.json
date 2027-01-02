@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "a17a5ce7-0000-4000-8000-000000000098",
     "name": "AITasker REST API",
-    "description": "Bộ Postman Collection hợp nhất tạm Sprint 3 (153 request / 6 Flow: Flow 1, 3, 4, 5, 6 đã nâng cấp kèm Negative/Security & Data-Driven; Flow 2 giữ tạm bản v0.2.0 chờ cập nhật sáng 02/01/2027).",
+    "description": "Bộ Postman Collection hợp nhất đủ 6 Flow Sprint 3 (162 request: 98 REST API gốc + Negative/BVA/Security & Data-Driven) — v0.3.0.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -2959,7 +2959,6 @@
     },
     {
       "name": "2. Expert, Portfolio, Service & Review (12 API)",
-      "description": "Giữ tạm bản v0.2.0 — chờ cập nhật Flow 2 sáng 02/01/2027",
       "item": [
         {
           "name": "Expert (/api/experts)",
@@ -3078,12 +3077,29 @@
               ],
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC01') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                      "const j = pm.response.json(); if (j.data && j.data.id) pm.environment.set('expertId', j.data.id);"
+                      "if (pm.iterationData.has('expectedStatus')) { pm.test('Expected HTTP', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus'))); } else { pm.test('Status 200', () => pm.response.to.have.status(200)); }",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('Expert profile', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.success).to.equal(true);",
+                      "  pm.expect(d.id).above(0); pm.environment.set('flow2ProfileId', d.id);",
+                      "});"
                     ]
                   }
                 }
@@ -3231,11 +3247,29 @@
               ],
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC02') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                      "if (pm.iterationData.has('expectedStatus')) { pm.test('Expected HTTP', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus'))); } else { pm.test('Status 200', () => pm.response.to.have.status(200)); }",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('Update skills', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.success).to.equal(true);",
+                      "  pm.expect(d.skills).to.include('Python'); pm.expect(d.experienceYears).to.equal(5);",
+                      "});"
                     ]
                   }
                 }
@@ -3383,11 +3417,29 @@
               ],
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC03') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                      "if (pm.iterationData.has('expectedStatus')) { pm.test('Expected HTTP', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus'))); } else { pm.test('Status 200', () => pm.response.to.have.status(200)); }",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('Search Python', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.success).to.equal(true);",
+                      "  pm.expect(d.map(v => v.id)).to.include(Number(pm.environment.get('flow2ProfileId')));",
+                      "});"
                     ]
                   }
                 }
@@ -3540,13 +3592,31 @@
               ],
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC04') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));",
+                      "pm.environment.unset('portfolioId');"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test('Status 200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
-                      "const j = pm.response.json(); if (j.data && j.data.id) pm.environment.set('portfolioId', j.data.id);",
-                      "if (j.data && j.data.expertId) pm.environment.set('expertId', j.data.expertId);"
+                      "if (pm.iterationData.has('expectedStatus')) { pm.test('Expected HTTP', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus'))); } else { pm.test('Status 200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201])); }",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('Create portfolio', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.success).to.equal(true);",
+                      "  pm.expect(d.id).to.be.above(0); pm.environment.set('portfolioId', d.id);",
+                      "});",
+                      "if (!pm.iterationData.has('caseId')) pm.execution.setNextRequest(\"F2-TC05 Client cannot remove portfolio\");"
                     ]
                   }
                 }
@@ -3668,11 +3738,30 @@
               ],
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC06') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));",
+                      "if (!pm.environment.get('portfolioId')) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                      "if (pm.iterationData.has('expectedStatus')) { pm.test('Expected HTTP', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus'))); } else { pm.test('Status 200', () => pm.response.to.have.status(200)); }",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('Read portfolio', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.success).to.equal(true);",
+                      "  pm.expect(d.map(v => v.id)).to.include(Number(pm.environment.get('portfolioId')));",
+                      "});"
                     ]
                   }
                 }
@@ -3794,11 +3883,32 @@
               ],
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC07') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));",
+                      "if (!pm.environment.get('portfolioId')) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test('Status 200/204', () => pm.expect(pm.response.code).to.be.oneOf([200, 204]));"
+                      "if (pm.iterationData.has('expectedStatus')) { pm.test('Expected HTTP', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus'))); } else { pm.test('Status 200/204', () => pm.expect(pm.response.code).to.be.oneOf([200, 204])); }",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('Delete portfolio', () => {",
+                      "  if (pm.response.code === 204) return pm.expect(pm.response.text()).to.equal('');",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.success).to.equal(true);",
+                      "  pm.expect(d).to.equal(null);",
+                      "});",
+                      "if (!pm.iterationData.has('caseId')) pm.execution.setNextRequest(\"F2-TC08 Missing portfolio\");"
                     ]
                   }
                 }
@@ -3949,12 +4059,31 @@
               ],
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC09') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));",
+                      "pm.environment.unset('serviceId');"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test('Status 200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
-                      "const j = pm.response.json(); if (j.data && j.data.id) pm.environment.set('serviceId', j.data.id);"
+                      "if (pm.iterationData.has('expectedStatus')) { pm.test('Expected HTTP', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus'))); } else { pm.test('Status 200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201])); }",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('Create service', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.success).to.equal(true);",
+                      "  pm.expect(d.id).to.be.above(0); pm.environment.set('serviceId', d.id);",
+                      "});",
+                      "if (!pm.iterationData.has('caseId')) pm.execution.setNextRequest(\"F2-TC10 Client cannot edit service\");"
                     ]
                   }
                 }
@@ -4072,11 +4201,29 @@
               ],
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC11') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                      "if (pm.iterationData.has('expectedStatus')) { pm.test('Expected HTTP', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus'))); } else { pm.test('Status 200', () => pm.response.to.have.status(200)); }",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('List services', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.success).to.equal(true);",
+                      "  pm.expect(d.map(v => v.id)).to.include(Number(pm.environment.get('serviceId')));",
+                      "});"
                     ]
                   }
                 }
@@ -4224,11 +4371,30 @@
               ],
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC12') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));",
+                      "if (!pm.environment.get('serviceId')) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                      "if (pm.iterationData.has('expectedStatus')) { pm.test('Expected HTTP', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus'))); } else { pm.test('Status 200', () => pm.response.to.have.status(200)); }",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('Update price', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.success).to.equal(true);",
+                      "  pm.expect(d.price).to.equal(850);",
+                      "});"
                     ]
                   }
                 }
@@ -4348,11 +4514,32 @@
               ],
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC13') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));",
+                      "if (!pm.environment.get('serviceId')) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test('Status 200/204', () => pm.expect(pm.response.code).to.be.oneOf([200, 204]));"
+                      "if (pm.iterationData.has('expectedStatus')) { pm.test('Expected HTTP', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus'))); } else { pm.test('Status 200/204', () => pm.expect(pm.response.code).to.be.oneOf([200, 204])); }",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('Delete service', () => {",
+                      "  if (pm.response.code === 204) return pm.expect(pm.response.text()).to.equal('');",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.success).to.equal(true);",
+                      "  pm.expect(d).to.equal(null);",
+                      "});",
+                      "if (!pm.iterationData.has('caseId')) pm.execution.setNextRequest(\"F2-TC14 Missing service\");"
                     ]
                   }
                 }
@@ -4503,11 +4690,26 @@
               ],
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC18') pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test('Status 200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));"
+                      "if (pm.iterationData.has('expectedStatus')) { pm.test('Expected HTTP', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus'))); } else { pm.test('Status 200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201])); }",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('Client reviews expert', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.type).to.equal('CLIENT_TO_EXPERT'); pm.expect(j.rating).to.equal(5); pm.expect(j.projectId).to.equal(Number(pm.variables.get('projectId')));",
+                      "});"
                     ]
                   }
                 }
@@ -4629,11 +4831,953 @@
               ],
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC19') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                      "if (pm.iterationData.has('expectedStatus')) { pm.test('Expected HTTP', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus'))); } else { pm.test('Status 200', () => pm.response.to.have.status(200)); }",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('Read expert rating', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.find(v => v.projectId == pm.variables.get('projectId')).rating).to.equal(5);",
+                      "});",
+                      "if (!pm.iterationData.has('caseId')) pm.execution.setNextRequest(\"F2-TC20 KI-29 minRating 4\");"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SCRUM-56 | Bổ sung",
+          "item": [
+            {
+              "name": "F2-TC05 Client cannot remove portfolio",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{clientToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/experts/portfolio/{{portfolioId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "experts",
+                    "portfolio",
+                    "{{portfolioId}}"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "403 | Postman Desktop 2027-01-02",
+                  "originalRequest": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{clientToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/experts/portfolio/{{portfolioId}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "experts",
+                        "portfolio",
+                        "{{portfolioId}}"
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"success\": false,\n  \"message\": \"Access Denied\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC05') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));",
+                      "if (!pm.environment.get('portfolioId')) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 403', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 403));",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('Client cannot remove portfolio', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.message).to.be.a('string').and.not.empty;",
+                      "});",
+                      "if (!pm.iterationData.has('caseId')) pm.execution.setNextRequest(\"GET /api/experts/portfolio/{expertId}\");"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "F2-TC08 Missing portfolio",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{expertToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": "{{baseUrl}}/api/experts/portfolio/99999999"
+              },
+              "response": [
+                {
+                  "name": "404 | Postman Desktop 2027-01-02",
+                  "originalRequest": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{expertToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "DELETE",
+                    "header": [],
+                    "url": "{{baseUrl}}/api/experts/portfolio/99999999"
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"success\": false,\n  \"message\": \"Không tìm thấy dự án Portfolio cần xóa!\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC08') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 404', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 404));",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('Missing portfolio', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.message).to.be.a('string').and.not.empty;",
+                      "});",
+                      "if (!pm.iterationData.has('caseId')) pm.execution.setNextRequest(\"POST /api/services\");"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "F2-TC10 Client cannot edit service",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{clientToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/services/{{serviceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "services",
+                    "{{serviceId}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"packageName\": \"Goi trien khai AI Chatbot nang cao\",\n  \"price\": 850.0,\n  \"deliveryDays\": 10\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "403 | Postman Desktop 2027-01-02",
+                  "originalRequest": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{clientToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/services/{{serviceId}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "services",
+                        "{{serviceId}}"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"packageName\": \"Goi trien khai AI Chatbot nang cao\",\n  \"price\": 850.0,\n  \"deliveryDays\": 10\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"success\": false,\n  \"message\": \"Access Denied\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC10') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));",
+                      "if (!pm.environment.get('serviceId')) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 403', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 403));",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('Client cannot edit service', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.message).to.be.a('string').and.not.empty;",
+                      "});",
+                      "if (!pm.iterationData.has('caseId')) pm.execution.setNextRequest(\"GET /api/services\");"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "F2-TC14 Missing service",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{expertToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/services/99999999",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"packageName\": \"Goi trien khai AI Chatbot nang cao\",\n  \"price\": 850.0,\n  \"deliveryDays\": 10\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "404 | Postman Desktop 2027-01-02",
+                  "originalRequest": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{expertToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": "{{baseUrl}}/api/services/99999999",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"packageName\": \"Goi trien khai AI Chatbot nang cao\",\n  \"price\": 850.0,\n  \"deliveryDays\": 10\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"success\": false,\n  \"message\": \"Không tìm thấy gói dịch vụ cần sửa!\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC14') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 404', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 404));",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('Missing service', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.message).to.be.a('string').and.not.empty;",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "F2-TC15 KI-31 wrong client direction",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{clientToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reviews",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reviews"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"revieweeId\": \"{{expertId}}\",\n  \"rating\": 4,\n  \"comment\": \"Flow 2 retest\",\n  \"type\": \"{{direction}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "400 | Postman Desktop 2027-01-02",
+                  "originalRequest": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{clientToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/reviews",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "reviews"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"revieweeId\": \"{{expertId}}\",\n  \"rating\": 4,\n  \"comment\": \"Flow 2 retest\",\n  \"type\": \"{{direction}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"success\": false,\n  \"message\": \"Chiều đánh giá không khớp với vai trò trong Project\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC15') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {\"direction\":\"EXPERT_TO_CLIENT\"};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 400', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 400));",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('KI-31 wrong client direction', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.message).to.be.a('string').and.not.empty; pm.expect(j.message).to.include('Chiều');",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "F2-TC16 KI-31 wrong expert direction",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{expertToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reviews",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reviews"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"revieweeId\": \"{{clientId}}\",\n  \"rating\": 4,\n  \"comment\": \"Flow 2 retest\",\n  \"type\": \"{{direction}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "400 | Postman Desktop 2027-01-02",
+                  "originalRequest": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{expertToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/reviews",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "reviews"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"revieweeId\": \"{{clientId}}\",\n  \"rating\": 4,\n  \"comment\": \"Flow 2 retest\",\n  \"type\": \"{{direction}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"success\": false,\n  \"message\": \"Chiều đánh giá không khớp với vai trò trong Project\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC16') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {\"direction\":\"CLIENT_TO_EXPERT\"};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 400', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 400));",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('KI-31 wrong expert direction', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.message).to.be.a('string').and.not.empty; pm.expect(j.message).to.include('Chiều');",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "F2-TC17 KI-30 expert reviews client",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{expertToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reviews",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reviews"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"revieweeId\": \"{{clientId}}\",\n  \"rating\": 4,\n  \"comment\": \"Flow 2 retest\",\n  \"type\": \"{{direction}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "200 | Postman Desktop 2027-01-02",
+                  "originalRequest": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{expertToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/reviews",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "reviews"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"revieweeId\": \"{{clientId}}\",\n  \"rating\": 4,\n  \"comment\": \"Flow 2 retest\",\n  \"type\": \"{{direction}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"id\": 5,\n  \"reviewerId\": 3,\n  \"reviewerName\": \"EXPERT\",\n  \"revieweeId\": 2,\n  \"revieweeName\": \"CLIENT\",\n  \"projectId\": 5,\n  \"rating\": 4,\n  \"comment\": \"Flow 2 retest\",\n  \"type\": \"EXPERT_TO_CLIENT\",\n  \"createdAt\": \"2027-01-02T02:32:20.9797585\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC17') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {\"direction\":\"EXPERT_TO_CLIENT\"};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('KI-30 expert reviews client', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.type).to.equal(pm.variables.get('direction')); pm.expect(j.rating).to.equal(4); pm.expect(j.projectId).to.equal(Number(pm.variables.get('projectId')));",
+                      "});",
+                      "if (!pm.iterationData.has('caseId')) pm.execution.setNextRequest(\"POST /api/reviews\");"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "F2-TC20 KI-29 minRating 4",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{clientToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/experts/search?skill=Python&minRating={{minRating}}"
+              },
+              "response": [
+                {
+                  "name": "200 | Postman Desktop 2027-01-02",
+                  "originalRequest": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{clientToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": "{{baseUrl}}/api/experts/search?skill=Python&minRating={{minRating}}"
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Tìm kiếm danh sách chuyên gia thành công!\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"fullName\": \"AI Expert\",\n      \"title\": \"Senior AI Engineer\",\n      \"skills\": \"Python, PyTorch, Spring Boot\",\n      \"experienceYears\": 5,\n      \"hourlyRate\": 45\n    }\n  ],\n  \"timestamp\": \"2027-01-02T02:32:21.4555912\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC20') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {\"minRating\":4};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('KI-29 minRating 4', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.success).to.equal(true);",
+                      "  pm.expect(d.map(v => v.id)).to.include(Number(pm.environment.get('flow2ProfileId')));",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "F2-TC21 KI-29 minRating 4.5",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{clientToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/experts/search?skill=Python&minRating={{minRating}}"
+              },
+              "response": [
+                {
+                  "name": "200 | Postman Desktop 2027-01-02",
+                  "originalRequest": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{clientToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": "{{baseUrl}}/api/experts/search?skill=Python&minRating={{minRating}}"
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Tìm kiếm danh sách chuyên gia thành công!\",\n  \"data\": [],\n  \"timestamp\": \"2027-01-02T02:32:21.5693571\"\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const caseId = pm.iterationData.get('caseId');",
+                      "if (caseId && caseId !== 'F2-TC21') pm.execution.skipRequest();",
+                      "const input = pm.iterationData.get('input') || {\"minRating\":4.5};",
+                      "Object.keys(input).forEach(k => pm.variables.set(k, input[k]));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', () => pm.response.to.have.status(pm.iterationData.get('expectedStatus') ?? 200));",
+                      "pm.test('Response < 3000 ms', () => pm.expect(pm.response.responseTime).below(3000));",
+                      "pm.test('KI-29 minRating 4.5', () => {",
+                      "  const j = pm.response.json(), d = j.data;",
+                      "  pm.expect(j.success).to.equal(true);",
+                      "  pm.expect(d.map(v => v.id)).not.to.include(Number(pm.environment.get('flow2ProfileId')));",
+                      "});"
                     ]
                   }
                 }

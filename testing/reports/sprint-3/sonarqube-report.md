@@ -29,7 +29,7 @@
 
 | STT | Loại | Mức độ | File & dòng | Mô tả ngắn | Hướng xử lý |
 | :-: | :-: | :-: | :--- | :--- | :--- |
-| 1 | `Bug` | Major | `app/backend/src/main/java/com/aitasker/common/util/ValidationUtils.java` (L21) | `PHONE_PATTERN` regex `01[2\|6\|8\|9]` có ký tự `\|` dư trong character class (`20min`, Reliability `C`); lớp này hiện chưa được gọi khi chạy | Sửa thành `01[2689]` ở Sprint 4 sau khi gộp nhánh tuần |
+| 1 | `Bug` | Major | `app/backend/src/main/java/com/aitasker/common/util/ValidationUtils.java` (L21) | `PHONE_PATTERN` regex `01[2\|6\|8\|9]` có ký tự `\|` dư trong character class (`20min`, Reliability `C`); lớp này hiện chưa được gọi khi chạy | Đã sửa thành `01[2689]` tại commit `8e7e9ef` trên nhánh `sprint-3-fix-api-postman-tools` |
 | 2 | `Code Smell` | Minor | `RefreshTokenController.java`, `AnalyticsService.java` | Field inject không dùng (`userRepository`, `systemMetricRepository`) & 6 import thừa trong Backend | Dọn nhẹ ở Sprint 4/5 (giữ nguyên `26` JPA Entities theo SRS) |
 | 3 | `Code Smell` | Minor | `ReviewStatus.java`, `PaymentResponse.java`, `api/files.js`, `Pagination.jsx` | Enum/DTO/file frontend chưa được tham chiếu | Rà soát khi mở rộng chức năng / Sprint 4 |
 

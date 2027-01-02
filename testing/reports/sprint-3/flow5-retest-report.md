@@ -80,7 +80,7 @@
   - Sau khi Dispute được xử lý (`RESOLVED`), Project vẫn ở trạng thái `DISPUTED`, chưa có chỗ nào chuyển về `ACTIVE`. Cần Leader chốt quy tắc.
   - Chưa chạy lại unit test Backend (build dùng `-DskipTests`).
 - **Ghi chú review chéo (sáng Thứ 6):**
-  - Đã review PR của **Minh Tuấn**: chưa thực hiện, dự kiến sáng Thứ 6 01/01/2027
+  - Đã review PR `#26` của **Minh Tuấn** (góp ý `sortBy=isAccepted` tại `RecommendationService` và ca `N8` truyền đúng ID `CLIENT`, đã cập nhật trên nhánh tuần).
 
 ---
 
