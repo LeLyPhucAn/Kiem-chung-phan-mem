@@ -4,6 +4,7 @@ import com.aitasker.common.entity.BaseEntity;
 import com.aitasker.milestone.entity.Milestone;
 import com.aitasker.payment.enums.PaymentStatus;
 import com.aitasker.project.entity.Project;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 import java.math.BigDecimal;
@@ -18,10 +19,12 @@ public class Payment extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "project_id", nullable = false)
+    @JsonIgnoreProperties({"proposal", "milestones", "hibernateLazyInitializer", "handler"})
     private Project project;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "milestone_id")
+    @JsonIgnoreProperties({"project", "deliveries", "hibernateLazyInitializer", "handler"})
     private Milestone milestone;
 
     @Column(nullable = false, precision = 15, scale = 2)

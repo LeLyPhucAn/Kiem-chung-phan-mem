@@ -1,15 +1,18 @@
 ## 1. Liên kết Jira & Tóm tắt thay đổi
 
 - **Mã Ticket Jira:** `SCRUM-___`
-- **Thuộc Ring:**
-  - [ ] Ring 1 – Setup, SRS v1.0 & Postman 98 API (`v0.1.0`)
-  - [ ] Ring 2 – Kiểm thử tĩnh, CI & Test Case hộp đen (`v0.2.0`)
-  - [ ] Ring 3 – API Testing, Newman & Bug Report (`v0.3.0`)
-  - [ ] Ring 4 – Kiểm thử hộp trắng, JUnit & JaCoCo (`v0.4.0`)
-  - [ ] Ring 5 – Kiểm thử Frontend & E2E (`v0.5.0`)
-  - [ ] Ring 6 – Regression, Non-functional & Báo cáo cuối (`v1.0.0`)
+- **Thuộc Sprint:**
+  - [ ] Sprint 1 – Setup, SRS v1.0 & Postman 98 API (`v0.1.0`)
+  - [ ] Sprint 2 – CI, Postman 106/106 & FTR SRS v1.1 (`v0.2.0`)
+  - [ ] Sprint 3 – Fix API theo SRS v1.1, Retest Postman + Data File .json, Screen Flow, SonarQube & CodeceptJS (`v0.3.0`)
+  - [ ] Sprint 4 – Thiết kế & Thực thi Test Case Hộp đen & Bug Report (`v0.4.0`)
+  - [ ] Sprint 5 – Kiểm thử Hộp trắng (JUnit 5 & JaCoCo) (`v0.5.0`)
+  - [ ] Sprint 6 – Kiểm thử Frontend UI Manual & Bug Report (`v0.6.0`)
+  - [ ] Sprint 7 – Kiểm thử tự động E2E (`v0.7.0`)
+  - [ ] Sprint 8 – Confirmation / Regression & Non-functional (`v0.8.0`)
+  - [ ] Sprint 9 – Báo cáo tổng kết & Release cuối kỳ (`v1.0.0`)
 - **Loại PR:**
-  - [ ] Task cá nhân → nhánh tuần (`ring-N-...`)
+  - [ ] Task cá nhân → nhánh tuần (`sprint-N-...`)
   - [ ] Release nhánh tuần → `main`
 - **Thuộc Flow:**
   - [ ] Flow 1 – Auth, Phân quyền & Bảo mật (Phúc An)
@@ -35,7 +38,7 @@
 
 ## 3. Checklist tự kiểm tra bắt buộc trước khi xin Review
 
-- [ ] Tên nhánh và tiêu đề PR đã gắn đúng mã thẻ Jira (`SCRUM-xxx`) và có tiền tố `[Ring N]`.
+- [ ] Tên nhánh và tiêu đề PR đã gắn đúng mã thẻ Jira (`SCRUM-xxx`) và có tiền tố `[Sprint N]`.
 - [ ] PR nhắm đúng nhánh đích (task cá nhân → nhánh tuần; release → `main`).
 - [ ] Đã kéo code mới nhất từ nhánh đích về và giải quyết hết xung đột.
 - [ ] **Bảo mật:** Không chứa token/JWT thật, mật khẩu, khóa API trong file (kể cả Environment/Collection Postman).

@@ -18,7 +18,7 @@ public final class ValidationUtils {
 
     // Biểu thức chính quy kiểm tra Số điện thoại Việt Nam (Đầu số 03, 05, 07, 08, 09, độ dài 10 số)
     private static final Pattern PHONE_PATTERN = 
-        Pattern.compile("^(03|05|07|08|09|01[2|6|8|9])+([0-9]{8})$");
+        Pattern.compile("^(03|05|07|08|09|01[2689])+([0-9]{8})$");
 
     // ================= 1. KIỂM TRA CHUỖI RỖNG (EMPTY / NULL) =================
 

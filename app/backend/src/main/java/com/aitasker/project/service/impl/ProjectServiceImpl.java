@@ -87,8 +87,9 @@ public class ProjectServiceImpl implements ProjectService {
             );
         }
 
-        if (request.getEndDate()
-                .isBefore(request.getStartDate())) {
+        if (request.getStartDate() != null
+                && request.getEndDate() != null
+                && request.getEndDate().isBefore(request.getStartDate())) {
             throw new BusinessException(
                     "End date cannot be before start date."
             );

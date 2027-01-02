@@ -13,24 +13,24 @@
 
 ## Bảng Lịch sử phiên bản (Revision History)
 
-Bảng 0.1 ghi nhận toàn bộ lịch sử khởi tạo và cập nhật tài liệu SRS qua từng vòng lặp (*Ring*) của dự án nhằm phục vụ hoạt động Quản lý cấu hình và Rà soát kỹ thuật chính thức (*Formal Technical Review — FTR*).
+Bảng 0.1 ghi nhận toàn bộ lịch sử khởi tạo và cập nhật tài liệu SRS qua từng vòng lặp (*Sprint*) của dự án nhằm phục vụ hoạt động Quản lý cấu hình và Rà soát kỹ thuật chính thức (*Formal Technical Review — FTR*).
 
 *Bảng 0.1. Lịch sử phiên bản tài liệu SRS.*
 
 | Phiên bản | Ngày cập nhật | Tác giả | Phạm vi thay đổi / Nội dung cập nhật | Trạng thái |
 |---|---|---|---|---|
-| **v1.0** | 16/12/2026 | Lê Lý Phúc An | Khởi tạo SRS v1.0 hoàn chỉnh (5 Chương + 2 Phụ lục) đối chiếu trực tiếp mã nguồn baseline (`app/backend` 31 Controllers / 98 REST API + 1 WebSocket / 26 JPA Entities và `app/frontend`) trên nhánh `main` (`v0.1.0`). | Baseline (Ring 1) |
-| **v1.1** | 25/12/2026 | Lê Lý Phúc An & Nhóm kiểm thử | Cập nhật hoàn chỉnh sau Rà soát kỹ thuật chính thức (FTR Ring 2 — đủ 6/6 phiếu An, Danh, Thái, Tuấn, Hậu, Bão, tổng 52 phát hiện, xem `testing/reports/ring-2/srs-ftr-review-log.md`): bổ sung đặc tả `UC-03`, `UC-04`, `UC-11`, `UC-12`; làm rõ schema AI/Recommendation/Delivery/Chat/Dashboard KPI, ràng buộc biên `FR-01/02/03/04/05/06/07/10/11/12`, trạng thái `JobPost`/`Project`/`Withdrawal`, `BR-08/22/23/24`, `NFR-02/07/08`, Bảng 5.1 (STT 7–10), Phụ lục A (STT 5–7, 10, 12, 14, 15, 18–21, 36–37, 80, 83, 85, 91, 96–97) và tổng hợp sai lệch Baseline `main` (`f31cbbb`) tại Mục 4.5 (`KI-01`..`KI-31`). | Phát hành FTR (Ring 2) |
+| **v1.0** | 16/12/2026 | Lê Lý Phúc An | Khởi tạo SRS v1.0 hoàn chỉnh (5 Chương + 2 Phụ lục) đối chiếu trực tiếp mã nguồn baseline (`app/backend` 31 Controllers / 98 REST API + 1 WebSocket / 26 JPA Entities và `app/frontend`) trên nhánh `main` (`v0.1.0`). | Baseline (Sprint 1) |
+| **v1.1** | 25/12/2026 | Lê Lý Phúc An & Nhóm kiểm thử | Cập nhật hoàn chỉnh sau Rà soát kỹ thuật chính thức (FTR Sprint 2 — đủ 6/6 phiếu An, Danh, Thái, Tuấn, Hậu, Bão, tổng 52 phát hiện, xem `testing/reports/ring-2/srs-ftr-review-log.md`): bổ sung đặc tả `UC-03`, `UC-04`, `UC-11`, `UC-12`; làm rõ schema AI/Recommendation/Delivery/Chat/Dashboard KPI, ràng buộc biên `FR-01/02/03/04/05/06/07/10/11/12`, trạng thái `JobPost`/`Project`/`Withdrawal`, `BR-08/22/23/24`, `NFR-02/07/08`, Bảng 5.1 (STT 7–10), Phụ lục A (STT 5–7, 10, 12, 14, 15, 18–21, 36–37, 80, 83, 85, 91, 96–97) và tổng hợp sai lệch Baseline `main` (`f31cbbb`) tại Mục 4.5 (`KI-01`..`KI-31`). | Phát hành FTR (Sprint 2) |
 
 ---
 
 ## Thông tin dự án & Phân công nhóm kiểm thử
 
-Bảng 0.2 trình bày danh sách 6 thành viên tham gia dự án Kiểm chứng phần mềm trên hệ thống AITasker cùng phạm vi phụ trách ở Ring 1.
+Bảng 0.2 trình bày danh sách 6 thành viên tham gia dự án Kiểm chứng phần mềm trên hệ thống AITasker cùng phạm vi phụ trách ở Sprint 1.
 
 *Bảng 0.2. Danh sách thành viên nhóm và phân công phụ trách.*
 
-| STT | Họ và tên | MSSV | Vai trò | Phạm vi phụ trách chính (Ring 1) |
+| STT | Họ và tên | MSSV | Vai trò | Phạm vi phụ trách chính (Sprint 1) |
 |---:|---|---|---|---|
 | 1 | Lê Lý Phúc An | `080206002048` | Nhóm trưởng | Tài liệu SRS v1.0, `docs/SETUP.md`, quản trị Jira/GitHub, Postman Environment & Flow 1 (9 REST API) |
 | 2 | Mai Hoàng Danh | `066206005311` | Thành viên | Cài đặt môi trường & kiểm thử Postman Flow 2 (12 REST API: Expert, Portfolio, Service, Review) |
@@ -636,17 +636,17 @@ Các yêu cầu phi chức năng phân nhóm theo giao diện ngoài và thuộc
 | **NFR-05** | Toàn vẹn dữ liệu & Đồng thời | Các thao tác tài chính và chuyển trạng thái cột mốc thực thi trong giao dịch nguyên tử (`@Transactional`), áp dụng khóa lạc quan (`@Version` trên `Payment`) và khóa bi quan (`findByIdForUpdate` trên `Milestone`) chống điều kiện tranh chấp (*Race Condition*). |
 | **NFR-06** | Hiệu năng & Giới hạn tải | Thời gian phản hồi các API CRUD tiêu chuẩn trên môi trường cục bộ `< 500 ms`; truy vấn danh sách lớn bắt buộc hỗ trợ phân trang (`page`, `size`); thuật toán gợi ý chuyên gia nạp dữ liệu dạng *Batch* tránh lỗi truy vấn `N+1`; timeout gọi Gemini API là `30 giây`; dung lượng tệp tải lên tối đa `10 MB` (`15 MB` cho toàn bộ multipart request). |
 | **NFR-07** | Khả năng kiểm toán & Giám sát | Các sự kiện bảo mật (đăng nhập thành công/thất bại, thao tác quản trị) được ghi vào `audit_logs` kèm `actorEmail`, `ipAddress`, `details` *(lưu ý Baseline hiện chỉ ghi `LOGIN_SUCCESS`/`LOGIN_FAILED` — xem `KI-25`)*; enum `AnalyticsEvent` gồm `21` loại sự kiện *(Baseline ghi `19/21`, chưa ghi `JOB_CLOSED` và `PROJECT_CANCELLED` — xem `KI-26`)*; cung cấp endpoint kiểm tra sức khỏe hệ thống `/actuator/health`. |
-| **NFR-08** | Khả năng bảo trì & Kiểm thử | Mã nguồn Backend phân chia theo gói nghiệp vụ độc lập (*Package-by-Feature*), đi kèm thư mục kiểm thử đơn vị JUnit 5 / MockMvc tại `app/backend/src/test/` *(đếm tĩnh trên `main` `f31cbbb` có `44` `@Test` trong `11` file; một số lớp `@WebMvcTest` gặp lỗi filter/security context — xem `KI-02`, sẽ chạy kiểm chứng & khảo sát ở Ring 3)* và hướng dẫn cài đặt đầy đủ tại `docs/SETUP.md`. |
+| **NFR-08** | Khả năng bảo trì & Kiểm thử | Mã nguồn Backend phân chia theo gói nghiệp vụ độc lập (*Package-by-Feature*), đi kèm thư mục kiểm thử đơn vị JUnit 5 / MockMvc tại `app/backend/src/test/` *(đếm tĩnh trên `main` `f31cbbb` có `44` `@Test` trong `11` file; một số lớp `@WebMvcTest` gặp lỗi filter/security context — xem `KI-02`, sẽ chạy kiểm chứng & khảo sát ở Sprint 3)* và hướng dẫn cài đặt đầy đủ tại `docs/SETUP.md`. |
 
 ## 4.5. Ghi chú hành vi đặc thù của SUT (Baseline `main` `f31cbbb` & Đối chiếu FTR v1.1)
 
-Mục này ghi nhận các đặc điểm triển khai thực tế tại bản baseline `v0.1.0` (nhánh `main`, commit `f31cbbb`) và các sai lệch phát hiện qua FTR Ring 2 để nhóm kiểm thử cấu hình môi trường, thiết lập Postman và phân biệt rõ **Test Oracle (yêu cầu đúng)** với **hành vi thực tế của SUT** (không sửa mã nguồn trong `app/`):
+Mục này ghi nhận các đặc điểm triển khai thực tế tại bản baseline `v0.1.0` (nhánh `main`, commit `f31cbbb`) và các sai lệch phát hiện qua FTR Sprint 2 để nhóm kiểm thử cấu hình môi trường, thiết lập Postman và phân biệt rõ **Test Oracle (yêu cầu đúng)** với **hành vi thực tế của SUT** (không sửa mã nguồn trong `app/`):
 1. **Hành vi các API Trợ lý AI:** `POST /api/ai/job-assistant` và `POST /api/ai/service-generator` nhận tham số qua *Query Parameter* `?prompt=...` (không phải JSON body), hỗ trợ 3 provider (`gemini`, `openai`, `ollama`, mặc định `gemini`); trên Baseline chưa gắn `@PreAuthorize` tách `CLIENT`/`EXPERT` (xem `KI-28`). Ở cấu hình mặc định `AI_ENABLED=false`, việc nhận HTTP `503 Service Unavailable` là hành vi đúng thiết kế; riêng nhóm 6 API của `RecommendationController` chạy hoàn toàn bằng thuật toán rule-based nên hoạt động bình thường không cần API key.
 2. **Mối liên hệ giữa Milestone `release-payment` và Payment `release`:** Trong bản baseline hiện tại, `PUT /api/milestones/{id}/release-payment` tìm khoản `Payment` gắn với `milestoneId`, gọi trực tiếp `PaymentService.release()` chuyển Payment sang `RELEASED`, chuyển Milestone sang `PAID` và tự động chuyển Project sang `COMPLETED` nếu toàn bộ Milestone đã `PAID`. Ngoài ra, `PUT /api/payments/release` cho phép giải ngân trực tiếp theo `paymentId`.
 3. **Nhóm API quản trị dịch vụ (`AdminServiceController`):** Đã hoàn thiện đủ 05 endpoint (`GET /api/admin/services`, `GET /{id}`, `PUT /{id}/approve`, `PUT /{id}/hide`, `DELETE /{id}`).
 4. **Cấu trúc phản hồi đặc thù:** `JobController` trả trực tiếp DTO / `List` / `PageResponse` / `204`; `MessageController` và `NotificationController` trả trực tiếp `List`/entity (`Notification` kèm `recipient`, khóa JSON dự kiến `read` thay vì `isRead` — xem `KI-27`); `AuditLogController` trả Spring `Page` trong `ApiResponse`; lỗi validation trả `Map`; `RefreshTokenController` (`/api/auth/token/*`) trả HTTP `200 OK` kèm `success: false` cho các lỗi token; `ProposalResponseDTO` chưa trả trường `duration`.
 5. **Dịch vụ Email ở profile `dev`:** Do cấu hình mặc định có `MAIL_HOST=smtp.gmail.com`, `JavaMailSender` vẫn được khởi tạo và thử gửi SMTP; khi thiếu `MAIL_USERNAME`/`MAIL_PASSWORD` hoặc gửi thất bại, hệ thống bắt ngoại lệ rồi fallback ghi nội dung email ra console log và `/api/email/test` vẫn trả phản hồi thành công.
-6. **Sai lệch mã nguồn Baseline đã ghi nhận sang `testing/bug-reports/known-issues.md` (FTR Ring 2 — đủ 6/6 phiếu, 31 mục `KI-01`..`KI-31`):**
+6. **Sai lệch mã nguồn Baseline đã ghi nhận sang `testing/bug-reports/known-issues.md` (FTR Sprint 2 — đủ 6/6 phiếu, 31 mục `KI-01`..`KI-31`):**
    - **Flow 1 (`KI-03`..`KI-07`):** Tài khoản `BANNED`/`SUSPENDED` vẫn đăng nhập, dùng JWT cũ và kết nối WebSocket (`BR-03`, đồng phát hiện bởi An & Bão); `/api/auth/token/revoke` thiếu kiểm tra sở hữu token; `AuthServiceImpl` đọc trực tiếp `X-Forwarded-For`; `SecurityConfig` thiếu `OPTIONS` trong CORS và khai báo path lệch `/api/expert/**`.
    - **Flow 2 (`KI-29`..`KI-31`):** `GET /api/experts/search` nhận `minRating` nhưng bỏ qua không lọc; `ReviewType` khai báo sai chính tả `EXPERT_TO_cLIENT` (chữ `c` thường); `ReviewService` không đối khớp chiều `type` với vai trò người gửi (`BR-24`); lưu ý khóa `expert_profiles.id` (ở `/api/experts/me`) khác `users.id` (`expertId`/`revieweeId`).
    - **Flow 3 (`KI-08`..`KI-15`, `KI-28`):** IDOR trên `GET /api/proposals/job/{jobId}` & `GET /api/proposals/{id}` (`BR-11`); `ProposalController` thiếu `@PreAuthorize("hasRole('EXPERT')")` (`BR-10`); `AiAssistantController` thiếu `@PreAuthorize` tách `CLIENT`/`EXPERT` (`BR-23`); `acceptProposal` không chặn accept trùng dẫn đến HTTP `500` (`BR-12`); `DELETE /api/jobs/{id}` không kiểm tra khóa ngoại dẫn đến HTTP `500` (`BR-09`); `JobStatus` `CLOSED`/`CANCELLED` chưa có chuyển đổi; thiếu `@Size(max)` trên cột `255` và dùng `VARCHAR`/`TEXT` trên SQL Server gây lỗi tiếng Việt có dấu; `recommendationAccuracy` gán bằng `averageMatchScoreOfAccepted` và `/api/recommendations/history/{jobId}` trả nhầm message.
@@ -716,7 +716,7 @@ Toàn bộ 26 bảng trong cơ sở dữ liệu `AITasker`, phân nhóm theo 6 m
 
 # PHỤ LỤC A: DANH MỤC ĐẦY ĐỦ 98 REST API & 1 WEBSOCKET (CHIA THEO 6 FLOW POSTMAN)
 
-Phụ lục A liệt kê toàn bộ **98 REST API** (30 REST Controllers) và **01 điểm cuối WebSocket STOMP** (`ChatWebSocketController`) được trích xuất trực tiếp từ mã nguồn thực tế `app/backend`, phân chia khớp 100% với bảng phân công kiểm thử Postman Ring 1 cho 6 thành viên.
+Phụ lục A liệt kê toàn bộ **98 REST API** (30 REST Controllers) và **01 điểm cuối WebSocket STOMP** (`ChatWebSocketController`) được trích xuất trực tiếp từ mã nguồn thực tế `app/backend`, phân chia khớp 100% với bảng phân công kiểm thử Postman Sprint 1 cho 6 thành viên.
 
 ### Flow 1 — Xác thực, Token & Người dùng (9 REST API — Lê Lý Phúc An)
 

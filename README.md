@@ -137,7 +137,7 @@ Xem bộ Collection Postman tại [testing/postman/aitasker.postman_collection.j
 
 ## Không gian Kiểm chứng Phần mềm (QA & Testing)
 
-- Thực hiện kiểm thử theo mô hình **Spiral Model (9 tuần)** kết hợp quản lý công việc trên **Jira** và **GitHub Pull Request**
+- Thực hiện kiểm thử theo mô hình **Agile Scrum (9 Sprint — 1 tuần = 1 Sprint)** kết hợp quản lý công việc trên **Jira** và **GitHub Pull Request**
 - Lưu trữ tài liệu phân tích & thiết kế tại [docs/README.md](docs/README.md) (`SRS.md`, `SETUP.md`, sơ đồ UML/ERD)
 - Lưu trữ hiện vật kiểm thử tại [testing/README.md](testing/README.md) (`test-plan/`, `test-cases/`, `postman/`, `bug-reports/`, `evidence/`, `reports/`)
 

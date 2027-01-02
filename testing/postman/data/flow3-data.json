@@ -1,0 +1,134 @@
+[
+  {
+    "caseId": "F3-DATA-01",
+    "description": "Positive: CLIENT tạo bài đăng JobPost hợp lệ",
+    "type": "positive",
+    "role": "CLIENT",
+    "method": "POST",
+    "endpoint": "/api/jobs",
+    "input": {
+      "title": "Data-Driven Job - Spring Boot Backend",
+      "description": "Tạo bài đăng công việc phục vụ kiểm thử Data-Driven Sprint 3.",
+      "requiredSkills": "Java, Spring Boot, SQL Server",
+      "budget": 12000000,
+      "deadline": "2027-08-30"
+    },
+    "expectedStatus": 200,
+    "expectedField": "id"
+  },
+  {
+    "caseId": "F3-DATA-02",
+    "description": "Positive: Lấy danh sách JobPost có phân trang",
+    "type": "positive",
+    "role": "CLIENT",
+    "method": "GET",
+    "endpoint": "/api/jobs?page=0&size=5",
+    "input": {},
+    "expectedStatus": 200,
+    "expectedField": "content"
+  },
+  {
+    "caseId": "F3-DATA-03",
+    "description": "Positive (KI-13): EXPERT nộp Proposal hợp lệ và nhận về trường duration",
+    "type": "positive",
+    "role": "EXPERT",
+    "method": "POST",
+    "endpoint": "/api/proposals",
+    "input": {
+      "jobId": "{{ddJobId}}",
+      "bidAmount": 9500000,
+      "duration": 10,
+      "coverLetter": "Đề xuất kiểm thử Data-Driven xác minh trường duration trong response."
+    },
+    "expectedStatus": 200,
+    "expectedField": "data.duration"
+  },
+  {
+    "caseId": "F3-DATA-04",
+    "description": "Positive: ADMIN xem thống kê Analytics gợi ý chuyên gia RQ1",
+    "type": "positive",
+    "role": "ADMIN",
+    "method": "GET",
+    "endpoint": "/api/admin/recommendations/analytics",
+    "input": {},
+    "expectedStatus": 200,
+    "expectedField": "data.totalRecommendations"
+  },
+  {
+    "caseId": "F3-DATA-05",
+    "description": "KI-08: User không phải chủ Job xem danh sách Proposal (IDOR)",
+    "type": "negative",
+    "role": "OTHER_CLIENT",
+    "method": "GET",
+    "endpoint": "/api/proposals/job/{jobId}",
+    "input": {},
+    "expectedStatus": 403,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F3-DATA-06",
+    "description": "KI-09: Tài khoản CLIENT nộp Proposal cho Job (RBAC)",
+    "type": "negative",
+    "role": "OTHER_CLIENT",
+    "method": "POST",
+    "endpoint": "/api/proposals",
+    "input": {
+      "jobId": "{{ddJobId}}",
+      "bidAmount": 1000000,
+      "duration": 7,
+      "coverLetter": "Test RBAC KI-09: CLIENT không được phép nộp Proposal"
+    },
+    "expectedStatus": 403,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F3-DATA-07",
+    "description": "KI-10: Chấp nhận trùng Proposal trên Job đã có ACCEPTED",
+    "type": "negative",
+    "role": "CLIENT",
+    "method": "PUT",
+    "endpoint": "/api/proposals/{id}/accept",
+    "input": {},
+    "expectedStatus": 422,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F3-DATA-08",
+    "description": "KI-11: Xóa Job đang có Proposal gắn kèm (chặn lỗi khóa ngoại 500)",
+    "type": "negative",
+    "role": "CLIENT",
+    "method": "DELETE",
+    "endpoint": "/api/jobs/{jobId}",
+    "input": {},
+    "expectedStatus": 422,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F3-DATA-09",
+    "description": "KI-13 (BVA): Tạo Job có title vượt quá 255 ký tự (256 ký tự)",
+    "type": "negative",
+    "role": "CLIENT",
+    "method": "POST",
+    "endpoint": "/api/jobs",
+    "input": {
+      "title": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "description": "Kiểm thử giá trị biên BVA @Size(max=255) trên title.",
+      "requiredSkills": "Java, Spring Boot",
+      "budget": 5000000,
+      "deadline": "2027-08-30"
+    },
+    "expectedStatus": 400,
+    "expectedField": ""
+  },
+  {
+    "caseId": "F3-DATA-10",
+    "description": "Security: Gọi GET /api/jobs/me không kèm JWT Token",
+    "type": "negative",
+    "role": "NONE",
+    "method": "GET",
+    "endpoint": "/api/jobs/me",
+    "input": {},
+    "expectedStatus": 401,
+    "expectedField": ""
+  }
+]

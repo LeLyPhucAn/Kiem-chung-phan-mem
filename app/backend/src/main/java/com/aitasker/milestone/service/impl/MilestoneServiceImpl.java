@@ -5,6 +5,7 @@ import com.aitasker.analytics.service.AnalyticsService;
 import com.aitasker.common.enums.DeliveryStatus;
 import com.aitasker.common.enums.MilestoneStatus;
 import com.aitasker.common.enums.ProjectStatus;
+import com.aitasker.common.enums.Role;
 import com.aitasker.delivery.dto.request.SubmitDeliveryRequest;
 import com.aitasker.delivery.entity.Delivery;
 import com.aitasker.delivery.repository.DeliveryRepository;
@@ -28,8 +29,11 @@ import com.aitasker.project.entity.Project;
 import com.aitasker.project.exception.InvalidProjectStateException;
 import com.aitasker.project.exception.ProjectNotFoundException;
 import com.aitasker.project.repository.ProjectRepository;
+import com.aitasker.security.userdetails.CustomUserDetails;
 import com.aitasker.user.entity.User;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -168,6 +172,16 @@ public class MilestoneServiceImpl implements MilestoneService {
     public List<MilestoneResponse> getMilestonesByProject(Long projectId) {
         Project project = projectRepository.findById(projectId)
                 .orElseThrow(() -> new ProjectNotFoundException(projectId));
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.getPrincipal() instanceof CustomUserDetails userDetails) {
+            User currentUser = userDetails.getUser();
+            boolean isAdmin = currentUser.getRole() == Role.ADMIN;
+            boolean isClient = Objects.equals(project.getClient().getId(), currentUser.getId());
+            boolean isExpert = Objects.equals(project.getExpert().getId(), currentUser.getId());
+            if (!isAdmin && !isClient && !isExpert) {
+                throw new ForbiddenException("You do not have permission to view milestones for this project");
+            }
+        }
         return milestoneRepository.findByProjectIdOrderByIdAsc(projectId).stream()
                 .map(milestoneMapper::toResponse)
                 .toList();

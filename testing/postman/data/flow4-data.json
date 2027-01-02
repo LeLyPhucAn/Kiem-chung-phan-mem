@@ -1,0 +1,81 @@
+[
+  {
+    "caseId": "F4-DATA-01",
+    "description": "KI-16: CLIENT xoa tep do chinh minh tai len",
+    "type": "positive",
+    "method": "DELETE",
+    "endpoint": "/api/files/{id}",
+    "input": {
+      "projectId": 10002,
+      "role": "CLIENT"
+    },
+    "expectedStatus": 200,
+    "expectedField": "success"
+  },
+  {
+    "caseId": "F4-DATA-02",
+    "description": "KI-17: Tao Project thieu endDate (null)",
+    "type": "negative",
+    "method": "POST",
+    "endpoint": "/api/projects",
+    "input": {
+      "proposalId": 10002,
+      "startDate": "2026-12-30",
+      "endDate": null
+    },
+    "expectedStatus": 400,
+    "expectedField": "endDate"
+  },
+  {
+    "caseId": "F4-DATA-03",
+    "description": "KI-18: User ngoai Project xem danh sach Milestone (IDOR)",
+    "type": "negative",
+    "method": "GET",
+    "endpoint": "/api/milestones/project/{projectId}",
+    "input": {
+      "projectId": 10002,
+      "role": "OUTSIDER_CLIENT"
+    },
+    "expectedStatus": 403,
+    "expectedField": "success"
+  },
+  {
+    "caseId": "F4-DATA-04",
+    "description": "KI-01 + Flow 4: Giai ngan Milestone APPROVED da nap Escrow",
+    "type": "positive",
+    "method": "PUT",
+    "endpoint": "/api/milestones/{id}/release-payment",
+    "input": {
+      "milestoneId": 10002,
+      "role": "CLIENT"
+    },
+    "expectedStatus": 200,
+    "expectedField": "data.status"
+  },
+  {
+    "caseId": "F4-DATA-05",
+    "description": "KI-28: EXPERT goi AI Job Assistant danh cho CLIENT",
+    "type": "negative",
+    "method": "POST",
+    "endpoint": "/api/ai/job-assistant",
+    "input": {
+      "prompt": "test",
+      "role": "EXPERT"
+    },
+    "expectedStatus": 403,
+    "expectedField": "success"
+  },
+  {
+    "caseId": "F4-DATA-06",
+    "description": "KI-12: Admin Recommendations voi sortBy khong hop le",
+    "type": "negative",
+    "method": "GET",
+    "endpoint": "/api/admin/recommendations",
+    "input": {
+      "sortBy": "badField",
+      "role": "ADMIN"
+    },
+    "expectedStatus": 400,
+    "expectedField": "success"
+  }
+]

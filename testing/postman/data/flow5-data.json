@@ -1,0 +1,48 @@
+[
+  {
+    "caseId": "F5-DATA-01",
+    "description": "KI-01: Chủ Project nạp tiền Escrow hợp lệ",
+    "type": "positive",
+    "method": "POST",
+    "endpoint": "/api/payments/deposit",
+    "tokenVar": "clientToken",
+    "input": {
+      "projectId": 1,
+      "amount": 500000
+    },
+    "expectedStatus": 200,
+    "expectedField": "data.remainingAmount"
+  },
+  {
+    "caseId": "F5-DATA-02",
+    "description": "KI-19: CLIENT khác nạp tiền Escrow cho Project không thuộc mình",
+    "type": "negative",
+    "method": "POST",
+    "endpoint": "/api/payments/deposit",
+    "tokenVar": "clientToken",
+    "input": {
+      "projectId": 2,
+      "amount": 500000
+    },
+    "expectedStatus": 403,
+    "expectedField": ""
+  },
+  {
+    "caseId": "F5-DATA-03",
+    "description": "KI-21: Admin giải quyết Dispute hoàn nhầm paymentId Project khác",
+    "type": "negative",
+    "method": "PUT",
+    "endpoint": "/api/disputes/{id}/resolve",
+    "tokenVar": "adminToken",
+    "input": {
+      "disputeId": "AUTO",
+      "projectId": 1,
+      "paymentId": 26,
+      "refundAmount": 1000,
+      "status": "RESOLVED",
+      "resolution": "Thử hoàn nhầm tiền của Project khác"
+    },
+    "expectedStatus": 422,
+    "expectedField": ""
+  }
+]

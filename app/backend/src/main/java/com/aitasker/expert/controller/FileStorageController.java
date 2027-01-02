@@ -53,7 +53,7 @@ public class FileStorageController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('EXPERT')")
+    @PreAuthorize("hasAnyRole('CLIENT','EXPERT','ADMIN')")
     @Operation(summary = "Xóa tập tin đính kèm khỏi hệ thống theo ID")
     public ApiResponse<Void> deleteFile(@PathVariable Long id) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();

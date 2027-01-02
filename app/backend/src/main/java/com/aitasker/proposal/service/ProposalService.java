@@ -5,6 +5,7 @@ import com.aitasker.analytics.enums.AnalyticsEventType;
 import com.aitasker.analytics.service.AnalyticsService;
 import com.aitasker.common.enums.JobStatus;
 import com.aitasker.common.enums.ProposalStatus;
+import com.aitasker.common.enums.Role;
 import com.aitasker.common.response.PageResponse;
 import com.aitasker.exception.BusinessException;
 import com.aitasker.exception.ForbiddenException;
@@ -17,6 +18,7 @@ import com.aitasker.proposal.dto.request.ProposalRequestDTO;
 import com.aitasker.proposal.dto.response.ProposalResponseDTO;
 import com.aitasker.proposal.entity.Proposal;
 import com.aitasker.proposal.repository.ProposalRepository;
+import com.aitasker.recommendation.service.RecommendationService;
 import com.aitasker.user.entity.User;
 import com.aitasker.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +26,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.aitasker.recommendation.service.RecommendationService;
+
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -45,15 +47,20 @@ public class ProposalService {
     // 1. CHUYÊN GIA NỘP ĐỀ XUẤT
     @Transactional
     public ProposalResponseDTO createProposal(ProposalRequestDTO request, Long expertId) {
+        User expert = userRepository.findById(expertId)
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy người dùng với ID: " + expertId));
+
+        // KI-09: Chỉ vai trò EXPERT mới được phép nộp đề xuất
+        if (expert.getRole() != Role.EXPERT) {
+            throw new ForbiddenException("Chỉ chuyên gia (EXPERT) mới có quyền nộp đề xuất.");
+        }
+
         JobPost job = jobPostRepository.findById(request.getJobId())
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy công việc với ID: " + request.getJobId()));
 
         if (job.getStatus() != JobStatus.OPEN) {
             throw new BusinessException("Công việc này không còn nhận đề xuất.");
         }
-
-        User expert = userRepository.findById(expertId)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy người dùng với ID: " + expertId));
 
         if (job.getClient().getId().equals(expertId)) {
             throw new ForbiddenException("Bạn không thể tự gửi đề xuất cho công việc do chính mình tạo.");
@@ -88,8 +95,21 @@ public class ProposalService {
         return mapToDTO(proposal);
     }
 
-    // 2. LẤY DANH SÁCH ĐỀ XUẤT THEO CÔNG VIỆC (CÓ PHÂN TRANG)
-    public PageResponse<ProposalResponseDTO> getProposalsByJob(Long jobId, int page, int size) {
+    // 2. LẤY DANH SÁCH ĐỀ XUẤT THEO CÔNG VIỆC (CÓ PHÂN TRANG) — KI-08
+    @Transactional(readOnly = true)
+    public PageResponse<ProposalResponseDTO> getProposalsByJob(Long jobId, int page, int size, Long currentUserId) {
+        JobPost job = jobPostRepository.findById(jobId)
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy công việc với ID: " + jobId));
+
+        User currentUser = userRepository.findById(currentUserId)
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy người dùng với ID: " + currentUserId));
+
+        boolean isAdmin = currentUser.getRole() == Role.ADMIN;
+        boolean isJobOwner = job.getClient() != null && job.getClient().getId().equals(currentUserId);
+        if (!isAdmin && !isJobOwner) {
+            throw new ForbiddenException("Bạn không có quyền xem danh sách đề xuất của công việc này.");
+        }
+
         Page<Proposal> proposalPage = proposalRepository.findByJobId(jobId, PageRequest.of(page, size));
 
         List<ProposalResponseDTO> content = proposalPage.getContent().stream()
@@ -107,14 +127,40 @@ public class ProposalService {
         );
     }
 
+    // KI-09: Chỉ EXPERT xem danh sách đề xuất của mình
+    @Transactional(readOnly = true)
     public List<ProposalResponseDTO> getMyProposals(Long expertId) {
+        User user = userRepository.findById(expertId)
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy người dùng với ID: " + expertId));
+
+        if (user.getRole() != Role.EXPERT) {
+            throw new ForbiddenException("Chỉ chuyên gia (EXPERT) mới có quyền xem danh sách đề xuất của mình.");
+        }
+
         return proposalRepository.findByExpertId(expertId).stream()
                 .map(this::mapToDTO)
                 .toList();
     }
 
-    public ProposalResponseDTO getById(Long proposalId) {
-        return mapToDTO(getProposalById(proposalId));
+    // KI-08: Chỉ chủ Job, chuyên gia nộp đề xuất hoặc ADMIN được xem chi tiết Proposal
+    @Transactional(readOnly = true)
+    public ProposalResponseDTO getById(Long proposalId, Long currentUserId) {
+        Proposal proposal = getProposalById(proposalId);
+        User currentUser = userRepository.findById(currentUserId)
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy người dùng với ID: " + currentUserId));
+
+        boolean isAdmin = currentUser.getRole() == Role.ADMIN;
+        boolean isJobOwner = proposal.getJob() != null
+                && proposal.getJob().getClient() != null
+                && proposal.getJob().getClient().getId().equals(currentUserId);
+        boolean isProposalOwner = proposal.getExpert() != null
+                && proposal.getExpert().getId().equals(currentUserId);
+
+        if (!isAdmin && !isJobOwner && !isProposalOwner) {
+            throw new ForbiddenException("Bạn không có quyền xem chi tiết đề xuất này.");
+        }
+
+        return mapToDTO(proposal);
     }
 
     // 3. KHÁCH HÀNG CHẤP NHẬN ĐỀ XUẤT
@@ -127,6 +173,11 @@ public class ProposalService {
         }
         if (proposal.getStatus() != ProposalStatus.PENDING) {
             throw new BusinessException("Chỉ có thể chấp nhận đề xuất đang chờ duyệt.");
+        }
+        // KI-10: Chặn chấp nhận trùng Proposal khi Job không còn OPEN hoặc đã có Proposal ACCEPTED (trả 422 thay vì 500)
+        if (proposal.getJob().getStatus() != JobStatus.OPEN
+                || proposalRepository.existsByJobIdAndStatus(proposal.getJob().getId(), ProposalStatus.ACCEPTED)) {
+            throw new BusinessException("Công việc này đã chấp nhận một đề xuất khác hoặc không còn ở trạng thái mở.");
         }
 
         proposal.setStatus(ProposalStatus.ACCEPTED);
@@ -218,6 +269,7 @@ public class ProposalService {
                 .expertId(proposal.getExpert().getId())
                 .expertName(proposal.getExpert().getName())
                 .bidAmount(proposal.getBidAmount())
+                .duration(proposal.getDuration())
                 .coverLetter(proposal.getCoverLetter())
                 .status(proposal.getStatus())
                 .submittedAt(proposal.getSubmittedAt())

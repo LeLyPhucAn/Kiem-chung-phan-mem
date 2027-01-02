@@ -5,6 +5,7 @@ import com.aitasker.analytics.service.AnalyticsService;
 import com.aitasker.common.enums.JobStatus;
 import com.aitasker.common.enums.Role;
 import com.aitasker.common.response.PageResponse;
+import com.aitasker.exception.BusinessException;
 import com.aitasker.exception.ForbiddenException;
 import com.aitasker.exception.ResourceNotFoundException;
 import com.aitasker.job.dto.JobPostRequest;
@@ -12,6 +13,10 @@ import com.aitasker.job.dto.JobPostResponse;
 import com.aitasker.job.dto.JobSearchRequest;
 import com.aitasker.job.entity.JobPost;
 import com.aitasker.job.repository.JobPostRepository;
+import com.aitasker.project.repository.ProjectRepository;
+import com.aitasker.proposal.repository.ProposalRepository;
+import com.aitasker.recommendation.repository.RecommendationFeedbackRepository;
+import com.aitasker.recommendation.repository.RecommendationRepository;
 import com.aitasker.user.entity.User;
 import com.aitasker.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -30,6 +35,10 @@ public class JobService{
     private final JobPostRepository jobPostRepository;
     private final UserRepository userRepository;
     private final AnalyticsService analyticsService;
+    private final ProposalRepository proposalRepository;
+    private final ProjectRepository projectRepository;
+    private final RecommendationRepository recommendationRepository;
+    private final RecommendationFeedbackRepository recommendationFeedbackRepository;
 
     public JobPostResponse create(JobPostRequest request){
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
@@ -91,6 +100,19 @@ public class JobService{
     public void delete(long id){
         JobPost job = findById(id);
         checkOwnership(job);
+
+        // KI-11: Chặn xóa Job khi còn dữ liệu ràng buộc (Project, Proposal, Recommendation) để tránh lỗi khóa ngoại 500
+        if (projectRepository.existsByJob_Id(job.getId())) {
+            throw new BusinessException("Không thể xóa công việc đã phát sinh dự án.");
+        }
+        if (proposalRepository.countByJobId(job.getId()) > 0) {
+            throw new BusinessException("Không thể xóa công việc đã có đề xuất ứng tuyển.");
+        }
+        if (!recommendationRepository.findByJobId(job.getId()).isEmpty()
+                || !recommendationFeedbackRepository.findByJobId(job.getId()).isEmpty()) {
+            throw new BusinessException("Không thể xóa công việc đã có dữ liệu gợi ý chuyên gia.");
+        }
+
         jobPostRepository.delete(job);
     }
 

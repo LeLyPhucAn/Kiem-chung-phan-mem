@@ -2,9 +2,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [ main, ring-2-static-testing ]
+    branches: [ main, 'sprint-*' ]
   push:
-    branches: [ main, ring-2-static-testing ]
+    branches: [ main, 'sprint-*' ]
 
 jobs:
   backend:
@@ -41,3 +41,54 @@ jobs:
       - name: Build (Vite)
         run: npm run build
 
+  # Kiem tra cu phap va cai dat khung E2E CodeceptJS (khong can server song tren CI)
+  codecept-check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: testing/e2e-codecept
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install CodeceptJS dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check CodeceptJS syntax
+        run: |
+          node --check codecept.conf.js
+          node --check tests/smoke_test.js
+
+  # Kiem tra cau hinh SonarQube va chay quet tu xa khi da cau hinh SONAR_TOKEN + SONAR_HOST_URL
+  sonarqube:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate sonar-project.properties
+        run: |
+          test -f sonar-project.properties
+          grep -q '^sonar.projectKey=' sonar-project.properties
+          grep -q '^sonar.sources=' sonar-project.properties
+          grep -q '^sonar.java.binaries=' sonar-project.properties
+          echo "sonar-project.properties OK"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run SonarQube scan (when remote server configured)
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+        run: |
+          if [ -z "$SONAR_TOKEN" ] || [ -z "$SONAR_HOST_URL" ]; then
+            echo "SonarQube remote server not configured; using local Docker scan."
+            exit 0
+          fi
+          (cd app/backend && bash ./mvnw -B -ntp -DskipTests package)
+          npx --yes sonar-scanner -Dsonar.host.url="$SONAR_HOST_URL" -Dsonar.token="$SONAR_TOKEN"

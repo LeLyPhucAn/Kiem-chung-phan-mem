@@ -1,0 +1,228 @@
+[
+  {
+    "caseId": "F2-TC01",
+    "description": "Expert profile",
+    "type": "positive",
+    "method": "GET",
+    "endpoint": "/api/experts/me",
+    "input": {},
+    "expectedStatus": 200,
+    "expectedField": "data"
+  },
+  {
+    "caseId": "F2-TC02",
+    "description": "Update skills",
+    "type": "positive",
+    "method": "PUT",
+    "endpoint": "/api/experts/me",
+    "input": {},
+    "expectedStatus": 200,
+    "expectedField": "data"
+  },
+  {
+    "caseId": "F2-TC03",
+    "description": "Search Python",
+    "type": "positive",
+    "method": "GET",
+    "endpoint": "/api/experts/search?skill=Python&minRating=0&minExperience=1",
+    "input": {},
+    "expectedStatus": 200,
+    "expectedField": "data"
+  },
+  {
+    "caseId": "F2-TC04",
+    "description": "Create portfolio",
+    "type": "positive",
+    "method": "POST",
+    "endpoint": "/api/experts/portfolio",
+    "input": {},
+    "expectedStatus": 200,
+    "expectedField": "data"
+  },
+  {
+    "caseId": "F2-TC05",
+    "description": "Client cannot remove portfolio",
+    "type": "negative",
+    "method": "DELETE",
+    "endpoint": "/api/experts/portfolio/{{portfolioId}}",
+    "input": {},
+    "expectedStatus": 403,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F2-TC06",
+    "description": "Read portfolio",
+    "type": "positive",
+    "method": "GET",
+    "endpoint": "/api/experts/portfolio/{{expertId}}",
+    "input": {},
+    "expectedStatus": 200,
+    "expectedField": "data"
+  },
+  {
+    "caseId": "F2-TC07",
+    "description": "Delete portfolio",
+    "type": "positive",
+    "method": "DELETE",
+    "endpoint": "/api/experts/portfolio/{{portfolioId}}",
+    "input": {},
+    "expectedStatus": 200,
+    "expectedField": "data"
+  },
+  {
+    "caseId": "F2-TC08",
+    "description": "Missing portfolio",
+    "type": "negative",
+    "method": "DELETE",
+    "endpoint": "/api/experts/portfolio/99999999",
+    "input": {},
+    "expectedStatus": 404,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F2-TC09",
+    "description": "Create service",
+    "type": "positive",
+    "method": "POST",
+    "endpoint": "/api/services",
+    "input": {},
+    "expectedStatus": 200,
+    "expectedField": "data"
+  },
+  {
+    "caseId": "F2-TC10",
+    "description": "Client cannot edit service",
+    "type": "negative",
+    "method": "PUT",
+    "endpoint": "/api/services/{{serviceId}}",
+    "input": {},
+    "expectedStatus": 403,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F2-TC11",
+    "description": "List services",
+    "type": "positive",
+    "method": "GET",
+    "endpoint": "/api/services",
+    "input": {},
+    "expectedStatus": 200,
+    "expectedField": "data"
+  },
+  {
+    "caseId": "F2-TC12",
+    "description": "Update price",
+    "type": "positive",
+    "method": "PUT",
+    "endpoint": "/api/services/{{serviceId}}",
+    "input": {},
+    "expectedStatus": 200,
+    "expectedField": "data"
+  },
+  {
+    "caseId": "F2-TC13",
+    "description": "Delete service",
+    "type": "positive",
+    "method": "DELETE",
+    "endpoint": "/api/services/{{serviceId}}",
+    "input": {},
+    "expectedStatus": 200,
+    "expectedField": "data"
+  },
+  {
+    "caseId": "F2-TC14",
+    "description": "Missing service",
+    "type": "negative",
+    "method": "PUT",
+    "endpoint": "/api/services/99999999",
+    "input": {},
+    "expectedStatus": 404,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F2-TC15",
+    "description": "KI-31 wrong client direction",
+    "type": "negative",
+    "method": "POST",
+    "endpoint": "/api/reviews",
+    "input": {
+      "direction": "EXPERT_TO_CLIENT"
+    },
+    "expectedStatus": 400,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F2-TC16",
+    "description": "KI-31 wrong expert direction",
+    "type": "negative",
+    "method": "POST",
+    "endpoint": "/api/reviews",
+    "input": {
+      "direction": "CLIENT_TO_EXPERT"
+    },
+    "expectedStatus": 400,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F2-TC17",
+    "description": "KI-30 expert reviews client",
+    "type": "positive",
+    "method": "POST",
+    "endpoint": "/api/reviews",
+    "input": {
+      "direction": "EXPERT_TO_CLIENT"
+    },
+    "expectedStatus": 200,
+    "expectedField": "type"
+  },
+  {
+    "caseId": "F2-TC18",
+    "description": "Client reviews expert",
+    "type": "positive",
+    "method": "POST",
+    "endpoint": "/api/reviews",
+    "input": {
+      "revieweeId": "{{expertId}}",
+      "projectId": "{{projectId}}",
+      "rating": 5,
+      "comment": "Ban giao dung han, chat luong tot.",
+      "type": "CLIENT_TO_EXPERT"
+    },
+    "expectedStatus": 200,
+    "expectedField": "type"
+  },
+  {
+    "caseId": "F2-TC19",
+    "description": "Read expert rating",
+    "type": "positive",
+    "method": "GET",
+    "endpoint": "/api/reviews/user/{{expertId}}",
+    "input": {},
+    "expectedStatus": 200,
+    "expectedField": "[0].rating"
+  },
+  {
+    "caseId": "F2-TC20",
+    "description": "KI-29 minRating 4",
+    "type": "positive",
+    "method": "GET",
+    "endpoint": "/api/experts/search?skill=Python&minRating={{minRating}}",
+    "input": {
+      "minRating": 4
+    },
+    "expectedStatus": 200,
+    "expectedField": "data"
+  },
+  {
+    "caseId": "F2-TC21",
+    "description": "KI-29 minRating 4.5",
+    "type": "positive",
+    "method": "GET",
+    "endpoint": "/api/experts/search?skill=Python&minRating={{minRating}}",
+    "input": {
+      "minRating": 4.5
+    },
+    "expectedStatus": 200,
+    "expectedField": "data"
+  }
+]

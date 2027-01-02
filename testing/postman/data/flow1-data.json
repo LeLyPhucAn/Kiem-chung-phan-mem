@@ -1,0 +1,113 @@
+[
+  {
+    "caseId": "F1-DATA-01",
+    "description": "Dang nhap tai khoan Admin hop le",
+    "type": "positive",
+    "method": "POST",
+    "endpoint": "/api/auth/login",
+    "input": {
+      "email": "admin@aitasker.com",
+      "password": "Admin@123",
+      "rememberMe": false
+    },
+    "expectedStatus": 200,
+    "expectedField": "token"
+  },
+  {
+    "caseId": "F1-DATA-02",
+    "description": "Dang nhap sai mat khau",
+    "type": "negative",
+    "method": "POST",
+    "endpoint": "/api/auth/login",
+    "input": {
+      "email": "admin@aitasker.com",
+      "password": "SaiMatKhau@123",
+      "rememberMe": false
+    },
+    "expectedStatus": 400,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F1-DATA-03",
+    "description": "Dang nhap email khong ton tai",
+    "type": "negative",
+    "method": "POST",
+    "endpoint": "/api/auth/login",
+    "input": {
+      "email": "khongtontai@aitasker.com",
+      "password": "Password@123",
+      "rememberMe": false
+    },
+    "expectedStatus": 400,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F1-DATA-04",
+    "description": "Dang nhap Admin co rememberMe=true lay refreshToken",
+    "type": "positive",
+    "method": "POST",
+    "endpoint": "/api/auth/login",
+    "input": {
+      "email": "admin@aitasker.com",
+      "password": "Admin@123",
+      "rememberMe": true
+    },
+    "expectedStatus": 200,
+    "expectedField": "refreshToken"
+  },
+  {
+    "caseId": "F1-DATA-05",
+    "description": "Yeu cau quen mat khau voi email Admin",
+    "type": "positive",
+    "method": "POST",
+    "endpoint": "/api/auth/forgot-password",
+    "input": {
+      "email": "admin@aitasker.com"
+    },
+    "expectedStatus": 200,
+    "expectedField": "success"
+  },
+  {
+    "caseId": "F1-DATA-06",
+    "description": "Tu dang ky vai tro ADMIN bi chan",
+    "type": "negative",
+    "method": "POST",
+    "endpoint": "/api/auth/register",
+    "input": {
+      "fullName": "Fake Admin",
+      "email": "fake.admin.data@aitasker.com",
+      "password": "Password@123",
+      "role": "ADMIN"
+    },
+    "expectedStatus": 400,
+    "expectedField": "message"
+  },
+  {
+    "caseId": "F1-DATA-07",
+    "description": "Dang ky voi dinh dang email sai",
+    "type": "negative",
+    "method": "POST",
+    "endpoint": "/api/auth/register",
+    "input": {
+      "fullName": "Test Email Sai",
+      "email": "email-khong-hop-le",
+      "password": "Password@123",
+      "role": "CLIENT"
+    },
+    "expectedStatus": 400,
+    "expectedField": "email"
+  },
+  {
+    "caseId": "F1-DATA-08",
+    "description": "Dat lai mat khau voi token khong ton tai",
+    "type": "negative",
+    "method": "POST",
+    "endpoint": "/api/auth/reset-password",
+    "input": {
+      "token": "token-khong-hop-le",
+      "newPassword": "NewPassword@123"
+    },
+    "expectedStatus": 422,
+    "expectedField": "message"
+  }
+]

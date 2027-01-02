@@ -470,7 +470,8 @@ function ReviewsTab({ project, user, queryClient }) {
       projectId: project.id,
       rating: Number(form.rating),
       comment: form.comment,
-      type: user.role === 'CLIENT' ? 'CLIENT_TO_EXPERT' : 'EXPERT_TO_cLIENT'
+      // KI-34: dong bo enum EXPERT_TO_CLIENT voi backend
+      type: user.role === 'CLIENT' ? 'CLIENT_TO_EXPERT' : 'EXPERT_TO_CLIENT'
     }),
     onSuccess: () => { toast.success('Đã gửi đánh giá'); queryClient.invalidateQueries({ queryKey: ['reviews', revieweeId] }); setForm({ rating: 5, comment: '' }); },
     onError: (e) => toast.error(errorMessage(e))

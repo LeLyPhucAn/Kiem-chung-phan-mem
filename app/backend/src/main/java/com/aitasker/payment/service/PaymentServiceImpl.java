@@ -7,8 +7,14 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.aitasker.common.enums.Role;
 import com.aitasker.exception.BadRequestException;
+import com.aitasker.exception.ForbiddenException;
 import com.aitasker.exception.ResourceNotFoundException;
+import com.aitasker.security.userdetails.CustomUserDetails;
+import com.aitasker.user.entity.User;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import com.aitasker.milestone.entity.Milestone;
 import com.aitasker.milestone.repository.MilestoneRepository;
 import com.aitasker.payment.dto.DepositRequest;
@@ -40,6 +46,7 @@ public class PaymentServiceImpl implements PaymentService {
         // 1. Kiểm tra project tồn tại
         Project project = projectRepository.findById(request.getProjectId())
                 .orElseThrow(() -> new ResourceNotFoundException("Project không tìm thấy"));
+                        checkProjectOwner(project, clientId);
 
         // 2. Kiểm tra Milestone nếu có
         Milestone milestone = null;
@@ -53,6 +60,7 @@ public class PaymentServiceImpl implements PaymentService {
                 .project(project)
                 .milestone(milestone)
                 .amount(request.getAmount())
+                .remainingAmount(request.getAmount())
                 .status(PaymentStatus.HELD)
                 .transactionRef("TXN-" + System.currentTimeMillis())
                 .build();
@@ -78,6 +86,7 @@ public class PaymentServiceImpl implements PaymentService {
         // 1. Tìm Payment
         Payment payment = paymentRepository.findById(request.getPaymentId())
                 .orElseThrow(() -> new ResourceNotFoundException("Payment không tìm thấy"));
+                        checkProjectOwner(payment.getProject(), clientId);
 
         // 2. Chỉ release khi đang HELD
         if (payment.getStatus() != PaymentStatus.HELD) {
@@ -138,9 +147,22 @@ public class PaymentServiceImpl implements PaymentService {
     return payment;
     }
 
+    // KI-32: chi chu Project (client/expert) hoac ADMIN moi xem duoc lich su giao dich cua Payment
     @Override
     @Transactional(readOnly = true)
     public List<Transaction> getTransactionHistory(Long paymentId) {
+        Payment payment = paymentRepository.findById(paymentId)
+                .orElseThrow(() -> new ResourceNotFoundException("Payment không tìm thấy"));
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.getPrincipal() instanceof CustomUserDetails userDetails) {
+            User currentUser = userDetails.getUser();
+            boolean isAdmin = currentUser.getRole() == Role.ADMIN;
+            boolean isClient = payment.getProject().getClient().getId().equals(currentUser.getId());
+            boolean isExpert = payment.getProject().getExpert().getId().equals(currentUser.getId());
+            if (!isAdmin && !isClient && !isExpert) {
+                throw new ForbiddenException("Ban khong co quyen xem lich su giao dich cua giao dich nay");
+            }
+        }
         return transactionRepository.findByPaymentIdOrderByCreatedAtDesc(paymentId);
     }
 
@@ -154,5 +176,12 @@ public class PaymentServiceImpl implements PaymentService {
     @Transactional(readOnly = true)
     public List<Transaction> getAllTransactions() {
         return transactionRepository.findAll();
+    }
+
+        // Chỉ Client chủ Project mới được nạp tiền / giải ngân (BR-17)
+    private void checkProjectOwner(Project project, Long clientId) {
+        if (!project.getClient().getId().equals(clientId)) {
+            throw new ForbiddenException("Bạn không phải chủ Project này nên không thể nạp tiền hoặc giải ngân");
+        }
     }
 }
